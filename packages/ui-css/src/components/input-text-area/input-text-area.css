@@ -3,7 +3,7 @@
   display: inline-flex;
   flex-direction: column;
   justify-content: space-between;
-  width: auto;
+  width: 100%;
   padding: var(--pkts-size-spacing-xsmall, 8px);
   overflow: auto;
   min-height: var(--pkts-size-spacing-xxxlarge, 5.5rem);
