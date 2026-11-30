@@ -65,25 +65,16 @@
 
 .pkts-icon-button:hover {
   cursor: pointer;
-  padding: var(--pkts-size-spacing-xxsmall, 0.25rem)
-    var(--pkts-size-spacing-medium, 16px);
-  
-  border-width: 3px;
-  background: var(--hover-color);
   border-color: var(--hover-border);
-    box-shadow: var(--hover-box-shadow);
+  background: var(--hover-color);
+  box-shadow: 0 0 0 1px var(--hover-border);
 }
-
 
 .pkts-icon-button:active {
   cursor: pointer;
-  padding: var(--pkts-size-spacing-xxsmall, 0.25rem)
-    var(--pkts-size-spacing-medium, 16px);
-  
-  border-width: 3px;
-  background: var(--active-color);
   border-color: var(--active-border);
-  box-shadow: var(--active-box-shadow);
+  background: var(--active-color);
+  box-shadow: 0 0 0 1px var(--active-border);
 }
 
 /* Icon sizing — inherits --icon-size from parent */
