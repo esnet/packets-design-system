@@ -3,18 +3,16 @@ import clsx from "clsx";
 import { PktsInputSelectProps } from "./PktsInputSelect.types";
 import useControllableState from "../../lib/hooks/useControllableState";
 import usePopupState from "../../lib/hooks/usePopupState";
-import { ChevronUp, ChevronDown } from "lucide-react";
+import { ChevronDown, X } from "lucide-react";
+import PktsInputOption from "../PktsInputOption";
 
 /**
  * Input Select Component.
  *
- * This component mimics HTML select single select, and can be controlled or uncontrolled.
- * For multi-select, see `PktsInputTypeahead`.
- *
- * Underneath the hood, no select tag or option tags are used, but rather a div with a popup containing buttons,
- * utilizing a synthetic select change event that is passed to the `onChange` handler.
- * The synthetic event ONLY includes the target (the equivalent of the select element),
- * which includes the `selectedOptions` attribute, and the event type ("change").
+ * Single-selection dropdown with live search filtering. Mirrors the internal
+ * structure of the `pkts-input-select` web component: a search input that
+ * doubles as the value display, a chevron/clear action button, and a dropdown
+ * that filters options as the user types.
  *
  * @param {PktsInputSelectProps} props
  * @returns {React.ReactElement}
@@ -29,10 +27,13 @@ export function PktsInputSelect({
   value,
   defaultValue = "",
   onChange,
+  options: optionsProp,
   children,
 }: PktsInputSelectProps) {
   const anchorRef = React.useRef<HTMLDivElement>(null);
   const optionsRef = React.useRef<HTMLDivElement>(null);
+  const inputRef = React.useRef<HTMLInputElement>(null);
+
   const [dropdownOpen, setDropdownOpen] = usePopupState(
     anchorRef,
     optionsRef,
@@ -40,25 +41,68 @@ export function PktsInputSelect({
     "active",
   );
 
-  // maintain a option value to option text (children) in order to render the correct text on the label
   const valueToText = useMemo(() => {
     const map: { [k: string]: string } = {};
+    optionsProp?.forEach(({ value, label }) => { map[value] = label; });
     React.Children.forEach(children, (child) => {
       if (!React.isValidElement(child)) return;
-      const value: string = child.props.value ?? child.props.children;
-      map[value] = child.props.children;
+      const v: string = child.props.value ?? child.props.children;
+      map[v] = child.props.children;
     });
     return map;
-  }, [children]);
+  }, [children, optionsProp]);
 
-  // the underlying value that is tracked
   const [selectedValue, setSelectedValue] = useControllableState<string>({
     value,
     defaultValue,
   });
 
-  // map the children to add properties to it
-  const options = React.useMemo(
+  const [filterQuery, setFilterQuery] = React.useState("");
+
+  React.useEffect(() => {
+    if (!dropdownOpen) setFilterQuery("");
+  }, [dropdownOpen]);
+
+  const fireChange = React.useCallback(
+    (nextValue: string, label: string) => {
+      if (!optionsRef.current) return;
+      const target = Object.create(optionsRef.current);
+      target.value = nextValue;
+      target.name = name;
+      target.selectedOptions = nextValue
+        ? { value: nextValue, selected: true, textContent: label }
+        : null;
+      onChange?.({ target, type: "change" } as React.ChangeEvent<HTMLSelectElement>);
+    },
+    [name, onChange],
+  );
+
+  const makeClickHandler = React.useCallback(
+    (value: string, label: string) => () => {
+      setSelectedValue(value);
+      setFilterQuery("");
+      setDropdownOpen(false);
+      fireChange(value, label);
+    },
+    [setSelectedValue, setDropdownOpen, fireChange],
+  );
+
+  const optionsFromProp = useMemo(
+    () =>
+      (optionsProp ?? []).map(({ value, label }) => (
+        <PktsInputOption
+          key={value}
+          value={value}
+          selected={selectedValue === value}
+          onClick={makeClickHandler(value, label)}
+        >
+          {label}
+        </PktsInputOption>
+      )),
+    [optionsProp, selectedValue, makeClickHandler],
+  );
+
+  const optionsFromChildren = React.useMemo(
     () =>
       React.Children.map(children, (child) => {
         if (
@@ -71,32 +115,48 @@ export function PktsInputSelect({
         const value = child.props.value ?? child.props.children;
         return React.cloneElement(child as React.ReactElement<any>, {
           selected: selectedValue === value,
-          value: value,
-          onClick: () => {
-            setSelectedValue(value);
-            setDropdownOpen(false);
-
-            if (!optionsRef?.current) return;
-            // create a synthetic event to point to our options, and pass it to the onChange
-            // so PktsInputSelect can mimic select's onChange behavior
-            const target = Object.create(optionsRef.current);
-            target.value = value;
-            target.name = name;
-            target.selectedOptions = {
-              value,
-              selected: true,
-              textContent: child.props.children,
-            };
-            const syntheticEvent = {
-              target: target,
-              type: "change",
-            } as React.ChangeEvent<HTMLSelectElement>;
-            onChange?.(syntheticEvent);
-          },
+          value,
+          onClick: makeClickHandler(value, child.props.children),
         });
       }) ?? [],
-    [children, selectedValue, onChange, name],
+    [children, selectedValue, makeClickHandler],
   );
+
+  const options = useMemo(
+    () => [...optionsFromProp, ...optionsFromChildren],
+    [optionsFromProp, optionsFromChildren],
+  );
+
+  const filteredOptions = useMemo(() => {
+    if (!filterQuery) return options;
+    const token = filterQuery.toLowerCase();
+    return options.filter((opt) =>
+      (opt.props.value ?? "").toLowerCase().includes(token),
+    );
+  }, [options, filterQuery]);
+
+  const hasSelection = Boolean(selectedValue);
+
+  const handleActionMouseDown = (e: React.MouseEvent) => {
+    // Prevent usePopupState from seeing this mousedown so the action
+    // button can fully control open/close state via its click handler.
+    e.stopPropagation();
+  };
+
+  const handleActionClick = () => {
+    if (hasSelection) {
+      setSelectedValue("");
+      setFilterQuery("");
+      setDropdownOpen(true);
+      inputRef.current?.focus();
+      fireChange("", "");
+    } else if (dropdownOpen) {
+      setDropdownOpen(false);
+    } else {
+      setDropdownOpen(true);
+      inputRef.current?.focus();
+    }
+  };
 
   return (
     <div
@@ -109,52 +169,59 @@ export function PktsInputSelect({
       )}
       aria-disabled={disabled}
     >
-      <div
-        ref={anchorRef}
-        aria-haspopup="listbox"
-        aria-expanded={dropdownOpen}
-        role="combobox"
-        tabIndex={0}
-        className="pkts-input-select-input-box"
-        onClick={(e) => e.preventDefault()}
-      >
-        {selectedValue !== undefined && selectedValue !== null ? (
-          <span className="pkts-input-select-option-label">
-            {valueToText[selectedValue] ?? placeholder}
-          </span>
-        ) : (
-          <span className="pkts-input-select-option-label footer">
-            {placeholder}
-          </span>
-        )}
-        {dropdownOpen ? (
-          <ChevronUp className="pkts-input-select-dropdown-icon" />
-        ) : (
-          <ChevronDown className="pkts-input-select-dropdown-icon" />
-        )}
+      <div ref={anchorRef} className="pkts-input-select-input-box">
+        <input
+          ref={inputRef}
+          type="search"
+          className="pkts-input-select-search"
+          role="combobox"
+          aria-haspopup="listbox"
+          aria-expanded={dropdownOpen}
+          autoComplete="off"
+          disabled={disabled}
+          placeholder={placeholder}
+          value={dropdownOpen ? filterQuery : (valueToText[selectedValue] ?? "")}
+          onChange={(e) => setFilterQuery(e.target.value)}
+        />
+
+        <button
+          type="button"
+          className="pkts-input-select-action"
+          aria-label={
+            hasSelection
+              ? "Clear selection"
+              : dropdownOpen
+                ? "Hide options"
+                : "Show options"
+          }
+          disabled={disabled}
+          onMouseDown={handleActionMouseDown}
+          onClick={handleActionClick}
+        >
+          {hasSelection ? (
+            <X aria-hidden="true" />
+          ) : (
+            <ChevronDown aria-hidden="true" />
+          )}
+        </button>
       </div>
-      {/* Hidden input for storing the value, making it accessible to FormData. */}
-      <input
-        key={`select-input-hidden-${value}`}
-        type="hidden"
-        style={{ display: "none" }}
-        name={name}
-        value={value}
-      />
+
+      <input type="hidden" name={name} value={selectedValue ?? ""} />
 
       {!disabled && dropdownOpen && (
         <div
           ref={optionsRef}
           role="listbox"
           aria-label="Input Select Options"
-          className="pkts-input-select-dropdown"
+          className="pkts-input-select-dropdown pkts-open"
         >
-          {options.length === 0 && (
+          {filteredOptions.length === 0 ? (
             <span className="pkts-input-select-no-options">
-              No options provided.
+              No options available.
             </span>
+          ) : (
+            filteredOptions
           )}
-          {options}
         </div>
       )}
     </div>

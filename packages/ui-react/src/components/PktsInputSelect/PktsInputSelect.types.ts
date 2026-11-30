@@ -1,6 +1,11 @@
 /* eslint-disable no-unused-vars */
 import { ChangeEventHandler, ReactNode } from "react";
 
+export interface PktsInputSelectOption {
+  value: string;
+  label: string;
+}
+
 export interface PktsInputSelectProps {
   variant?: "primary" | "branded";
   /** Whether to render error styling. */
@@ -19,6 +24,8 @@ export interface PktsInputSelectProps {
   defaultValue?: string;
   /** Callback for when the selected value changes. Mimics a synthesized HTML select change event. */
   onChange?: ChangeEventHandler<HTMLSelectElement>;
-  /** List of `ESInputOption` options to show. Any children that are not of `ESInputOption` are filtered out. */
+  /** Array of options to render. Can be used instead of or alongside `children`. */
+  options?: PktsInputSelectOption[];
+  /** List of `PktsInputOption` options to show. Any children that are not of `PktsInputOption` are filtered out. */
   children?: ReactNode;
 }

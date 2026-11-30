@@ -109,11 +109,13 @@ pkts-input-select {
   cursor: not-allowed;
 }
 
-.pkts-input-select .pkts-input-select-action pkts-icon {
+.pkts-input-select .pkts-input-select-action pkts-icon,
+.pkts-input-select .pkts-input-select-action svg {
   display: inline-flex;
   width: 20px;
   height: 20px;
   color: inherit;
+  flex-shrink: 0;
 }
 
 /* Dropdown: positioned outside normal layout */
