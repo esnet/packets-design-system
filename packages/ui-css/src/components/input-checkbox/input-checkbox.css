@@ -1,31 +1,72 @@
-.pkts-input-checkbox {
+/* ==============================================================================
+   PKTS-INPUT-CHECKBOX
+   ==============================================================================
+
+   Styles all three checkbox patterns with the same visual treatment:
+     Raw:            input[type="checkbox"]
+     Web component:  .pkts-input-checkbox input[type="checkbox"]
+     React (direct): input[type="checkbox"].pkts-input-checkbox
+
+   Variants are composable via classes on the input or its wrapper:
+     .pkts-branded  — blue checked background with white checkmark
+*/
+
+/* ── Wrapper (web component host only) ────────────────────── */
+
+.pkts-input-checkbox:not(input) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 24px;
   height: 24px;
+  flex-shrink: 0;
 }
 
-.pkts-input-checkbox input {
-  position: relative;
+/* ── Base styles ─────────────────────────────────────────── */
+
+input[type="checkbox"]:not([role="switch"]),
+.pkts-input-checkbox input[type="checkbox"]:not([role="switch"]),
+input[type="checkbox"]:not([role="switch"]).pkts-input-checkbox {
+  --pkts-checkbox-icon-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234d515e' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+  --pkts-checkbox-icon-white: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+
+  -webkit-appearance: none;
   appearance: none;
-  width: 100%;
-  height: 100%;
+  color-scheme: light;
+
+  width: 24px;
+  height: 24px;
   margin: 0;
-  outline: none;
+  padding: 0;
+  flex-shrink: 0;
+  box-sizing: border-box;
+
   border-radius: var(--pkts-size-radius-large, 0.375rem);
   border-style: solid;
   border-width: var(--pkts-size-border-width-small, 0.125rem);
-  background-color: var(--pkts-color-actions-default-rest, #ffffff);
   border-color: var(--pkts-color-copy, #4d515e);
-  color: var(--pkts-color-copy, #4d515e);
+  background-color: var(--pkts-color-actions-default-rest, #ffffff);
+  background-image: none;
+  background-clip: border-box;
+
+  outline: none;
+  cursor: pointer;
+  user-select: none;
 
   transition:
-    border-color var(--pkts-time-duration-quick, 250ms) ease,
-    background var(--pkts-time-duration-quick, 250ms) ease,
-    box-shadow var(--pkts-time-duration-quick, 250ms) ease;
+    border-color      var(--pkts-time-duration-quick, 250ms) ease,
+    background-color  var(--pkts-time-duration-quick, 250ms) ease,
+    box-shadow        var(--pkts-time-duration-quick, 250ms) ease;
 }
 
-.pkts-input-checkbox input:hover:not(:disabled),
-.pkts-input-checkbox input:focus:not(:disabled) {
-  cursor: pointer;
+/* ── Hover / focus ───────────────────────────────────────── */
+
+input[type="checkbox"]:not([role="switch"]):hover:not(:disabled),
+input[type="checkbox"]:not([role="switch"]):focus-visible:not(:disabled),
+.pkts-input-checkbox input[type="checkbox"]:not([role="switch"]):hover:not(:disabled),
+.pkts-input-checkbox input[type="checkbox"]:not([role="switch"]):focus-visible:not(:disabled),
+input[type="checkbox"]:not([role="switch"]).pkts-input-checkbox:hover:not(:disabled),
+input[type="checkbox"]:not([role="switch"]).pkts-input-checkbox:focus-visible:not(:disabled) {
   box-shadow:
     var(
       --pkts-box-shadow-core-medium,
@@ -35,9 +76,11 @@
     0 0 0 1px var(--pkts-color-actions-branded-hover, #0088b5);
 }
 
-.pkts-input-checkbox input:active:not(:disabled),
-.pkts-input-checkbox input:active:not(:disabled) {
-  cursor: pointer;
+/* ── Active ──────────────────────────────────────────────── */
+
+input[type="checkbox"]:not([role="switch"]):active:not(:disabled),
+.pkts-input-checkbox input[type="checkbox"]:not([role="switch"]):active:not(:disabled),
+input[type="checkbox"]:not([role="switch"]).pkts-input-checkbox:active:not(:disabled) {
   box-shadow:
     var(
       --pkts-box-shadow-core-medium,
@@ -47,56 +90,60 @@
     0 0 0 1px var(--pkts-color-actions-branded-active, #0088b5);
 }
 
-.pkts-input-checkbox input:checked::after {
-  content: "";
-  position: absolute;
-  left: 5.4px;
-  width: 6px;
-  height: 13px;
-  border-style: solid;
-  /* border-color: var(--pkts-color-light-shadow, #4d515e); */
-  border-width: 0 3px 3px 0;
-  transform: rotate(45deg);
-  pointer-events: none;
-  color: var(--pkts-color-copy, #4d515e);
+/* ── Checked ─────────────────────────────────────────────── */
+
+input[type="checkbox"]:not([role="switch"]):checked,
+.pkts-input-checkbox input[type="checkbox"]:not([role="switch"]):checked,
+input[type="checkbox"]:not([role="switch"]).pkts-input-checkbox:checked {
+  background-image: var(--pkts-checkbox-icon-dark);
+  background-size: 90%;
+  background-repeat: no-repeat;
+  background-position: center;
 }
 
-.pkts-input-checkbox.pkts-branded input:hover:not(:disabled),
-.pkts-input-checkbox.pkts-branded input:focus:not(:disabled) {
-  cursor: pointer;
+/* ── Disabled ────────────────────────────────────────────── */
+
+input[type="checkbox"]:not([role="switch"]):disabled,
+.pkts-input-checkbox input[type="checkbox"]:not([role="switch"]):disabled,
+input[type="checkbox"]:not([role="switch"]).pkts-input-checkbox:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ── Branded variant — hover/active ─────────────────────── */
+
+.pkts-input-checkbox.pkts-branded input[type="checkbox"]:not([role="switch"]):hover:not(:disabled),
+.pkts-input-checkbox.pkts-branded input[type="checkbox"]:not([role="switch"]):focus-visible:not(:disabled),
+input[type="checkbox"]:not([role="switch"]).pkts-input-checkbox.pkts-branded:hover:not(:disabled),
+input[type="checkbox"]:not([role="switch"]).pkts-input-checkbox.pkts-branded:focus-visible:not(:disabled) {
   box-shadow: none;
   background-color: var(--pkts-color-actions-default-hover, #0088b5);
 }
 
-.pkts-input-checkbox.pkts-branded input:active:not(:disabled),
-.pkts-input-checkbox.pkts-branded input:active:not(:disabled) {
-  cursor: pointer;
+.pkts-input-checkbox.pkts-branded input[type="checkbox"]:not([role="switch"]):active:not(:disabled),
+input[type="checkbox"]:not([role="switch"]).pkts-input-checkbox.pkts-branded:active:not(:disabled) {
   box-shadow: none;
   background-color: var(--pkts-color-actions-default-active, #0088b5);
-
 }
 
-.pkts-input-checkbox.pkts-branded input:checked::after {
-  content: "";
-  position: absolute;
-  left: 5.5px;
-  width: 6px;
-  height: 13px;
-  border-style: solid;
-  border-width: 0 2px 2px 0;
-  transform: rotate(45deg);
-  pointer-events: none;
-  color: var(--pkts-color-copy, #4d515e);
-}
+/* ── Branded variant — checked ───────────────────────────── */
 
-.pkts-input-checkbox.pkts-branded input:checked:not(:disabled) {
+.pkts-input-checkbox.pkts-branded input[type="checkbox"]:not([role="switch"]):checked:not(:disabled),
+input[type="checkbox"]:not([role="switch"]).pkts-input-checkbox.pkts-branded:checked:not(:disabled) {
   background-color: var(--pkts-color-actions-branded-rest, #0088b5);
+  background-image: var(--pkts-checkbox-icon-white);
+  background-size: 90%;
+  background-repeat: no-repeat;
+  background-position: center;
 }
 
-.pkts-input-checkbox.pkts-branded input:checked:not(:disabled):hover {
+.pkts-input-checkbox.pkts-branded input[type="checkbox"]:not([role="switch"]):checked:not(:disabled):hover,
+input[type="checkbox"]:not([role="switch"]).pkts-input-checkbox.pkts-branded:checked:not(:disabled):hover {
   background-color: var(--pkts-color-actions-branded-hover, #0088b5);
 }
 
-.pkts-input-checkbox.pkts-branded input:checked:not(:disabled):active {
+.pkts-input-checkbox.pkts-branded input[type="checkbox"]:not([role="switch"]):checked:not(:disabled):active,
+input[type="checkbox"]:not([role="switch"]).pkts-input-checkbox.pkts-branded:checked:not(:disabled):active {
   background-color: var(--pkts-color-actions-branded-active, #0088b5);
 }

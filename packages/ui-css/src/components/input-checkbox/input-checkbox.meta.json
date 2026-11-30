@@ -1,0 +1,49 @@
+{
+  "id": "input-checkbox",
+  "category": [
+    "Controls",
+    "Boolean Control"
+  ],
+  "figmaNodeId": "9372:59027",
+  "packages": [
+    "html-native",
+    "ui-css",
+    "ui-web",
+    "ui-react"
+  ],
+  "markup": "<input type=\"checkbox\">",
+  "demo": {
+    "props": {
+      "variant": "default",
+      "checked": true
+    }
+  },
+  "props": {
+    "variant": {
+      "options": {
+        "default": null,
+        "branded": "pkts-input-checkbox pkts-branded"
+      }
+    },
+    "checked": {
+      "type": "boolean",
+      "css": {
+        "attribute": "checked"
+      }
+    }
+  },
+  "overview": "The Input Checkbox component renders a styled checkbox input. A branded variant applies the primary brand color to the checked background.",
+  "bestPractices": {
+    "whenToUse": [
+      "For binary true/false selections within a form for a list of options",
+      "When multiple independent options can each be toggled individually within a list"
+    ],
+    "do": [
+      "Always associate a visible text label with the checkbox using a `<label>` element for accessibility",
+      "Use the branded variant when the checkbox is a primary action or needs to stand out within a form"
+    ],
+    "dont": [
+      "Use checkboxes for mutually exclusive choices, use radio buttons instead"
+    ]
+  }
+}
