@@ -6,9 +6,7 @@
   ],
   "figmaNodeId": "9982:51120",
   "packages": [
-    "ui-css",
-    "ui-web",
-    "ui-react"
+    "html-native"
   ],
   "markup": "<footer>\u00a9 2026 ESnet. All rights reserved. Navigation links, legal text, and supplementary information go here.</footer>",
   "overview": "A full-width container anchored to the bottom of a page or layout. Use it to hold closing content such as navigation links, legal text, contact details, or supplementary information.",
