@@ -1,13 +1,17 @@
 import { PktsInputRadioProps } from "./PktsInputRadio.types";
 
+let nextRadioId = 0;
+
 export class PktsInputRadio
   extends HTMLElement
   implements PktsInputRadioProps
 {
   static tagName = "pkts-input-radio";
   static get observedAttributes() {
-    return ["class", "disabled", "checked", "name", "value", "variant"];
+    return ["class", "disabled", "checked", "name", "value", "variant", "label"];
   }
+
+  private readonly _inputId = `pkts-input-radio-${++nextRadioId}`;
 
   get disabled(): boolean {
     return this.hasAttribute("disabled");
@@ -45,8 +49,16 @@ export class PktsInputRadio
     this.setAttribute("variant", v);
   }
 
+  get label(): string {
+    return this.getAttribute("label") || "";
+  }
+  set label(v: string) {
+    v ? this.setAttribute("label", v) : this.removeAttribute("label");
+  }
+
   private inputEl!: HTMLInputElement;
   private containerEl!: HTMLDivElement;
+  private labelEl!: HTMLLabelElement;
 
   constructor() {
     super();
@@ -72,13 +84,15 @@ export class PktsInputRadio
 
   private _renderInitial(): void {
     this.innerHTML = `
-            <div class="pkts-input-radio">
-                <input type="radio" ${this.checked ? "checked" : ""} ${this.disabled ? "disabled" : ""}/>
-            </div>
-        `;
+      <div class="pkts-input-radio">
+        <input type="radio" id="${this._inputId}" ${this.checked ? "checked" : ""} ${this.disabled ? "disabled" : ""}/>
+        <label for="${this._inputId}"></label>
+      </div>
+    `;
 
     this.containerEl = this.querySelector("div")!;
     this.inputEl = this.querySelector("input")!;
+    this.labelEl = this.querySelector("label")!;
   }
 
   protected attachEventListener(): void {
@@ -91,7 +105,7 @@ export class PktsInputRadio
   };
 
   protected render(): void {
-    if (!this.inputEl || !this.containerEl) return;
+    if (!this.inputEl || !this.containerEl || !this.labelEl) return;
 
     this.containerEl.className = [
       "pkts-input-radio",
@@ -102,11 +116,15 @@ export class PktsInputRadio
       .filter(Boolean)
       .join(" ");
 
-    this.inputEl?.setAttribute("type", "radio");
-    if (this.disabled) this.inputEl?.setAttribute("disabled", "");
-    if (this.checked) this.inputEl?.setAttribute("checked", "");
-    if (this.name) this.inputEl?.setAttribute("name", this.name);
-    if (this.value) this.inputEl?.setAttribute("value", this.value);
+    this.inputEl.setAttribute("type", "radio");
+    if (this.disabled) this.inputEl.setAttribute("disabled", "");
+    else this.inputEl.removeAttribute("disabled");
+    if (this.checked) this.inputEl.setAttribute("checked", "");
+    if (this.name) this.inputEl.setAttribute("name", this.name);
+    if (this.value) this.inputEl.setAttribute("value", this.value);
+
+    this.labelEl.textContent = this.label;
+    this.labelEl.hidden = !this.label;
   }
 }
 

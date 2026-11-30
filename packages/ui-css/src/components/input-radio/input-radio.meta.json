@@ -10,16 +10,53 @@
     "ui-web",
     "ui-react"
   ],
-  "markup": "<div class=\"pkts-input-radio\"><input type=\"radio\"></div>",
+  "markup": "<div class=\"pkts-input-radio\"><input type=\"radio\"><label>Radio Label</label></div>",
+  "demo": {
+    "props": {
+      "label": "Radio Label"
+    }
+  },
   "props": {
     "variant": {
       "options": [
         "default",
         "branded"
       ]
+    },
+    "checked": {
+      "type": "boolean",
+      "css": {
+        "attribute": "checked"
+      }
+    },
+    "disabled": {
+      "type": "boolean",
+      "css": {
+        "attribute": "disabled"
+      }
+    },
+    "name": {
+      "type": "string",
+      "css": {
+        "attribute": "name"
+      }
+    },
+    "value": {
+      "type": "string",
+      "css": {
+        "attribute": "value"
+      }
+    },
+    "className": {
+      "type": "string",
+      "packages": ["ui-react"]
+    },
+    "label": {
+      "type": "string",
+      "description": "Text rendered as a label element paired with the radio input."
     }
   },
-  "overview": "A styled radio button that wraps a native `<input type=\"radio\">` element. Group multiple `InputRadioButton` components under the same `name` attribute to create a mutually exclusive option set.",
+  "overview": "A styled radio button that wraps a native `<input type=\"radio\">` element. Group multiple `InputRadio` components under the same `name` attribute to create a mutually exclusive option set.",
   "bestPractices": {
     "whenToUse": [
       "When a user must select exactly one option from a small, fixed set of mutually exclusive choices",
@@ -31,8 +68,8 @@
       "Use `defaultChecked` or `checked` to set an initial selection when a default makes sense"
     ],
     "dont": [
-      "Use a single isolated radio button - use a checkbox instead when toggling a single on/off state",
-      "Use radio buttons when more than one option can be chosen simultaneously - use checkboxes instead"
+      "Use a single isolated radio button — use a checkbox instead when toggling a single on/off state",
+      "Use radio buttons when more than one option can be chosen simultaneously — use checkboxes instead"
     ]
   }
 }

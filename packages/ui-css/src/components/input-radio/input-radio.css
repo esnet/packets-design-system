@@ -1,6 +1,8 @@
 .pkts-input-radio {
-  width: var(--pkts-size-spacing-medium, 1rem);
-  height: var(--pkts-size-spacing-medium, 1rem);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pkts-size-spacing-xsmall, 8px);
+  width: fit-content;
 }
 
 .pkts-input-radio.pkts-branded input {
@@ -10,6 +12,9 @@
 }
 
 .pkts-input-radio input {
+  flex-shrink: 0;
+  width: var(--pkts-size-spacing-medium, 1rem);
+  height: var(--pkts-size-spacing-medium, 1rem);
   --checked-color: var(--pkts-color-copy);
   --hover-color: var(--pkts-color-actions-default-hover);
   --active-color: var(--pkts-color-actions-default-active);
@@ -17,8 +22,6 @@
   margin: 0;
   box-sizing: border-box;
   appearance: none;
-  width: 100%;
-  height: 100%;
   border-radius: var(--pkts-size-radius-circle, 999px);
   border-style: solid;
   border-width: var(--pkts-size-border-width-xsmall, 0.125rem);
@@ -46,4 +49,20 @@
 .pkts-input-radio input:checked:not(:disabled) {
   border-color: var(--checked-color);
   border-width: 0.375rem;
+}
+
+.pkts-input-radio label {
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  user-select: none;
+}
+
+.pkts-input-radio.pkts-disabled label {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.pkts-input-radio label[hidden] {
+  display: none;
 }

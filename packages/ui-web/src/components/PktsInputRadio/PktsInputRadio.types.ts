@@ -4,4 +4,5 @@ export interface PktsInputRadioProps {
   name?: string;
   value?: string;
   variant?: "default" | "branded";
+  label?: string;
 }
