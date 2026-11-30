@@ -1,4 +1,4 @@
-export interface PktsInputRadioButtonProps {
+export interface PktsInputRadioProps {
   disabled?: boolean;
   checked?: boolean;
   name?: string;

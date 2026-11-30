@@ -1,0 +1,38 @@
+{
+  "id": "input-radio",
+  "category": [
+    "Controls",
+    "Select Control"
+  ],
+  "figmaNodeId": "9323:55253",
+  "packages": [
+    "ui-css",
+    "ui-web",
+    "ui-react"
+  ],
+  "markup": "<div class=\"pkts-input-radio\"><input type=\"radio\"></div>",
+  "props": {
+    "variant": {
+      "options": [
+        "default",
+        "branded"
+      ]
+    }
+  },
+  "overview": "A styled radio button that wraps a native `<input type=\"radio\">` element. Group multiple `InputRadioButton` components under the same `name` attribute to create a mutually exclusive option set.",
+  "bestPractices": {
+    "whenToUse": [
+      "When a user must select exactly one option from a small, fixed set of mutually exclusive choices",
+      "When all options should be visible at once without requiring a dropdown"
+    ],
+    "do": [
+      "Group related radio buttons under the same `name` attribute so only one can be checked at a time",
+      "Always pair each radio button with a visible text label so users understand what they are selecting",
+      "Use `defaultChecked` or `checked` to set an initial selection when a default makes sense"
+    ],
+    "dont": [
+      "Use a single isolated radio button - use a checkbox instead when toggling a single on/off state",
+      "Use radio buttons when more than one option can be chosen simultaneously - use checkboxes instead"
+    ]
+  }
+}

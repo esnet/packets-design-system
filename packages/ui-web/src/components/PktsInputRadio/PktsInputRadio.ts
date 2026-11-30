@@ -1,8 +1,8 @@
-import { PktsInputRadioButtonProps } from "./PktsInputRadioButton.types";
+import { PktsInputRadioProps } from "./PktsInputRadio.types";
 
-export class PktsInputRadioButton
+export class PktsInputRadio
   extends HTMLElement
-  implements PktsInputRadioButtonProps
+  implements PktsInputRadioProps
 {
   static tagName = "pkts-input-radio";
   static get observedAttributes() {
@@ -110,4 +110,4 @@ export class PktsInputRadioButton
   }
 }
 
-customElements.define(PktsInputRadioButton.tagName, PktsInputRadioButton);
+customElements.define(PktsInputRadio.tagName, PktsInputRadio);
