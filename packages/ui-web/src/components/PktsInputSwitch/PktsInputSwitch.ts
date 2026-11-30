@@ -79,7 +79,7 @@ export class PktsInputSwitch
   private _renderInitial(): void {
     this.innerHTML = `
             <div class="pkts-input-switch">
-                <input type="checkbox" ${this.checked ? "checked" : ""} ${this.disabled ? "disabled" : ""}/>
+                <input type="checkbox" role="switch" ${this.checked ? "checked" : ""} ${this.disabled ? "disabled" : ""}/>
                 <span class="indicator"></span>
             </div>
         `;
