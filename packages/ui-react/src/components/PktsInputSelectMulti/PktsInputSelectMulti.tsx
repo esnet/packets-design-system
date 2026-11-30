@@ -111,7 +111,7 @@ export function PktsInputSelectMulti({
       </PktsChip>
     ));
     return (
-      <PktsChipGroup className="pkts-input-multi-select-selected-wrapper">
+      <PktsChipGroup className="pkts-input-select-multi-selected-wrapper">
         {chips}
       </PktsChipGroup>
     );
@@ -213,7 +213,7 @@ export function PktsInputSelectMulti({
   return (
     <div
       className={clsx(
-        "pkts-input-multi-select",
+        "pkts-input-select-multi",
         variant && `pkts-${variant}`,
         error && "pkts-error",
         disabled && "pkts-disabled",
@@ -226,9 +226,9 @@ export function PktsInputSelectMulti({
         aria-haspopup="listbox"
         aria-expanded={dropdownOpen}
         role="combobox"
-        className="pkts-input-multi-select-input-box"
+        className="pkts-input-select-multi-input-box"
       >
-        <div className="pkts-input-multi-select-options-wrapper">
+        <div className="pkts-input-select-multi-options-wrapper">
           {/* Input for the search */}
           <input
             disabled={disabled}
@@ -248,7 +248,7 @@ export function PktsInputSelectMulti({
             value={search}
             onKeyDown={onSearchKeyDown}
             className={clsx(
-              "pkts-input-multi-select-search",
+              "pkts-input-select-multi-search",
               variant && `pkts-${variant}`,
               selectedValues.length === 0 && "pkts-no-options",
             )}
@@ -272,14 +272,14 @@ export function PktsInputSelectMulti({
         {dropdownOpen ? (
           <ChevronUp
             className={clsx(
-              "pkts-input-multi-select-dropdown-icon",
+              "pkts-input-select-multi-dropdown-icon",
               variant && `pkts-${variant}`,
             )}
           />
         ) : (
           <ChevronDown
             className={clsx(
-              "pkts-input-multi-select-dropdown-icon",
+              "pkts-input-select-multi-dropdown-icon",
               variant && `pkts-${variant}`,
             )}
           />
@@ -292,13 +292,13 @@ export function PktsInputSelectMulti({
           role="listbox"
           aria-label="Multi Select Dropdown Options"
           aria-multiselectable="true"
-          className="pkts-input-multi-select-dropdown pkts-open"
+          className="pkts-input-select-multi-dropdown pkts-open"
         >
-          <span className="pkts-input-multi-select-result-info">
+          <span className="pkts-input-select-multi-result-info">
             {resultsInfo}
           </span>
           {loading ? null : (
-            <div className="pkts-input-multi-select-dropdown-options">
+            <div className="pkts-input-select-multi-dropdown-options">
               {searchedDropdownOptions}
             </div>
           )}

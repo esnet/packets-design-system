@@ -222,13 +222,13 @@ export class PktsInputSelectMulti extends HTMLElement {
 
   private _renderInitial(): void {
     this.innerHTML = `
-      <div class="pkts-input-multi-select">
-        <div class="pkts-input-multi-select-input-box">
-          <pkts-chip-group class="pkts-input-multi-select-chips-wrapper"></pkts-chip-group>
+      <div class="pkts-input-select-multi">
+        <div class="pkts-input-select-multi-input-box">
+          <pkts-chip-group class="pkts-input-select-multi-chips-wrapper"></pkts-chip-group>
 
           <input
             type="text"
-            class="pkts-input-multi-select-search"
+            class="pkts-input-select-multi-search"
             role="combobox"
             aria-autocomplete="list"
             aria-expanded="false"
@@ -238,7 +238,7 @@ export class PktsInputSelectMulti extends HTMLElement {
 
           <button
             type="button"
-            class="pkts-input-multi-select-action"
+            class="pkts-input-select-multi-action"
             aria-label="Show options"
           >
             <pkts-icon name="chevron-down" aria-hidden="true"></pkts-icon>
@@ -247,7 +247,7 @@ export class PktsInputSelectMulti extends HTMLElement {
 
         <div
           id="${this._listboxId}"
-          class="pkts-input-multi-select-dropdown"
+          class="pkts-input-select-multi-dropdown"
           role="listbox"
           aria-multiselectable="true"
           aria-hidden="true"
@@ -256,19 +256,19 @@ export class PktsInputSelectMulti extends HTMLElement {
       </div>
     `;
 
-    this._containerEl = this.querySelector(".pkts-input-multi-select")!;
+    this._containerEl = this.querySelector(".pkts-input-select-multi")!;
     this._inputBoxEl = this.querySelector(
-      ".pkts-input-multi-select-input-box",
+      ".pkts-input-select-multi-input-box",
     )!;
     this._chipGroupEl = this.querySelector(
-      "pkts-chip-group.pkts-input-multi-select-chips-wrapper",
+      "pkts-chip-group.pkts-input-select-multi-chips-wrapper",
     )!;
-    this._searchEl = this.querySelector(".pkts-input-multi-select-search")!;
+    this._searchEl = this.querySelector(".pkts-input-select-multi-search")!;
     this._actionBtnEl = this.querySelector(
-      ".pkts-input-multi-select-action",
+      ".pkts-input-select-multi-action",
     )!;
     this._dropdownEl = this.querySelector(
-      ".pkts-input-multi-select-dropdown",
+      ".pkts-input-select-multi-dropdown",
     )!;
 
     this._searchEl.addEventListener("click", this._onSearchClick);
@@ -545,7 +545,7 @@ export class PktsInputSelectMulti extends HTMLElement {
 
     // Result info
     const resultInfo = document.createElement("span");
-    resultInfo.className = "pkts-input-multi-select-result-info";
+    resultInfo.className = "pkts-input-select-multi-result-info";
 
     if (this.loading) {
       resultInfo.textContent = "Loading...";
@@ -576,7 +576,7 @@ export class PktsInputSelectMulti extends HTMLElement {
     }
 
     const optionsWrapper = document.createElement("div");
-    optionsWrapper.className = "pkts-input-multi-select-dropdown-options";
+    optionsWrapper.className = "pkts-input-select-multi-dropdown-options";
 
     this._filteredOptions.forEach((option, index) => {
       const isSelected = this._selectedValues.includes(option.value);
@@ -624,7 +624,7 @@ export class PktsInputSelectMulti extends HTMLElement {
     }
 
     this._containerEl.className = [
-      "pkts-input-multi-select",
+      "pkts-input-select-multi",
       this.variant === "branded" ? "pkts-branded" : "",
       this.error ? "pkts-error" : "",
       this.disabled ? "pkts-disabled" : "",
