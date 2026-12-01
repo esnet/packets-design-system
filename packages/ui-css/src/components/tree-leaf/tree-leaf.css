@@ -1,0 +1,51 @@
+.pkts-tree-leaf {
+  --icon-size: var(--pkts-size-spacing-medium, 1rem);
+  --row-gap-size: var(--pkts-size-spacing-xxsmall, 4px);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+}
+
+  .pkts-tree-leaf > .content-wrapper {
+    display: flex;
+    align-items: center;
+    padding: 4px 8px;
+    gap: var(--row-gap-size);
+    border-radius: var(--pkts-size-radius-xxlarge, 6px);
+    transition: background var(--pkts-time-duration-short, 100ms) ease-in-out;
+    cursor: pointer;
+  }
+
+  .pkts-tree-leaf .content {
+    display: block;
+    flex: 1;
+  }
+
+  .pkts-tree-leaf .icon {
+    display: flex;
+    width: var(--icon-size);
+    height: var(--icon-size);
+    aspect-ratio: 1/1;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* Hover */
+  .pkts-tree-leaf:not(.disabled) > .content-wrapper:hover {
+    background-color: var(--pkts-color-actions-default-hover);
+  }
+
+  /* Pressed */
+  .pkts-tree-leaf:not(.disabled) > .content-wrapper:active {
+    background-color: var(--pkts-color-actions-default-active);
+  }
+
+
+  /* Active (persistent selected state) */
+  .pkts-tree-leaf.active > .content-wrapper {
+    background-color: var(--pkts-color-actions-default-active);
+    border: 1px solid var(--pkts-color-copy-alt);
+  }
