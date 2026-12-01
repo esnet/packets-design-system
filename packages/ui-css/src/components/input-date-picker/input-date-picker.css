@@ -2,11 +2,12 @@
    PKTS-INPUT-DATE-PICKER - Date/Time Picker Components
    ==============================================================================
 
-   Styles for the date and time picker popup components.
-   Used by PktsInputDate and PktsInputDateRange.
+   Styles for the date and time picker components.
+   Can be used standalone (inline display) or anchored inside PktsInputDate / PktsInputDateRange
+   where it becomes absolutely positioned relative to that container.
 
    Components:
-   - .pkts-input-date-picker - Main picker container (absolutely positioned popup)
+   - .pkts-input-date-picker      - Main picker container (inline by default; absolute when inside input-date/input-date-range)
    - .pkts-input-date-picker-date - Calendar grid for date selection
    - .pkts-input-date-picker-time - Time wheel picker
 */
@@ -14,12 +15,7 @@
 /* Main Picker Container */
 
 .pkts-input-date-picker {
-  /* Layout */
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  z-index: 1;
+  /* Layout — inline by default for standalone use */
   display: flex;
 
   /* Sizing */
@@ -37,6 +33,16 @@
     --pkts-typography-copy-1-sans-font,
     400 16px/120% var(--pkts-font-family-body-sans)
   );
+}
+
+/* Anchored inside pkts-input-date / pkts-input-date-range — absolutely positioned below the field */
+
+pkts-input-date .pkts-input-date-picker,
+.pkts-input-date-range .pkts-input-date-picker {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: var(--pkts-z-index-overlay, 100);
 }
 
 .dark .pkts-input-date-picker {
@@ -370,10 +376,9 @@
 }
 
 /* Input Date/DateRange Container Styles */
+/* Layout for the input-date-range container (input-date lives in input-date.css) */
 
-.pkts-input-date,
 .pkts-input-date-range {
-  /* Layout */
   display: inline-flex;
   width: 100%;
   position: relative;
