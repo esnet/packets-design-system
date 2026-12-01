@@ -1,0 +1,26 @@
+{
+  "id": "spinner",
+  "category": [
+    "Communication",
+    "Loading and Progress"
+  ],
+  "packages": [
+    "ui-web",
+    "ui-react"
+  ],
+  "overview": "An animated loading indicator composed of four bouncing dots. It signals to the user that an asynchronous operation is in progress. The component automatically switches to a static \"Loading...\" text label when the user has enabled the `prefers-reduced-motion` media feature, ensuring the experience remains accessible. Use this component for indeterminate loading states; prefer a progress bar or skeleton when the loading duration or content shape is known in advance.",
+  "bestPractices": {
+    "whenToUse": [
+      "When an action or data fetch has been initiated and the completion time is unknown",
+      "When a full-page or section-level loading state needs a compact, non-blocking indicator"
+    ],
+    "do": [
+      "Pair with an accessible label at the page level (e.g. `aria-live` region) when the spinner replaces meaningful content",
+      "Remove the spinner promptly when the operation completes to avoid confusing the user"
+    ],
+    "dont": [
+      "Use multiple spinners simultaneously on the same view - consolidate to a single indicator",
+      "Use this component when the expected content shape is known - use skeleton components instead"
+    ]
+  }
+}
