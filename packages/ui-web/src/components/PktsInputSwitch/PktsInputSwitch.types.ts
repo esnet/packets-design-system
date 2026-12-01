@@ -1,4 +1,4 @@
 export interface PktsInputSwitchProps extends Partial<HTMLInputElement> {
-  variant?: "primary" | "branded";
+  variant?: "default" | "branded";
   hideIcon?: boolean;
 }

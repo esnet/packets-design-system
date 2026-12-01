@@ -10,11 +10,11 @@ export class PktsInputSwitch
     return ["class", "variant", "disabled", "error", "checked", "hide-icon"];
   }
 
-  get variant(): "primary" | "secondary" {
-    return (this.getAttribute("variant") as any) ?? "primary";
+  get variant(): "default" | "branded" {
+    return (this.getAttribute("variant") as any) ?? "branded";
   }
-  set variant(v: "primary" | "secondary") {
-    this.setAttribute("variant", v ?? "primary");
+  set variant(v: "default" | "branded") {
+    this.setAttribute("variant", v ?? "branded");
   }
 
   get disabled(): boolean {
@@ -100,6 +100,8 @@ export class PktsInputSwitch
 
   protected render(): void {
     if (!this.inputEl || !this.containerEl) return;
+
+    this.inputEl.checked = this.checked;
 
     const variant = this.getAttribute("variant") || "primary";
     this.containerEl.className = [
