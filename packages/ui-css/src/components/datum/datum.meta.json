@@ -1,0 +1,42 @@
+{
+  "id": "datum",
+  "category": [
+    "Content Display",
+    "Structured Data"
+  ],
+  "figmaNodeId": "9982:39274",
+  "packages": [
+    "ui-web",
+    "ui-react"
+  ],
+  "demo": {
+    "props": {
+      "label": "Label"
+    },
+    "slots": {
+      "default": "Value"
+    }
+  },
+  "props": {
+    "title": {
+      "type": "string"
+    },
+    "label": {
+      "type": "string"
+    }
+  },
+  "overview": "Datum is a name-value pair visualization that displays a small label above a larger value. The label uses a secondary (alt) copy color to visually de-emphasize the field name, while the value uses the primary copy color for emphasis. When you need to show multiple related key-value pairs together, consider grouping several Datum components in a flex or grid layout.",
+  "bestPractices": {
+    "whenToUse": [
+      "Surfacing a single key-value metadata field in a dashboard"
+    ],
+    "do": [
+      "Use short, descriptive label text via the `title` prop (e.g. \"Bandwidth\", \"Source IP\")",
+      "Pass the value as `children` - this can be a string, number, or a simple inline element"
+    ],
+    "dont": [
+      "Use Datum for form fields or editable inputs",
+      "Use long paragraphs as the value, only concise data points"
+    ]
+  }
+}
