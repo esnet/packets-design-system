@@ -3,12 +3,13 @@ import { PktsAlertProps } from "./PktsAlert.types";
 
 import { clsx } from "clsx";
 import { getAlertIconByType } from "./PktsAlert.utils";
-import { CircleX } from "lucide-react";
+import { X } from "lucide-react";
+import PktsIconButton from "../PktsIconButton";
 
 /**
  * ESAlert Component
  *
- * Display message with different variants for success, error, warning, info, or branded alerts.
+ * Display message with different variants for success, error, warning, or info alerts.
  *
  * @param {PktsAlertProps} props
  * @returns {React.FunctionComponent}
@@ -30,13 +31,11 @@ const PktsAlert: React.FC<PktsAlertProps> = ({
         <h5 className="title">{title}</h5>
         {children}
       </div>
-      <aside className="icon">
         {onClickClose && (
-          <button className="close-button" onClick={onClickClose}>
-            <CircleX />
-          </button>
+          <PktsIconButton variant="simple" size="small" className="close-button" onClick={onClickClose}>
+            <X/>
+          </PktsIconButton>
         )}
-      </aside>
     </div>
   );
 };

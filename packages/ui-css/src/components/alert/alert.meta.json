@@ -1,0 +1,52 @@
+{
+  "id": "alert",
+  "category": [
+    "Communication",
+    "Alerts"
+  ],
+  "figmaNodeId": "9934:33958",
+  "packages": [
+    "ui-web",
+    "ui-react"
+  ],
+  "demo": {
+    "props": {
+      "variant": "info",
+      "title": "Node nearing capacity"
+    },
+    "slots": {
+      "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Enim diam vulputate ut pharetra sit amet aliquam."
+    }
+  },
+  "props": {
+    "title": {
+      "type": "string"
+    },
+    "variant": {
+      "options": {
+        "info": "pkts-info",
+        "success": "pkts-success",
+        "warning": "pkts-warning",
+        "error": "pkts-error"      }
+    },
+    "closeable": {
+      "type": "boolean"
+    }
+  },
+  "overview": "A banner-style notification component for communicating system feedback or status to the user. It supports five semantic variants - `info`, `success`, `warning`, `error`, and `branded` - each with a matching icon automatically selected based on the variant. An optional close button can be shown to let users dismiss the alert. The component animates in on mount unless the user has reduced-motion preferences enabled.",
+  "bestPractices": {
+    "whenToUse": [
+      "When providing immediate feedback after a user action (e.g. form submission success or validation failure)",
+      "When surfacing a system-level status message that requires the user's attention"
+    ],
+    "do": [
+      "Always supply a concise, descriptive `title` that summarises the message at a glance",
+      "Use `onClickClose` (React) or the `closeable` attribute (Web Component) only when the user should be able to dismiss the alert",
+      "Choose the variant that matches the message severity - avoid using `branded` for error or warning messages"
+    ],
+    "dont": [
+      "Use the alert for persistent inline field validation - use form-level error states instead",
+      "Place multiple alerts of the same variant on screen simultaneously without a clear hierarchy"
+    ]
+  }
+}

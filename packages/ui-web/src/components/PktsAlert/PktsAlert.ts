@@ -15,10 +15,10 @@ export class PktsAlert extends SlottedComponent implements PktsAlertProps {
     this.setAttribute("title", v);
   }
 
-  get variant(): "info" | "success" | "warning" | "error" | "branded" {
+  get variant(): "info" | "success" | "warning" | "error" {
     return (this.getAttribute("variant") as any) ?? "info";
   }
-  set variant(v: "info" | "success" | "warning" | "error" | "branded") {
+  set variant(v: "info" | "success" | "warning" | "error") {
     this.setAttribute("variant", v ?? "info");
   }
 
@@ -74,11 +74,9 @@ export class PktsAlert extends SlottedComponent implements PktsAlertProps {
                     <h5 class="title">${this.title}</h5>
                     <slot></slot>
                 </div>
-                <aside class="icon">
-                    <button class="close-button" style="${this.closeable ? "" : "display: none;"}">
-                        <${PktsIcon.tagName} name="CircleX"></${PktsIcon.tagName}>
-                    </button>
-                </aside>
+                  <pkts-icon-button size="small" variant="simple" class="close-button" style="${this.closeable ? "" : "display: none;"}">
+                    <pkts-icon name="X"><pkts-icon>
+                  </pkts-icon-button>
             </div>
         `;
 
@@ -86,7 +84,7 @@ export class PktsAlert extends SlottedComponent implements PktsAlertProps {
     this.iconEl = this.querySelector("aside.icon")!;
     this.titleEl = this.querySelector("h5.title")!;
     this.contentEl = this.querySelector("div.content")!;
-    this.closeButtonEl = this.querySelector("button.close-button")!;
+    this.closeButtonEl = this.querySelector("pkts-icon-button")!;
 
     this._attachEventListeners();
   }
