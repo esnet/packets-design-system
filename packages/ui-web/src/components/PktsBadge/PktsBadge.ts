@@ -6,7 +6,7 @@ export class PktsBadge extends SlottedComponent {
   static tagName = "pkts-badge";
 
   static get observedAttributes() {
-    return ["color", "offset", "outline"];
+    return ["variant", "offset", "outline"];
   }
 
   private containerEl!: HTMLSpanElement;
@@ -15,12 +15,12 @@ export class PktsBadge extends SlottedComponent {
     super();
   }
 
-  get color(): PktsBadgeColor | null {
-    return this.getAttribute("color") as PktsBadgeColor | null;
+  get variant(): PktsBadgeColor | null {
+    return this.getAttribute("variant") as PktsBadgeColor | null;
   }
-  set color(v: PktsBadgeColor | null) {
-    if (v) this.setAttribute("color", v);
-    else this.removeAttribute("color");
+  set variant(v: PktsBadgeColor | null) {
+    if (v) this.setAttribute("variant", v);
+    else this.removeAttribute("variant");
   }
 
   get offset(): boolean {
@@ -55,7 +55,7 @@ export class PktsBadge extends SlottedComponent {
 
     this.containerEl.className = [
       "pkts-badge",
-      this.color && `pkts-${this.color}`,
+      this.variant && `pkts-${this.variant}`,
       this.offset && "pkts-offset",
       this.outline && "pkts-outline",
     ]

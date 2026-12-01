@@ -1,0 +1,51 @@
+{
+  "id": "badge",
+  "category": [
+    "Content Display",
+    "Metadata & Identity"
+  ],
+  "figmaNodeId": "9210:3115",
+  "packages": [
+    "ui-css",
+    "ui-web",
+    "ui-react"
+  ],
+  "markup": "<span class=\"pkts-badge\">Label</span>",
+  "demo": {
+    "slots": {
+      "default": "36+"
+    }
+  },
+  "props": {
+    "variant": {
+      "options": {
+        "default": null,
+        "grape":"pkts-grape",
+        "teal":"pkts-teal",
+        "berry":"pkts-berry",
+        "orange":"pkts-orange"
+      }
+    },
+    "offset": {
+      "type": "boolean"
+    },
+    "outline": {
+      "type": "boolean"
+    }
+  },
+  "overview": "A small circle or pill shaped label for displaying a short count or status indicator alongside another element. It uses the primary brand color by default and is designed to contain minimal content such as a number or a very short string. Because the badge has no interactive states of its own, it should always be paired with a parent element that conveys the context it annotates (e.g. a navigation item or an icon button).",
+  "bestPractices": {
+    "whenToUse": [
+      "When showing a numeric count alongside a navigation item, icon, or list entry (e.g. unread message count)",
+      "When a short, non-interactive status label is needed and a full chip is too visually heavy"
+    ],
+    "do": [
+      "Keep the badge content to a small number",
+      "Position the badge to be adjacent (ideally top-right) of the element it annotates"
+    ],
+    "dont": [
+      "Use a badge for actionable or selectable labels - use a chip instead",
+      "Place lengthy text inside a badge"
+    ]
+  }
+}
