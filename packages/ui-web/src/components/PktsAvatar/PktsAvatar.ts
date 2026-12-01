@@ -6,7 +6,7 @@ class PktsAvatarElement extends HTMLElement implements PktsAvatarProps {
   static tagName = "pkts-avatar";
 
   static get observedAttributes(): string[] {
-    return ["alt", "label", "src", "srcset", "size", "color", "background-color", "hoverable"];
+    return ["alt", "label", "src", "srcset", "size", "variant", "hoverable"];
   }
 
   get alt(): string {
@@ -51,9 +51,9 @@ class PktsAvatarElement extends HTMLElement implements PktsAvatarProps {
     this.setAttribute("size", v ?? "medium");
   }
 
-  get backgroundColor(): "grape" | "teal" | "berry" | "orange" {
+  get variant(): "grape" | "teal" | "berry" | "orange" {
     return (
-      (this.getAttribute("background-color") as
+      (this.getAttribute("variant") as
         | "grape"
         | "teal"
         | "berry"
@@ -61,8 +61,8 @@ class PktsAvatarElement extends HTMLElement implements PktsAvatarProps {
     );
   }
 
-  set backgroundColor(v: "grape" | "teal" | "berry" | "orange") {
-    this.setAttribute("background-color", v);
+  set variant(v: "grape" | "teal" | "berry" | "orange") {
+    this.setAttribute("variant", v);
   }
 
   get hoverable(): boolean {
@@ -126,8 +126,7 @@ class PktsAvatarElement extends HTMLElement implements PktsAvatarProps {
     const size = this.size;
     const hoverable = this.hoverable;
     const bgColor =
-      this.getAttribute("background-color") ||
-      this.getAttribute("color") ||
+      this.getAttribute("variant") ||
       this._computedBackgroundColor;
 
     // Update container classes

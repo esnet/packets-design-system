@@ -16,7 +16,7 @@ const _colorOptions = ["grape", "lime", "berry", "orange"];
 const PktsAvatar: React.FC<PktsAvatarProps> = ({
   alt = "avatar",
   size = "medium",
-  backgroundColor,
+  variant,
   src,
   srcSet,
   hoverable,
@@ -25,12 +25,12 @@ const PktsAvatar: React.FC<PktsAvatarProps> = ({
 }) => {
   const [error, setError] = React.useState(false);
   const computedBackgroundColor = React.useMemo(() => {
-    if (backgroundColor) {
-      return backgroundColor;
+    if (variant) {
+      return variant;
     }
 
     return _colorOptions[Math.floor(_colorOptions?.length * Math.random())];
-  }, [backgroundColor]);
+  }, [variant]);
 
   const hasImageSrc = !!src || !!srcSet;
 

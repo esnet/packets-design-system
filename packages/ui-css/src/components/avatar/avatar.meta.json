@@ -1,0 +1,73 @@
+{
+  "id": "avatar",
+  "category": [
+    "Content Display",
+    "Metadata & Identity"
+  ],
+  "figmaNodeId": "9901:17234",
+  "packages": [
+    "ui-css",
+    "ui-web",
+    "ui-react"
+  ],
+  "markup": "<div class=\"pkts-avatar\"></div>",
+  "demo": {
+    "props": {
+      "size": "medium",
+      "alt": "Ernest Lawrence",
+      "src": "/packets_doc/assets/fpo-avatars/large.png"
+    }
+  },
+  "props": {
+    "variant": {
+      "options": {
+        "default": null,
+        "grape":"pkts-grape",
+        "teal":"pkts-teal",
+        "berry":"pkts-berry",
+        "orange":"pkts-orange"
+      }
+    },
+    "alt": {
+      "type": "string",
+      "css": {
+        "attribute": "alt"
+      }
+    },
+    "src": {
+      "type": "string",
+      "css": {
+        "attribute": "src"
+      }
+    },
+    "srcset": {
+      "type": "string"
+    },
+    "size": {
+      "options": [
+        "small",
+        "medium",
+        "large"
+      ]
+    },
+    "hoverable": {
+      "type": "boolean"
+    }
+  },
+  "overview": "A square with rounded corners rendering an image avatar, with preset sizes and an automatic fallback label when the image is not available. The fallback displays the first two characters of the `alt` text on a colored background chosen randomly from a palette of four options (grape, lime, berry, orange) or set explicitly via the `backgroundColor` prop. An optional `hoverable` state adds a visual focus ring and shadow on pointer interaction, useful for profile setting dropdown menus. Can also be used in the small variant with chips.",
+  "bestPractices": {
+    "whenToUse": [
+      "When representing a user or entity with a profile image in navigation bars, comment threads, or user lists",
+      "When a fallback initial-based label is acceptable if the image is unavailable"
+    ],
+    "do": [
+      "Always provide a meaningful `alt` string - it doubles as the fallback label text",
+      "Set `hoverable` only when the avatar is interactive (e.g. opens a profile popover)",
+      "Specify `backgroundColor` explicitly when a consistent color is required per user rather than relying on random assignment"
+    ],
+    "dont": [
+      "Use the avatar for decorative icons that are not associated with a person or entity",
+      "Rely on the random background color in contexts where color consistency across renders matters"
+    ]
+  }
+}
