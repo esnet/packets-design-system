@@ -16,8 +16,8 @@ export class PktsIcon extends HTMLElement implements PktsIconProps {
     this.setAttribute("name", v);
   }
 
-  get size(): PktsIconSize | "" {
-    return (this.getAttribute("size") as PktsIconSize) ?? "";
+  get size(): PktsIconSize | undefined {
+    return (this.getAttribute("size") as PktsIconSize) || undefined;
   }
   set size(v: PktsIconSize) {
     this.setAttribute("size", v);
