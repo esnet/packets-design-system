@@ -1,53 +1,46 @@
-import React, { FC, useMemo } from "react";
+import React, { FC } from "react";
 import clsx from "clsx";
 import { PktsFormSectionProps } from "./PktsFormSection.types";
-import { defaultRenderLink } from "../../lib/utils/LinkTypeUtils";
 
-/**
- * ESFormSection Component
- *
- * A section wrapper for inputs that are related to each other in a form.
- *
- * @param {PktsFormSectionProps} props
- * @returns {React.FunctionComponent}
- */
 const PktsFormSection: FC<PktsFormSectionProps> = ({
   title = "",
-  titleURL = "",
-  descriptionSlot = "",
+  descriptionSlot,
   useColumnLayout = true,
+  border = false,
+  background = "surface-1",
   children,
-  renderTitleLink = defaultRenderLink,
   ...other
 }) => {
-  const titleEl = useMemo(() => {
-    // If not title, early return an empty fragment
-    if (!title) {
-      return <></>;
-    }
-
-    // if URL provided, render title with link wrapper
-    if (titleURL) {
-      return renderTitleLink({
-        href: titleURL,
-        children: <h6>{title}</h6>,
-      });
-    }
-
-    // just render title
-    return <h6>{title}</h6>;
-  }, [title, titleURL]);
+  const hasTitle = Boolean(title);
 
   return (
     <section
-      className={clsx("pkts-form-section", useColumnLayout && "packets-grid")}
+      className={clsx(
+        "pkts-form-section",
+        useColumnLayout && "packets-grid",
+        border && "pkts-form-section--border",
+        background === "none" && "pkts-form-section--bg-none",
+        background === "surface-1" && "pkts-form-section--bg-surface-1",
+        background === "surface-2" && "pkts-form-section--bg-surface-2",
+      )}
       {...other}
     >
-      <div className="grid-col-3 left-col">
-        {titleEl}
+      <div
+        className={clsx("title-slot", useColumnLayout && hasTitle && "grid-col-3")}
+        hidden={!hasTitle}
+      >
+        {hasTitle && <h4>{title}</h4>}
         {descriptionSlot}
       </div>
-      <div className="grid-col-9 right-col">{children}</div>
+      <div
+        className={clsx(
+          "form-slot",
+          useColumnLayout && hasTitle && "grid-col-9",
+          useColumnLayout && !hasTitle && "grid-col-12",
+        )}
+      >
+        {children}
+      </div>
     </section>
   );
 };
@@ -55,5 +48,3 @@ const PktsFormSection: FC<PktsFormSectionProps> = ({
 PktsFormSection.displayName = "PktsFormSection";
 
 export default PktsFormSection;
-
-// TODO: haven't touched this before - ensure it works

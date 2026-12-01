@@ -1,5 +1,5 @@
 import { SlottedComponent } from "../../lib/SlottedComponent";
-import { PktsFormSectionProps } from "./PktsFormSection.types";
+import type { PktsFormSectionProps } from "./PktsFormSection.types";
 
 export class PktsFormSection
   extends SlottedComponent
@@ -7,81 +7,185 @@ export class PktsFormSection
 {
   static tagName = "pkts-form-section";
 
-  static get observedAttributes() {
-    return ["title", "use-column-layout"];
+  static get observedAttributes(): string[] {
+    return ["title", "use-column-layout", "readonly", "border", "background"];
   }
 
   get title(): string {
-    return this.getAttribute("title") || "";
+    return this.getAttribute("title") ?? "";
   }
-  set title(v: string) {
-    this.setAttribute("title", v);
+
+  set title(value: string) {
+    this.setAttribute("title", value);
   }
 
   get useColumnLayout(): boolean {
-    return this.getAttribute("use-column-layout") !== "false";
-  }
-  set useColumnLayout(v: boolean) {
-    this.setAttribute("use-column-layout", String(v));
+    const value = this.getAttribute("use-column-layout");
+    return value !== null && value !== "false";
   }
 
-  private sectionEl!: HTMLElement;
-  private leftColEl!: HTMLDivElement;
-  private rightColEl!: HTMLDivElement;
+  set useColumnLayout(value: boolean) {
+    this.toggleAttribute("use-column-layout", value);
+  }
+
+  get readonly(): boolean {
+    return this.hasAttribute("readonly");
+  }
+
+  set readonly(value: boolean) {
+    this.toggleAttribute("readonly", value);
+  }
+
+  get border(): boolean {
+    return this.hasAttribute("border");
+  }
+
+  set border(value: boolean) {
+    this.toggleAttribute("border", value);
+  }
+
+  get background(): 'none' | 'surface-1' | 'surface-2' {
+    const value = this.getAttribute("background");
+    if (value === 'none' || value === 'surface-2') return value;
+    return 'surface-1';
+  }
+
+  set background(value: 'none' | 'surface-1' | 'surface-2') {
+    this.setAttribute("background", value);
+  }
+
+  private sectionEl?: HTMLElement;
+  private titleSlotEl?: HTMLDivElement;
+  private formSlotEl?: HTMLDivElement;
   private titleEl?: HTMLHeadingElement;
 
-  constructor() {
-    super();
+  private readonlyControls = new Set<HTMLElement>();
+  private childrenObserver?: MutationObserver;
+
+  connectedCallback(): void {
+    super.connectedCallback();
+
+    this.syncReadonlyControls();
+
+    if (!this.childrenObserver) {
+      this.childrenObserver = new MutationObserver(() => {
+        this.syncReadonlyControls();
+      });
+    }
+
+    this.childrenObserver.observe(this, {
+      childList: true,
+      subtree: true,
+    });
+  }
+
+  disconnectedCallback(): void {
+    this.childrenObserver?.disconnect();
   }
 
   attributeChangedCallback(
-    name: string,
-    oldVal: string | null,
-    newVal: string | null,
-  ) {
-    if (oldVal !== newVal) this.render();
+    _name: string,
+    oldValue: string | null,
+    newValue: string | null,
+  ): void {
+    if (oldValue !== newValue) {
+      this.render();
+    }
   }
 
   protected _renderInitial(): void {
     this.innerHTML = `
       <section class="pkts-form-section">
-        <div class="grid-col-3 left-col">
-          ${this.title ? `<h6>${this.title}</h6>` : ""}
-        </div>
-        <div class="grid-col-9 right-col">
+        <div class="title-slot"></div>
+        <div class="form-slot">
           <slot></slot>
         </div>
       </section>
     `;
 
-    this.sectionEl = this.querySelector("section")!;
-    this.leftColEl = this.querySelector(".left-col")!;
-    this.rightColEl = this.querySelector(".right-col")!;
-    this.titleEl = this.querySelector("h6") || undefined;
+    this.sectionEl = this.querySelector(".pkts-form-section")!;
+    this.titleSlotEl = this.querySelector(".title-slot")!;
+    this.formSlotEl = this.querySelector(".form-slot")!;
+
+    this.render();
   }
 
   protected render(): void {
-    if (!this.sectionEl) return;
-
-    // Build class list for section
-    const classes = ["pkts-form-section"];
-    if (this.useColumnLayout) {
-      classes.push("packets-grid");
+    if (
+      !this.sectionEl ||
+      !this.titleSlotEl ||
+      !this.formSlotEl
+    ) {
+      return;
     }
-    this.sectionEl.className = classes.join(" ");
 
-    // Update title
-    if (this.title && !this.titleEl) {
-      this.titleEl = document.createElement("h6");
-      this.titleEl.textContent = this.title;
-      this.leftColEl.prepend(this.titleEl);
-    } else if (this.title && this.titleEl) {
-      this.titleEl.textContent = this.title;
-    } else if (!this.title && this.titleEl) {
-      this.titleEl.remove();
+    const useGrid = this.useColumnLayout;
+    const title = this.title;
+
+    this.sectionEl.classList.toggle("pkts-form-section--border", this.border);
+    const bg = this.background;
+    this.sectionEl.classList.toggle("pkts-form-section--bg-none", bg === 'none');
+    this.sectionEl.classList.toggle("pkts-form-section--bg-surface-1", bg === 'surface-1');
+    this.sectionEl.classList.toggle("pkts-form-section--bg-surface-2", bg === 'surface-2');
+    this.sectionEl.classList.toggle("packets-grid", useGrid);
+    this.titleSlotEl.classList.toggle(
+      "grid-col-3",
+      useGrid && Boolean(title),
+    );
+    this.formSlotEl.classList.toggle(
+      "grid-col-9",
+      useGrid && Boolean(title),
+    );
+    this.formSlotEl.classList.toggle(
+      "grid-col-12",
+      useGrid && !title,
+    );
+
+    this.titleSlotEl.hidden = !title;
+
+    if (!title) {
+      this.titleEl?.remove();
       this.titleEl = undefined;
+    } else {
+      if (!this.titleEl) {
+        this.titleEl = document.createElement("h4");
+        this.titleSlotEl.append(this.titleEl);
+      }
+
+      this.titleEl.textContent = title;
     }
+
+    this.syncReadonlyControls();
+  }
+
+  private syncReadonlyControls(): void {
+    // These are the generated form controls, such as
+    // <pkts-form-input-text> and <pkts-form-input-select>.
+    const controls = [...this.querySelectorAll<HTMLElement>("*")].filter(
+      (element) => element.localName.startsWith("pkts-form-input-"),
+    );
+
+    if (this.readonly) {
+      for (const control of controls) {
+        if (!control.hasAttribute("readonly")) {
+          control.setAttribute("readonly", "");
+          this.readonlyControls.add(control);
+        }
+      }
+
+      return;
+    }
+
+    // Only undo readonly attributes added by this section.
+    for (const control of this.readonlyControls) {
+      control.removeAttribute("readonly");
+    }
+
+    this.readonlyControls.clear();
   }
 }
 
-customElements.define(PktsFormSection.tagName, PktsFormSection);
+customElements.define(
+  PktsFormSection.tagName,
+  PktsFormSection,
+);
