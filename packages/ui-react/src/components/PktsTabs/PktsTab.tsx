@@ -14,10 +14,24 @@ const PktsTab: React.FC<PktsTabProps> = ({
   children,
   className = "",
   isActive = false,
+  variant = "default",
+  href,
+  label,
 }) => {
   return (
-    <li className={clsx("pkts-tab", isActive && "pkts-active", className)}>
-      {children}
+    <li
+      className={clsx(
+        "pkts-tab",
+        isActive && "pkts-active",
+        variant === "branded" && "pkts-branded",
+        className,
+      )}
+    >
+      {href !== undefined || label !== undefined ? (
+        <a href={href}>{label}</a>
+      ) : (
+        children
+      )}
     </li>
   );
 };

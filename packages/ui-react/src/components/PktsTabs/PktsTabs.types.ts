@@ -1,16 +1,18 @@
 import React from "react";
 
 export interface PktsTabProps {
-  children: React.ReactNode;
+  children?: React.ReactNode;
   className?: string;
   isActive?: boolean;
+  variant?: "default" | "branded";
+  href?: string;
+  label?: string;
 }
 
 export interface PktsTabsProps {
   children: React.ReactNode;
   className?: string;
-  border?: boolean;
-  verticalPadding?: boolean;
+  hasBorder?: boolean;
 }
 // TODO: fix
 // import React, { ComponentPropsWithoutRef } from "react";

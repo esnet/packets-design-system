@@ -1,8 +1,10 @@
 .pkts-tabs {
-  --tabGaps: var(--pkts-size-spacing-xxsmall, 4px);
+  --tabGaps: var(--pkts-size-spacing-small, 16px);
 
   display: block;
-  padding: var(--pkts-size-spacing-xxsmall, 4px);
+  padding:
+  var(--pkts-size-spacing-xsmall, 8px)
+  var(--pkts-size-spacing-small, 12px);
   width: fit-content;
 
   background: var(--pkts-color-light-surface-1, #e3e3e3);
@@ -14,10 +16,6 @@
   flex-direction: row;
   align-items: flex-start;
   gap: var(--tabGaps, 4px);
-}
-
-.dark .pkts-tabs {
-  background: var(--pkts-color-dark-surface-1, #3d3d3d);
 }
 
 .pkts-tabs > .tab-list {
@@ -33,11 +31,7 @@
 .pkts-tabs.pkts-has-border {
   border-radius: var(--pkts-size-spacing-xsmall, 8px);
   border: var(--pkts-size-border-width-small, 2px) solid
-    var(--pkts-color-core-white-200, #f2f2f2);
-}
-
-.dark .pkts-tabs.pkts-has-border {
-  border-color: var(--pkts-color-core-black-400, #565657);
+    var(--pkts-color-actions-default-active, #f2f2f2);
 }
 
 .pkts-tabs.pkts-no-padding {

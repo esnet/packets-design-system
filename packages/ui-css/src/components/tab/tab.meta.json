@@ -1,0 +1,54 @@
+{
+  "id": "tab",
+  "category": [
+    "Navigation",
+    "Sectional"
+  ],
+  "figmaNodeId": "9156:362",
+  "packages": [
+    "ui-css",
+    "ui-web",
+    "ui-react"
+  ],
+  "markup": "<li class=\"pkts-tab\"><a class=\"copy\" href=\"{href}\">{label}</a></li>",
+  "demo": {
+    "props": {
+      "href": "#",
+      "label": "Tab Label"
+    }
+  },
+  "props": {
+    "href": {
+      "type": "string"
+    },
+    "label": {
+      "type": "string"
+    },
+    "isActive": {
+      "type": "boolean",
+      "css": {
+        "class": "pkts-active"
+      }
+    },
+    "variant": {
+      "options": {
+        "default": null,
+        "branded": "pkts-branded"
+      }
+    }
+  },
+  "overview": "A single tab item used as a child of PktsTabs. Renders as a list item with an anchor link inside. The `pkts-active` state class marks the currently selected tab. The `branded` variant applies brand color styling.",
+  "bestPractices": {
+    "whenToUse": [
+      "As a direct child of PktsTabs to represent one switchable view or content section"
+    ],
+    "do": [
+      "Apply `isActive` to the tab that corresponds to the currently visible content",
+      "Use `variant=\"branded\"` when the tab strip uses brand color styling"
+    ],
+    "dont": [
+      "Use PktsTab outside of a PktsTabs container",
+      "Apply `isActive` to more than one tab at a time"
+    ]
+  }
+}
