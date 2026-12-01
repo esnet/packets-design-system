@@ -1,0 +1,31 @@
+.pkts-input-row .input-message {
+  width: inherit;
+  font: var(--pkts-typography-label-1-sans-font, 400 16px/120% var(--pkts-font-family-body-sans));
+}
+
+.pkts-input-row.pkts-label-bottom .input-message {
+  order: -1;
+}
+
+.pkts-input-row.pkts-label-right .input-message {
+  order: 2;
+}
+
+.pkts-input-row.pkts-label-right .input-message,
+.pkts-input-row.pkts-label-left .input-message {
+  flex-basis: 100%;
+}
+
+.input-message.pkts-error {
+  color: var(--pkts-color-error, #d61200);
+}
+
+.input-message.pkts-success {
+  color: var(--pkts-color-success, #0e8a0e);
+}
+
+
+.input-message.pkts-warning {
+  color: var(--pkts-color-warning, yellow);
+}
+

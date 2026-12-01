@@ -1,0 +1,22 @@
+{
+  "id": "input-message",
+  "category": [
+    "Controls",
+    "Form Structure"
+  ],
+  "packages": [
+    "ui-css"
+  ],
+  "markup": "<span class=\"input-message\">Example Input Message</span>",
+  "props": {
+    "type": {
+      "options": {
+        "required": null,
+        "success": "pkts-success",
+        "error": "pkts-error",
+        "warning": "pkts-warning"
+      }
+    }
+  },
+  "overview": "InputMessage displays a contextual caption beneath a form input, communicating error or success validation feedback. It is used inside InputRow and pkts-form-input-* components."
+}
