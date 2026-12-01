@@ -65,6 +65,10 @@ pkts-accordion {
   display: flex
 }
 
+.pkts-accordion.pkts-branded .pkts-accordion-header .pkts-button {
+  color: var(--pkts-color-actions-copy);
+}
+
 /* Open button */
 
 .pkts-accordion .pkts-accordion-open-btn {
