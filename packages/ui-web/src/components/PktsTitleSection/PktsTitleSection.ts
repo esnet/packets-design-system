@@ -15,7 +15,7 @@ export class PktsTitleSection
   // direction and background are styled purely with CSS attribute
   // selectors, so only the attributes that change the DOM are observed.
   static get observedAttributes() {
-    return ["title", "subtitle", "icon", "icon-target", "icon-position"];
+    return ["title", "subtitle", "icon", "icon-target", "icon-position", 'direction', 'background'];
   }
 
   get title(): string {

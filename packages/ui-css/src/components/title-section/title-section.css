@@ -45,6 +45,7 @@ pkts-title-section[direction="horizontal"],
 }
 
 :is(pkts-title-section[direction="horizontal"], .pkts-title-section.horizontal) > :is(h1, h4) {
+  white-space: nowrap;
   margin: 0;
 }
 
