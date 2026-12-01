@@ -5,7 +5,8 @@
 }
 
 .pkts-tooltip .pkts-tooltip-anchor {
-  display: contents;
+  display: inline-flex;
+  align-items: center;
 }
 
 .pkts-tooltip .pkts-tooltip-popup {
