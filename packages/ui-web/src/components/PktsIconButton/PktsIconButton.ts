@@ -27,10 +27,10 @@ export class PktsIconButton
     this.setAttribute("variant", v ?? "secondary");
   }
 
-  get size(): "medium" | "xxlarge" {
+  get size(): "small" | "medium" | "xxlarge" {
     return (this.getAttribute("size") as any) ?? "medium";
   }
-  set size(v: "medium" | "xxlarge") {
+  set size(v: "small" | "medium" | "xxlarge") {
     this.setAttribute("size", v);
   }
 

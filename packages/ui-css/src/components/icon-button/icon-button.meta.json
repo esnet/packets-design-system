@@ -29,6 +29,13 @@
         "simple": "pkts-simple"
       }
     },
+    "size": {
+      "options": {
+        "small": "pkts-small",
+        "medium": "pkts-medium",
+        "xxlarge": "pkts-xxlarge"
+      }
+    },
     "disabled": {
       "type": "boolean",
       "css": {
