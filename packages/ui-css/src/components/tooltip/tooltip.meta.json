@@ -13,7 +13,7 @@
       "tooltipTitle": "Tooltip Title",
       "showTitle": true,
       "description": "Supplementary information about this element.",
-      "position": "Top left"
+      "position": "top-left"
     }
   },
   "props": {
