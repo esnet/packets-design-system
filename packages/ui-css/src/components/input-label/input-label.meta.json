@@ -1,0 +1,12 @@
+{
+  "id": "input-label",
+  "category": [
+    "Controls",
+    "Form Structure"
+  ],
+  "packages": [
+    "ui-css"
+  ],
+  "markup": "<label class=\"pkts-input-label\">Input Label Example</label>",
+  "overview": "Label is a lightweight wrapper around a native `<label>` element that renders a label text, an optional required asterisk, and an optional error message below the wrapped input."
+}
