@@ -1,0 +1,38 @@
+{
+  "id": "comma-seperated-list",
+  "category": [
+    "Foundation",
+    "Rich Text"
+  ],
+  "packages": [
+    "ui-css",
+    "ui-web",
+    "ui-react"
+  ],
+  "markup": "<ul class=\"pkts-comma-seperated-list\"><li class=\"comma-separated-list-item\">Item One</li><li class=\"comma-separated-list-item\">Item Two</li><li class=\"comma-separated-list-item\">Item Three</li></ul>",
+  "demo": {
+    "props": {
+      "items": "[\"Item One\", \"Item Two\", \"Item Three\"]"
+    }
+  },
+  "props": {
+    "items": {
+      "type": "json",
+      "required": true,
+      "description": "Array of strings to display as a comma-separated inline list."
+    }
+  },
+  "overview": "CommaSeperatedList renders an array of items as an inline `<ul>` where each item is displayed without bullets and separated by a trailing comma — except for the last item. It is a purely presentational component with no interactive states.",
+  "bestPractices": {
+    "whenToUse": [
+      "Showing comma-separated values as an HTML list rather than plain text (better for accessibility and copying)"
+    ],
+    "do": [
+      "Keep items concise — long values in an inline list can make content hard to scan"
+    ],
+    "dont": [
+      "Use this component for ordered or hierarchical lists — use a standard `<ol>` or `<ul>` instead",
+      "Nest CommaSeperatedList inside another CommaSeperatedList"
+    ]
+  }
+}
