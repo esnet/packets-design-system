@@ -1,50 +1,52 @@
 import * as React from "react";
 import clsx from "clsx";
 import { PktsInputRowProps } from "./PktsInputRow.types";
-import { CircleQuestionMark } from "lucide-react";
+import PktsTooltip from "../PktsTooltip";
 
-/**
- * PktsInputRow component, a composable input label with extended functionality for error/success caption, tooltips, and layout.
- *
- * PktsInputRow's label wraps around the input element, linking them automatically.
- *
- * It's recommended to wrap all inputs with PktsInputRow, and to give all inputs a name.
- *
- * @param {PktsInputRowProps} props
- * @returns {React.ReactElement}
- */
 export function PktsInputRow({
   label,
   children,
-  error = false,
-  success = false,
+  errorMessage,
+  successMessage,
+  warningMessage,
   required = false,
   disabled = false,
   labelPlacement = "top",
   tooltip,
-  ...props
 }: PktsInputRowProps) {
-  const caption = React.useMemo(() => {
-    if (error) {
-      const errorText = typeof error === "boolean" ? "Error" : error;
-      return (
-        <span className="pkts-input-row-caption pkts-error">{errorText}</span>
-      );
-    }
+  const labelEl = (
+    <div className={clsx("pkts-input-label", disabled && "pkts-disabled")}>
+      {label}
+    </div>
+  );
 
-    if (success) {
-      const successText = typeof success === "boolean" ? "Success" : success;
-      return (
-        <span className="pkts-input-row-caption pkts-success">
-          {successText}
+  const header = tooltip ? (
+    <div className="pkts-input-row-header">
+      {labelEl}
+      <PktsTooltip description={tooltip} />
+    </div>
+  ) : labelEl;
+
+  const statusText = errorMessage || successMessage || warningMessage;
+  const statusType = errorMessage
+    ? "pkts-error"
+    : successMessage
+      ? "pkts-success"
+      : "pkts-warning";
+
+  const footer = (required || statusText) ? (
+    <div className="pkts-input-row-footer">
+      <span className="input-message">{required ? "Required" : ""}</span>
+      {statusText && (
+        <span className={`input-message pkts-input-row-status ${statusType}`}>
+          {statusText}
         </span>
-      );
-    }
-  }, [error, success]);
+      )}
+    </div>
+  ) : null;
 
   return (
-    <label
-      {...props}
+    <div
       className={clsx(
         "pkts-input-row",
         labelPlacement === "top" && "pkts-label-top",
@@ -53,20 +55,10 @@ export function PktsInputRow({
         labelPlacement === "bottom" && "pkts-label-bottom",
       )}
     >
-      <span
-        className={clsx("pkts-input-row-label", disabled && "pkts-disabled")}
-        title={tooltip}
-      >
-        {label}
-        {required && <span className="pkts-input-row-required">*</span>}
-        {tooltip && (
-          // TODO: Replace with actual PktsTooltip when created
-          <CircleQuestionMark className="pkts-input-row-tooltip-icon" />
-        )}
-      </span>
+      {header}
       {children}
-      {caption}
-    </label>
+      {footer}
+    </div>
   );
 }
 

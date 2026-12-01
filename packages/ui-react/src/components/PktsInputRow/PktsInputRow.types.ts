@@ -1,24 +1,19 @@
-import { ComponentPropsWithoutRef } from "react";
 import * as React from "react";
 
-export interface PktsInputRowProps extends ComponentPropsWithoutRef<"label"> {
-  /** Text label shown above the input. */
-  label: string;
-  /** The `PktsInput*` element. Recommended to not put anything else, except the input element. */
-  children: React.ReactNode;
-  /** If truthy, render a error caption underneath the input.
-   * If a string is provided, render that string as the caption.
-   * If both error and success are provided, error takes precedence. */
-  error?: boolean | string;
-  /** If truthy, render a success caption underneath the input.
-   * If a string is provided, render that string as the caption. */
-  success?: boolean | string;
-  /** Whether to disable this input. Be sure to pass it to the input child as well. */
-  disabled?: boolean;
-  /** Whether to add a red asterisk to the end of the label, visually indicating this is a required input. */
+export type PktsInputRowLabelPlacement = "top" | "left" | "right" | "bottom";
+
+export interface PktsInputRowProps {
+  label?: string;
+  labelPlacement?: PktsInputRowLabelPlacement;
   required?: boolean;
-  /** When provided, a question mark icon will appear to the right of the label, and when hovering, this tooltip text will be shown. */
+  disabled?: boolean;
+  /** When provided, renders a PktsTooltip next to the label inside a pkts-input-row-header wrapper. */
   tooltip?: string;
-  /** Where to place the label, defaults to top. Use top for all text inputs, and only use left and right for non-full-width input cases such as switches and check boxes. Bottom is left as an option, but should almost never be used. */
-  labelPlacement?: "top" | "left" | "right" | "bottom";
+  /** Error message displayed on the right below the input. Takes precedence over successMessage and warningMessage. */
+  errorMessage?: string;
+  /** Success message displayed on the right below the input. */
+  successMessage?: string;
+  /** Warning message displayed on the right below the input. */
+  warningMessage?: string;
+  children?: React.ReactNode;
 }

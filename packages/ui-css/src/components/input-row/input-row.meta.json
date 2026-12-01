@@ -1,0 +1,79 @@
+{
+  "id": "input-row",
+  "category": [
+    "Controls",
+    "Form Structure"
+  ],
+  "figmaNodeId": "9764:16140",
+  "packages": [
+    "ui-css",
+    "ui-web",
+    "ui-react"
+  ],
+  "markup": "<div class=\"pkts-input-row\"></div>",
+  "demo": {
+    "props": {
+      "label": "Input Row Example"
+    },
+    "slots": {
+      "default": "<pkts-input-text></pkts-input-text>",
+      "components": ["pkts-input-label", "pkts-input-message", "pkts-tooltip"]
+    }
+  },
+  "props": {
+    "label": {
+      "type": "string"
+    },
+    "labelPlacement": {
+      "options": {
+        "top": "pkts-label-top",
+        "left": "pkts-label-left",
+        "right": "pkts-label-right",
+        "bottom": "pkts-label-bottom"
+      }
+    },
+    "errorMessage": {
+      "type": "string",
+      "description": "Error message displayed on the right below the input. Takes precedence over successMessage and warningMessage."
+    },
+    "successMessage": {
+      "type": "string",
+      "description": "Success message displayed on the right below the input. Shown when errorMessage is not set."
+    },
+    "warningMessage": {
+      "type": "string",
+      "description": "Warning message displayed on the right below the input. Shown when errorMessage and successMessage are not set."
+    },
+    "required": {
+      "type": "boolean",
+      "description": "Displays a required asterisk next to the label and a 'Required' message on the left below the input."
+    },
+    "disabled": {
+      "type": "boolean",
+      "css": {
+        "attribute": "disabled"
+      }
+    },
+    "tooltip": {
+      "type": "string"
+    }
+  },
+  "overview": "InputRow is a composable label wrapper that links a text label directly to any input element, just like the label tag. It supports a footer row below the input: a 'Required' message on the left when `required` is set, and an error, success, or warning message on the right via `errorMessage`, `successMessage`, or `warningMessage`. Additional support for a tooltip icon and flexible label placement makes it the recommended way to wrap all `PktsInput*` components. For a simpler use case without these features, consider `PktsInputLabel` instead.",
+  "bestPractices": {
+    "whenToUse": [
+      "Use InputRow to wrap every text input, email input, number input, password input, or text area in a form",
+      "Use InputRow when you need to show validation feedback (error, success, or warning) or a required indicator below the input"
+    ],
+    "do": [
+      "Always give the wrapped input a `name` attribute so labels and form data stay linked correctly",
+      "Pass `disabled` to both InputRow and the child input so the label and input are styled consistently",
+      "Use `labelPlacement=\"left\"` or `\"right\"` only for compact inline inputs like switches and checkboxes",
+      "Use `errorMessage` for field-level validation feedback — it takes precedence over `successMessage` and `warningMessage`"
+    ],
+    "dont": [
+      "Don't nest more than one input element inside a single InputRow",
+      "Don't place `labelPlacement=\"bottom\"` in normal forms — use it only in rare layout-driven scenarios",
+      "Don't set more than one of `errorMessage`, `successMessage`, or `warningMessage` at the same time — only the highest-priority one will show"
+    ]
+  }
+}
