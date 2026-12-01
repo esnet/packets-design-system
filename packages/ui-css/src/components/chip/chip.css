@@ -22,51 +22,53 @@
   font: var(--pkts-typography-label-1-sans-font, 400 12px/120% var(--pkts-font-family-body-sans));
 
   /* Interaction */
-  cursor: pointer;
+  cursor: default;
   outline: none;
   transition: border-color, background-color var(--pkts-time-duration-quick, 250ms) ease;
 }
 
+/* Interactable modifier — enables pointer cursor and interactive states */
+
+.pkts-chip.pkts-interactable {
+  cursor: pointer;
+}
+
 /* Hover state */
 
-.pkts-chip:hover:not(.pkts-disabled) {
+.pkts-chip.pkts-interactable:hover:not(.pkts-disabled) {
   background-color: var(--pkts-color-actions-default-hover, #C2C2C2);
 }
 
 /* Focus state */
 
-.pkts-chip:focus:not(.pkts-disabled) {
+.pkts-chip.pkts-interactable:focus:not(.pkts-disabled) {
   background-color: var(--pkts-color-actions-default-hover, #B3B3B3);
 }
 
-/* Active state */
+/* Active/pressed state */
 
-.pkts-chip:active:not(.pkts-disabled) {
+.pkts-chip.pkts-interactable:active:not(.pkts-disabled) {
   background-color: var(--pkts-color-actions-default-active, #cff1ff);
-
-  /* border-color: var(--pkts-color-core-blue-500, #00a0d6);
-  background-color: var(--pkts-color-core-blue-100, #cff1ff);
-  color: var(--pkts-color-core-blue-800, #00608c); */
 }
 
-/* Outline variant */
+/* Outlined variant */
 
-.pkts-chip.pkts-outline {
+.pkts-chip.pkts-outlined {
   background-color: transparent;
   border-color: var(--pkts-color-actions-grey, #CCC);
 }
 
-.pkts-chip.pkts-outline:hover:not(.pkts-disabled) {
+.pkts-chip.pkts-outlined.pkts-interactable:hover:not(.pkts-disabled) {
   background-color: var(--pkts-color-actions-default-rest, #F2F2F2);
   border-color: var(--pkts-color-actions-default-hover, #CCC);
 }
 
-.pkts-chip.pkts-outline:focus:not(.pkts-disabled) {
+.pkts-chip.pkts-outlined.pkts-interactable:focus:not(.pkts-disabled) {
   background-color: var(--pkts-color-actions-default-rest, #F2F2F2);
   border-color: var(--pkts-color-actions-default-hover, #CCC);
 }
 
-.pkts-chip.pkts-outline:active:not(.pkts-disabled) {
+.pkts-chip.pkts-outlined.pkts-interactable:active:not(.pkts-disabled) {
   background-color: var(--pkts-color-actions-grey, #ccc);
   border-color: var(--pkts-color-actions-default-active, #ccc);
 }

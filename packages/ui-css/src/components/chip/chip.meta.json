@@ -1,0 +1,63 @@
+{
+  "id": "chip",
+  "category": [
+    "Content Display",
+    "Metadata & Identity"
+  ],
+  "figmaNodeId": "9901:16243",
+  "packages": [
+    "ui-css",
+    "ui-web",
+    "ui-react"
+  ],
+  "markup": "<span class=\"pkts-chip\">Label</span>",
+  "demo": {
+    "slots": {
+      "default": "Chip label"
+    }
+  },
+  "props": {
+    "variant": {
+      "options": {
+        "default": null,
+        "outlined":"pkts-outlined"
+      }
+    },
+    "rounded": {
+      "type": "boolean",
+      "css": true
+    },
+    "interactable": {
+      "type": "boolean"
+    },    
+    "disabled": {
+      "type": "boolean",
+      "css": {
+        "attribute": "disabled"
+      }
+    },
+    "deletable": {
+      "type": "boolean",
+      "packages": ["ui-web", "ui-react"]
+    },
+    "onDelete": {
+      "type": "string"
+    }
+  },
+  "overview": "Chip is a compact, interactive label built on an HTML button element. It supports hover, focus, active, and disabled states, and can optionally render a delete (X) icon to trigger a callback. Chips come in two visual variants (`primary` and `outline`) and can be fully rounded or use standard large corner radius. Use `ChipGroup` when you need to display a collection of chips in a consistent wrapping layout.",
+  "bestPractices": {
+    "whenToUse": [
+      "Displaying filterable tags, categories, or metadata labels that a user can interact with",
+      "Showing removable selections (e.g. applied filters) via the delete variant"
+    ],
+    "do": [
+      "Prefer the `outline` variant when chips appear on a colored or busy background",
+      "Provide meaningful, concise label text as `children`"
+    ],
+    "dont": [
+      "Use the rounded variant when pairing with avatar component",
+      "Place multiple click actions on a chip. Use `onDelete` for deletion and `onClick` for navigation, not both simultaneously",
+      "Use chips as primary navigation. Use a Button component or a link instead"
+    ]
+  }
+}

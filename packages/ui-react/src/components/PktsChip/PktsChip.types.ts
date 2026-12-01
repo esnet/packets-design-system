@@ -2,7 +2,9 @@ import * as React from "react";
 
 export interface PktsChipProps
   extends React.ComponentPropsWithoutRef<"button"> {
-  variant?: "primary" | "outline";
+  variant?: "default" | "outlined";
+  /** When true, enables hover, pressed, and selected interaction states. When false or omitted, the chip is purely visual and does not respond to mouse. */
+  interactable?: boolean;
   /** For prepending icons or avatars, ideally using `ESIcon` or `ESAvatar`. */
   prepend?: React.ReactNode;
   /** For appending icons or avatars, ideally using `ESIcon` or `ESAvatar`. */

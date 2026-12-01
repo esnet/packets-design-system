@@ -6,14 +6,21 @@ export class PktsChip extends SlottedComponent implements PktsChipProps {
   static tagName = "pkts-chip";
 
   static get observedAttributes() {
-    return ["variant", "rounded", "disabled", "deletable"];
+    return ["variant", "rounded", "disabled", "deletable", "interactable"];
   }
 
-  get variant(): "primary" | "outline" {
-    return (this.getAttribute("variant") as any) ?? "primary";
+  get variant(): "default" | "outlined" {
+    return (this.getAttribute("variant") as any) ?? "default";
   }
-  set variant(v: "primary" | "outline") {
-    this.setAttribute("variant", v ?? "primary");
+  set variant(v: "default" | "outlined") {
+    this.setAttribute("variant", v ?? "default");
+  }
+
+  get interactable(): boolean {
+    return this.hasAttribute("interactable");
+  }
+  set interactable(v: boolean) {
+    v ? this.setAttribute("interactable", "") : this.removeAttribute("interactable");
   }
 
   get rounded(): boolean {
@@ -128,12 +135,16 @@ export class PktsChip extends SlottedComponent implements PktsChipProps {
     // Build class list
     const classes = ["pkts-chip"];
 
-    if (this.variant === "outline") {
-      classes.push("pkts-outline");
+    if (this.variant === "outlined") {
+      classes.push("pkts-outlined");
     }
 
     if (this.rounded) {
       classes.push("pkts-rounded");
+    }
+
+    if (this.interactable) {
+      classes.push("pkts-interactable");
     }
 
     if (this.disabled) {

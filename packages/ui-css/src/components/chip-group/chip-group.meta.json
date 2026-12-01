@@ -1,0 +1,39 @@
+{
+  "id": "chip-group",
+  "category": [
+    "Content Display",
+    "Metadata & Identity"
+  ],
+  "figmaNodeId": "9912:22433",
+  "packages": [
+    "ui-css",
+    "ui-web",
+    "ui-react"
+  ],
+  "markup": "<div class=\"pkts-chip-group\">Label</div>",
+  "demo": {
+    "slots": {
+      "default": "<pkts-chip>Chip label 1</pkts-chip><pkts-chip>Chip label 2</pkts-chip><pkts-chip>Chip label 3</pkts-chip>",
+      "components": ["pkts-chip"]
+    }
+  },
+  "props": {
+    "className": {
+      "type": "string"
+    }
+  },
+  "overview": "ChipGroup is a composable container that arranges a collection of `Chip` components in an inline, wrapping flex layout with consistent spacing. Use this component whenever you need to display multiple chips together, such as a set of applied filters.",
+  "bestPractices": {
+    "whenToUse": [
+      "Displaying a collection of filter chips or tag selections as a cohesive group",
+      "Allowing the group layout to wrap naturally when chips exceed the available width"
+    ],
+    "do": [
+      "Only include `PktsChip` elements as children, other elements will be filtered out",
+      "Let the group wrap naturally rather than constraining it to a fixed single row"
+    ],
+    "dont": [
+      "Use ChipGroup for a single chip - render a standalone `Chip` instead"
+    ]
+  }
+}
