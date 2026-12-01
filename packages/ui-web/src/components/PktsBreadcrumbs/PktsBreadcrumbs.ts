@@ -1,44 +1,59 @@
-import { SlottedComponent } from "../../lib/SlottedComponent";
+import { PktsBreadcrumbItem, PktsBreadcrumbsProps } from "./PktsBreadcrumbs.types";
 
-export class PktsBreadcrumbs extends SlottedComponent {
+export class PktsBreadcrumbs extends HTMLElement implements PktsBreadcrumbsProps {
   static tagName = "pkts-breadcrumbs";
+
   static get observedAttributes() {
-    return ["class"];
+    return ["breadcrumbs"];
   }
 
-  private containerEl!: HTMLUListElement;
+  get breadcrumbs(): PktsBreadcrumbItem[] {
+    try {
+      return JSON.parse(this.getAttribute("breadcrumbs") ?? "[]");
+    } catch {
+      return [];
+    }
+  }
+  set breadcrumbs(v: PktsBreadcrumbItem[]) {
+    this.setAttribute("breadcrumbs", JSON.stringify(v));
+  }
 
-  constructor() {
-    super();
+  connectedCallback(): void {
+    this.render();
   }
 
   attributeChangedCallback(
-    name: string,
+    _name: string,
     oldVal: string | null,
     newVal: string | null,
-  ) {
+  ): void {
     if (oldVal !== newVal) this.render();
   }
 
-  protected _renderInitial(): void {
-    this.innerHTML = `
-            <ul class="pkts-breadcrumbs">
-                <slot></slot>
-            </ul>
-        `;
+  private render(): void {
+    const items = this.breadcrumbs;
 
-    this.containerEl = this.querySelector("ul")!;
-  }
+    const ul = document.createElement("ul");
+    ul.className = "pkts-breadcrumbs";
 
-  protected render(): void {
-    if (!this.containerEl) return;
+    items.forEach((item, index) => {
+      const li = document.createElement("li");
+      const isLast = index === items.length - 1;
 
-    this.containerEl.className = [
-      "pkts-breadcrumbs",
-      this.getAttribute("class") || "",
-    ]
-      .filter(Boolean)
-      .join(" ");
+      if (isLast) {
+        // Current page — no link
+        li.textContent = item.children;
+      } else {
+        const a = document.createElement("a");
+        a.href = item.href;
+        a.textContent = item.children;
+        li.appendChild(a);
+      }
+
+      ul.appendChild(li);
+    });
+
+    this.replaceChildren(ul);
   }
 }
 
