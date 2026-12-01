@@ -51,7 +51,7 @@ pkts-icon {
 }
 
 /* Input wrappers */
-pkts-input-checkbox,
+/* pkts-input-checkbox,
 pkts-input-email,
 pkts-input-number,
 pkts-input-password,
@@ -60,7 +60,7 @@ pkts-input-search,
 pkts-input-switch,
 pkts-input-text {
   display: inline-flex;
-}
+} */
 
 /* ============================================
    DISABLED STATE
@@ -206,19 +206,22 @@ a.pkts-icon-button.pkts-simple pkts-icon {
 a.pkts-icon-button.pkts-simple:hover {
   background-color: transparent; 
   border: none; 
+  box-shadow: none;
 }
 
 .pkts-icon-button.pkts-simple:hover pkts-icon,
 a.pkts-icon-button.pkts-simple:hover pkts-icon { 
+  background-color: transparent; 
+  border: none; 
   color: var(--pkts-color-actions-default-hover, #c3c7d9);
 }
-
 
 .pkts-icon-button.pkts-simple:active,
 a.pkts-icon-button.pkts-simple:active {
   background-color: transparent; 
   border: none; 
   color: var(--pkts-color-actions-default-active, #c3c7d9);
+  box-shadow: none;
 }
 
 .pkts-icon-button.pkts-simple:active pkts-icon,
@@ -393,7 +396,8 @@ a.pkts-icon-button.pkts-square {
 .pkts-input-number.pkts-error,
 .pkts-input-search.pkts-error,
 .pkts-input-text-area.pkts-error,
-.pkts-input-select.pkts-error {
+.pkts-input-select.pkts-error,
+.pkts-input-select-multi.pkts-error {
   box-shadow: 0 0 0 var(--pkts-size-border-width-xsmall) var(--pkts-color-error, #A6111B), 0 0 3px var(--pkts-size-border-width-xsmall) var(--pkts-color-error, #A6111B);
 }
 
@@ -405,7 +409,10 @@ a.pkts-icon-button.pkts-square {
 .pkts-input-text-area:has(*:active):not(.pkts-disabled),
 .pkts-input-select:hover:not(.pkts-disabled):not(.pkts-readonly),
 .pkts-input-select:focus-within:not(.pkts-disabled):not(.pkts-readonly),
-.pkts-input-select:has(*:active):not(.pkts-disabled):not(.pkts-readonly) {
+.pkts-input-select:has(*:active):not(.pkts-disabled):not(.pkts-readonly),
+.pkts-input-select-multi:hover:not(.pkts-disabled):not(.pkts-readonly),
+.pkts-input-select-multi:focus-within:not(.pkts-disabled):not(.pkts-readonly),
+.pkts-input-select-multi:has(*:active):not(.pkts-disabled):not(.pkts-readonly) {
   box-shadow: 0 0 3px var(--pkts-size-border-width-xsmall) var(--pkts-color-primary, #0088B5), 0 0 0 var(--pkts-size-border-width-xsmall) var(--pkts-color-primary, #0088B5);
 }
 
