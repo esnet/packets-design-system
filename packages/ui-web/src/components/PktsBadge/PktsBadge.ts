@@ -1,8 +1,7 @@
 import { SlottedComponent } from "../../lib/SlottedComponent";
+import { PktsBadgeProps, PktsBadgeVariant } from "./PktsBadge.types";
 
-type PktsBadgeColor = "grape" | "teal" | "berry" | "orange";
-
-export class PktsBadge extends SlottedComponent {
+export class PktsBadge extends SlottedComponent implements PktsBadgeProps {
   static tagName = "pkts-badge";
 
   static get observedAttributes() {
@@ -15,11 +14,11 @@ export class PktsBadge extends SlottedComponent {
     super();
   }
 
-  get variant(): PktsBadgeColor | null {
-    return this.getAttribute("variant") as PktsBadgeColor | null;
+  get variant(): PktsBadgeVariant | undefined {
+    return (this.getAttribute("variant") as PktsBadgeVariant) ?? undefined;
   }
-  set variant(v: PktsBadgeColor | null) {
-    if (v) this.setAttribute("variant", v);
+  set variant(v: PktsBadgeVariant | undefined) {
+    if (v && v !== "default") this.setAttribute("variant", v);
     else this.removeAttribute("variant");
   }
 
