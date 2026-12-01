@@ -17,7 +17,8 @@
       "direction": "horizontal"
     },
     "slots": {
-      "default": "<pkts-button label=\"Button 1\"></pkts-button><pkts-button label=\"Button 2\"></pkts-button><pkts-button label=\"Button 3\"></pkts-button>"
+      "default": "<pkts-button label=\"Default\"></pkts-button><pkts-button label=\"Branded\" variant=\"branded\"></pkts-button><pkts-button label=\"Destructive\" variant=\"destructive\"></pkts-button>",
+      "components": ["pkts-button", "pkts-icon-button"]
     }
   },
   "props": {
