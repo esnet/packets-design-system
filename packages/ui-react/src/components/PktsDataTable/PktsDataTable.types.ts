@@ -1,10 +1,13 @@
 /* eslint-disable no-unused-vars */
 import React from "react";
 
+export type PktsDataTableVariant = "default" | "branded" | "simple";
+
 export type PktsDataTableProps = {
   children: React.ReactNode;
   style?: React.CSSProperties;
   className?: string;
+  variant?: PktsDataTableVariant;
 };
 
 export type PktsDataTableType = PktsDataTableProps;
