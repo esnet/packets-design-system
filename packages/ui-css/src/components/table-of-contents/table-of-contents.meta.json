@@ -20,7 +20,8 @@
       "type": "boolean"
     },
     "renderSectionLink": {
-      "type": "string"
+      "packages": ["ui-react"],
+      "description": "Optional render function for each section link. Receives a SectionLinkType and returns a ReactNode. Use this to swap the default anchor for a router Link or custom component."
     }
   },
   "overview": "PktsTableOfContents renders a navigational list of anchor links representing the sections of a page. It supports an optional sticky positioning mode that keeps the component fixed at the top of the viewport as the user scrolls. Pass a list of link objects and an optional custom render function to control how each section link is displayed.",
