@@ -33,6 +33,6 @@ export interface PktsInputSelectMultiProps {
   loading?: boolean;
   /** Array of options to render. Can be used instead of or alongside `children`. */
   options?: PktsInputSelectMultiOption[];
-  /** List of `PktsInputOption` options to show. Any children that are not of `PktsInputOption` are filtered out. */
+  /** List of `PktsInputSelectOption` options to show. Any children that are not of `PktsInputSelectOption` are filtered out. */
   children?: ReactNode;
 }

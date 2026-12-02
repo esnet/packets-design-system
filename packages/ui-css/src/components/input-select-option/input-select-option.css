@@ -1,4 +1,4 @@
-.pkts-input-option {
+.pkts-input-select-option {
   display: flex;
   padding: var(--pkts-size-spacing-xsmall, 8px);
   padding-right: var(--pkts-size-spacing-xxsmall, 4px);
@@ -17,18 +17,18 @@
   font: inherit;
 }
 
-.pkts-input-option:hover,
-.pkts-input-option:focus {
+.pkts-input-select-option:hover,
+.pkts-input-select-option:focus {
   cursor: pointer;
   background-color: var(--pkts-color-light-surface-1, #cccccc);
 }
 
-.dark .pkts-input-option:hover,
-.dark .pkts-input-option:focus {
+.dark .pkts-input-select-option:hover,
+.dark .pkts-input-select-option:focus {
   background-color: var(--pkts-color-dark-surface-1, #252526);
 }
 
-.pkts-input-option .pkts-input-option-label {
+.pkts-input-select-option .pkts-input-select-option-label {
   flex: 1;
   min-width: 0;
   white-space: nowrap;
@@ -37,30 +37,31 @@
   text-align: left;
 }
 
-.pkts-input-option.pkts-disabled {
+.pkts-input-select-option.pkts-disabled {
   cursor: not-allowed;
   user-select: none;
   pointer-events: none;
 }
 
-.pkts-input-option.pkts-selected {
+.pkts-input-select-option.pkts-selected {
   background-color: var(--pkts-color-light-surface-1, #cccccc);
 }
 
-.dark .pkts-input-option.pkts-selected {
+.dark .pkts-input-select-option.pkts-selected {
   background-color: var(--pkts-color-dark-surface-1, #252526);
 }
 
-.pkts-input-option > svg {
+.pkts-input-select-option > svg,
+.pkts-input-select-option > pkts-icon {
   flex-shrink: 0;
   width: 20px;
   height: 20px;
 }
 
-.pkts-input-option.pkts-selected > svg {
+.pkts-input-select-option.pkts-selected > svg {
   color: var(--pkts-color-light-primary, #0088b5);
 }
 
-.dark .pkts-input-option.pkts-selected > svg {
+.dark .pkts-input-select-option.pkts-selected > svg {
   color: var(--pkts-color-dark-secondary, #004573);
 }

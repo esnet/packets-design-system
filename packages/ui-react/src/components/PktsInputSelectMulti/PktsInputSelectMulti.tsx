@@ -8,7 +8,7 @@ import { PktsInputSelectMultiProps } from "./PktsInputSelectMulti.types";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import PktsChip from "../PktsChip";
 import PktsChipGroup from "../PktsChipGroup";
-import PktsInputOption from "../PktsInputOption";
+import PktsInputSelectOption from "../PktsInputSelectOption";
 
 /**
  * Input Multi Select Component.
@@ -143,7 +143,7 @@ export function PktsInputSelectMulti({
   const optionsFromProp = useMemo(
     () =>
       (optionsProp ?? []).map(({ value, label }) => (
-        <PktsInputOption
+        <PktsInputSelectOption
           key={`multi-select-opt-${value}`}
           value={value}
           selected={selectedValues.includes(value)}
@@ -151,7 +151,7 @@ export function PktsInputSelectMulti({
           showIcon
         >
           {boldTokenInString(label, search.toLowerCase())}
-        </PktsInputOption>
+        </PktsInputSelectOption>
       )),
     [optionsProp, selectedValues, search, onClickFactory],
   );
@@ -162,7 +162,7 @@ export function PktsInputSelectMulti({
         if (
           !React.isValidElement(child) ||
           // @ts-ignore
-          child.type?.displayName !== "PktsInputOption"
+          child.type?.displayName !== "PktsInputSelectOption"
         )
           return;
 

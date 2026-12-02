@@ -80,8 +80,13 @@ export class PktsInputSelectMulti extends HTMLElement {
 
   private readonly _listboxId = `pkts-input-select-multi-options-${++nextId}`;
 
-  private _options: NormalizedOption[] = [];
+  private _jsonOptions: NormalizedOption[] = [];
+  private _slottedOptions: NormalizedOption[] = [];
   private _filteredOptions: NormalizedOption[] = [];
+
+  private get _options(): NormalizedOption[] {
+    return [...this._slottedOptions, ...this._jsonOptions];
+  }
   private _selectedValues: string[] = [];
   private _open = false;
   private _filterQuery = "";
@@ -149,12 +154,13 @@ export class PktsInputSelectMulti extends HTMLElement {
   }
 
   set options(value: PktsInputSelectMultiOption[]) {
-    this._options = normalizeOptions(value);
+    this._jsonOptions = normalizeOptions(value);
     this.render();
   }
 
   connectedCallback(): void {
     if (!this._containerEl) {
+      this._readSlottedOptions();
       this._renderInitial();
     }
 
@@ -192,17 +198,26 @@ export class PktsInputSelectMulti extends HTMLElement {
     this.render();
   }
 
+  private _readSlottedOptions(): void {
+    this._slottedOptions = Array.from(
+      this.querySelectorAll("pkts-input-select-option"),
+    ).map((el) => ({
+      value: el.getAttribute("value") ?? el.textContent?.trim() ?? "",
+      label: el.textContent?.trim() ?? "",
+    }));
+  }
+
   private _parseOptionsAttribute(value: string | null): void {
     if (!value) {
-      this._options = [];
+      this._jsonOptions = [];
       return;
     }
 
     try {
-      this._options = normalizeOptions(JSON.parse(value));
+      this._jsonOptions = normalizeOptions(JSON.parse(value));
     } catch {
       console.warn("pkts-input-select-multi: options must be a JSON array.");
-      this._options = [];
+      this._jsonOptions = [];
     }
   }
 

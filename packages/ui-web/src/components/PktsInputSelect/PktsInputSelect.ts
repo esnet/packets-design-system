@@ -63,8 +63,13 @@ export class PktsInputSelect extends HTMLElement {
   private readonly _listboxId =
     `pkts-select-options-${++nextSelectId}`;
 
-  private _options: NormalizedOption[] = [];
+  private _jsonOptions: NormalizedOption[] = [];
+  private _slottedOptions: NormalizedOption[] = [];
   private _filteredOptions: NormalizedOption[] = [];
+
+  private get _options(): NormalizedOption[] {
+    return [...this._slottedOptions, ...this._jsonOptions];
+  }
   private _open = false;
   private _filterQuery = "";
 
@@ -130,18 +135,17 @@ export class PktsInputSelect extends HTMLElement {
   }
 
   get options(): PktsInputSelectOption[] {
-    return this._options.map((option) => ({
-      ...option,
-    })) as PktsInputSelectOption[];
+    return this._options.map((option) => ({ ...option })) as PktsInputSelectOption[];
   }
 
   set options(value: PktsInputSelectOption[]) {
-    this._options = normalizeOptions(value);
+    this._jsonOptions = normalizeOptions(value);
     this.render();
   }
 
   connectedCallback(): void {
     if (!this._containerEl) {
+      this._readSlottedOptions();
       this._renderInitial();
     }
 
@@ -180,19 +184,28 @@ export class PktsInputSelect extends HTMLElement {
     this.render();
   }
 
+  private _readSlottedOptions(): void {
+    this._slottedOptions = Array.from(
+      this.querySelectorAll("pkts-input-select-option"),
+    ).map((el) => ({
+      value: el.getAttribute("value") ?? el.textContent?.trim() ?? "",
+      label: el.textContent?.trim() ?? "",
+    }));
+  }
+
   private _parseOptionsAttribute(value: string | null): void {
     if (!value) {
-      this._options = [];
+      this._jsonOptions = [];
       return;
     }
 
     try {
-      this._options = normalizeOptions(JSON.parse(value));
+      this._jsonOptions = normalizeOptions(JSON.parse(value));
     } catch {
       console.warn(
         "pkts-input-select: options must be a JSON array.",
       );
-      this._options = [];
+      this._jsonOptions = [];
     }
   }
 
@@ -570,14 +583,14 @@ export class PktsInputSelect extends HTMLElement {
       const div = document.createElement("div");
       div.id = `${this._listboxId}-option-${index}`;
       div.className = isSelected
-        ? "pkts-input-option pkts-selected"
-        : "pkts-input-option";
+        ? "pkts-input-select-option pkts-selected"
+        : "pkts-input-select-option";
       div.setAttribute("role", "option");
       div.setAttribute("aria-selected", String(isSelected));
       div.tabIndex = -1;
 
       const labelEl = document.createElement("span");
-      labelEl.className = "pkts-input-option-label";
+      labelEl.className = "pkts-input-select-option-label";
       labelEl.textContent = option.label;
 
       div.append(labelEl);

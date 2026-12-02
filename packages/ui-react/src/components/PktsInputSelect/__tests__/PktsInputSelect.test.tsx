@@ -1,7 +1,7 @@
 import * as React from "react";
 import { test, expect } from "@playwright/experimental-ct-react";
 import { ComponentTestTableType } from "../../../lib/types/ComponentTestTableType";
-import PktsInputOption from "../../PktsInputOption";
+import PktsInputSelectOption from "../../PktsInputSelectOption";
 import PktsInputSelect from "../PktsInputSelect";
 import { PktsInputSelectProps } from "../PktsInputSelect.types";
 
@@ -12,7 +12,7 @@ const options = [
   "fizz",
   "buzz",
   "foo bar baz fizz buzz and any other extremely long text that may demonstrate text overflow",
-].map((value) => <PktsInputOption key={value}>{value}</PktsInputOption>);
+].map((value) => <PktsInputSelectOption key={value}>{value}</PktsInputSelectOption>);
 
 test.describe("PktsInputSelect", () => {
   const { testTable, themes }: ComponentTestTableType<PktsInputSelectProps> = {

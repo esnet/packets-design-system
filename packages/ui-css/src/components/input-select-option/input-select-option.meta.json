@@ -1,0 +1,49 @@
+{
+  "id": "input-select-option",
+  "category": [
+    "Controls",
+    "Select Control"
+  ],
+  "packages": [
+    "ui-react",
+    "ui-web"
+  ],
+  "demo": {
+    "props": {
+      "children": "Option Label"
+    }
+  },
+  "props": {
+    "value": {
+      "type": "string",
+      "css": {
+        "attribute": "value"
+      }
+    },
+    "children": {
+      "type": "string",
+      "required": true
+    },
+    "showIcon": {
+      "type": "boolean",
+      "packages": ["ui-react"],
+      "description": "When true, renders a check or square icon indicating selection state. Enable in multi-select contexts."
+    }
+  },
+  "overview": "A styled, selectable option item intended to mirror the HTML `<option>` element. Designed as a sub-component of `InputSelect` and `InputSelectMulti`. Renders as a `<button role=\"option\">` (React) or `<pkts-input-select-option>` custom element (web) to work around the styling limitations of native `<option>`. Displays a checkmark icon when selected. Children must be a plain string.",
+  "bestPractices": {
+    "whenToUse": [
+      "As the direct child of `InputSelect` or `InputSelectMulti` to represent individual selectable items",
+      "When you need consistent option styling across both select dropdowns"
+    ],
+    "do": [
+      "Pass a plain string as the child — the component requires string children to function correctly",
+      "Use the `value` prop when the option's submitted value should differ from its display label",
+      "Use the `disabled` prop to prevent selection of options that are temporarily unavailable"
+    ],
+    "dont": [
+      "Use this component outside of `InputSelect` or `InputSelectMulti`",
+      "Pass non-string children (e.g. JSX elements) — this will break value resolution"
+    ]
+  }
+}

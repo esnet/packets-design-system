@@ -4,7 +4,7 @@ import { PktsInputSelectProps } from "./PktsInputSelect.types";
 import useControllableState from "../../lib/hooks/useControllableState";
 import usePopupState from "../../lib/hooks/usePopupState";
 import { ChevronDown, X } from "lucide-react";
-import PktsInputOption from "../PktsInputOption";
+import PktsInputSelectOption from "../PktsInputSelectOption";
 
 /**
  * Input Select Component.
@@ -90,14 +90,14 @@ export function PktsInputSelect({
   const optionsFromProp = useMemo(
     () =>
       (optionsProp ?? []).map(({ value, label }) => (
-        <PktsInputOption
+        <PktsInputSelectOption
           key={value}
           value={value}
           selected={selectedValue === value}
           onClick={makeClickHandler(value, label)}
         >
           {label}
-        </PktsInputOption>
+        </PktsInputSelectOption>
       )),
     [optionsProp, selectedValue, makeClickHandler],
   );
@@ -108,7 +108,7 @@ export function PktsInputSelect({
         if (
           !React.isValidElement(child) ||
           // @ts-ignore
-          child.type?.displayName !== "PktsInputOption"
+          child.type?.displayName !== "PktsInputSelectOption"
         )
           return;
 
@@ -208,22 +208,20 @@ export function PktsInputSelect({
 
       <input type="hidden" name={name} value={selectedValue ?? ""} />
 
-      {!disabled && dropdownOpen && (
-        <div
-          ref={optionsRef}
-          role="listbox"
-          aria-label="Input Select Options"
-          className="pkts-input-select-dropdown pkts-open"
-        >
-          {filteredOptions.length === 0 ? (
-            <span className="pkts-input-select-no-options">
-              No options available.
-            </span>
-          ) : (
-            filteredOptions
-          )}
-        </div>
-      )}
+      <div
+        ref={optionsRef}
+        role="listbox"
+        aria-label="Input Select Options"
+        className={clsx("pkts-input-select-dropdown", dropdownOpen && "pkts-open")}
+      >
+        {filteredOptions.length === 0 ? (
+          <span className="pkts-input-select-no-options">
+            No options available.
+          </span>
+        ) : (
+          filteredOptions
+        )}
+      </div>
     </div>
   );
 }
