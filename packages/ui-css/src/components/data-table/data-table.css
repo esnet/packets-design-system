@@ -11,14 +11,14 @@
 */
 
 .pkts-data-table {
-  --background-color: var(--pkts-color-core-white-100, #fff);
-  --background-dark-color: var(--pkts-color-core-slate-1000, #30333b);
-  --header-background-color: var(--pkts-color-core-blue-900);
-  --header-copy-color: var(--pkts-color-core-white-100);
-  --body-copy-color: var(--pkts-color-light-copy, #1a1a1a);
+  --header-copy-color: var(--pkts-color-actions-copy);
+  --body-copy-color: var(--pkts-color-copy, #1a1a1a);
 
-  --table-row-even-background-color: rgba(0, 0, 0, 0.05);
-  --table-row-hover-background-color: rgba(0, 0, 0, 0.1);
+  --background-color: var(--pkts-color-surface-1, #fff);
+  --header-background-color: var(--pkts-color-copy-alt, #5c5f6b);
+
+  --table-row-even-background-color: var(--pkts-color-surface-2, #fff);
+  --table-row-odd-background-color: var(--pkts-color-surface-1, #fff);
 
   --label-typography: var(--pkts-typography-header-6-sans-font);
 
@@ -42,11 +42,34 @@
   }
 }
 
-.dark .pkts-data-table {
-  --table-row-even-background-color: rgba(0, 0, 0, 0.5);
-  --table-row-hover-background-color: rgba(0, 0, 0, 0.6);
-  --background-color: var(--background-dark-color);
-  --body-copy-color: var(--pkts-color-dark-copy, #e6e6e6);
+/* Variant: Branded — blue header */
+.pkts-data-table.pkts-branded {
+  --header-background-color: var(--pkts-color-secondary);
+}
+
+/* Variant: Simple */
+.pkts-data-table.pkts-simple {
+  --header-background-color: var(--pkts-color-surface-2);
+  --header-copy-color: var(--body-copy-color);
+  --table-row-even-background-color: var(--pkts-color-background, #fff);
+  --table-row-odd-background-color: var(--pkts-color-background, #fff);
+}
+
+.pkts-data-table.pkts-simple tbody tr {
+  background-color: var(--table-row-odd-background-color);
+}
+
+.pkts-data-table.pkts-simple tbody tr:nth-child(even) {
+  background-color: var(--table-row-even-background-color);
+}
+
+.pkts-data-table.pkts-simple tfoot {
+  background-color: rgba(0, 0, 0, 0.04);
+  color: var(--body-copy-color);
+}
+
+.pkts-data-table.pkts-simple tfoot td {
+  color: var(--body-copy-color);
 }
 
 /* Table Header */
@@ -92,7 +115,7 @@
   gap: var(--pkts-size-spacing-xxsmall);
   width: 100%;
   font: var(--label-typography);
-  color: var(--pkts-color-dark-copy, #e6e6e6);
+  color: var(--header-copy-color);
   cursor: pointer;
 }
 
@@ -121,11 +144,6 @@
   padding: var(--pkts-size-spacing-medium) 0;
   transition: background ease-in var(--pkts-time-duration-short, 100ms);
   color: var(--body-copy-color);
-}
-
-.pkts-data-table tbody tr:hover,
-.pkts-data-table tbody tr:nth-child(even):hover {
-  background-color: var(--table-row-hover-background-color);
 }
 
 .pkts-data-table tbody tr:nth-child(even) {
