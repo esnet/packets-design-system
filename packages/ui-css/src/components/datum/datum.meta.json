@@ -6,9 +6,11 @@
   ],
   "figmaNodeId": "9982:39274",
   "packages": [
+    "ui-css",
     "ui-web",
     "ui-react"
   ],
+  "markup": "<div class=\"pkts-datum\"><label>{label}</label><span>{default}</span></div>",
   "demo": {
     "props": {
       "label": "Label"
