@@ -5,61 +5,14 @@
   display: flex;
   flex-direction: column;
   gap: var(--pkts-size-spacing-xxsmall, 0.25rem);
-}
-
-.pkts-input-label .pkts-input-label-text {
-  transition: color var(--pkts-time-duration-quick, 250ms) ease;
   font: var(--pkts-typography-label-1-large-font, 400 16px/120% var(--pkts-font-family-body-sans));
 }
-
-.dark .pkts-input-label .pkts-input-label-text {
-  color: var(--pkts-color-core-slate-200, #acb0bf);
-}
-
-.pkts-input-label .pkts-input-label-text:has(~ *:hover),
-.pkts-input-label .pkts-input-label-text:has(~ *:focus) {
-  color: var(--pkts-color-core-blue-700, #0075a2);
-}
-
-/* .dark .pkts-input-label .pkts-input-label-text:has(~ *:hover),
-.dark .pkts-input-label .pkts-input-label-text:has(~ *:focus) {
-  color: var(--pkts-color-core-blue-300, #64d2ff);
-} */
-
-/* .pkts-input-label .pkts-input-label-text.pkts-disabled {
-  color: var(--pkts-color-core-slate-200, #acb0bf);
-}
-
-.dark .pkts-input-label .pkts-input-label-text.pkts-disabled {
-  color: var(--pkts-color-core-black-100, #6e6e70);
-} */
-
-/* .pkts-input-label .pkts-input-label-required {
-  margin-left: 2px;
-  color: var(--pkts-color-core-red-600, #d61200);
-}
-
-.pkts-input-label .pkts-input-label-text.pkts-disabled .pkts-input-label-required {
-  color: var(--pkts-color-core-red-800, #8a0416);
-} */
-
-/* .pkts-input-label .pkts-input-label-error {
-  color: var(--pkts-color-core-red-600, #a6611b);
-  font: var(--pkts-typography-label-1-large-font, 400 16px/120% var(--pkts-font-family-body-sans));
-}
-
-.dark .pkts-input-label .pkts-input-label-error {
-  color: var(--pkts-color-core-red-400, #ff404e);
-} */
-
-/* From input-row: label element styling */
 
 .pkts-input-row .pkts-input-label {
   display: inline-block;
   width: fit-content;
   transition: color var(--pkts-time-duration-quick, 250ms) ease;
   white-space: nowrap;
-  font: var(--pkts-typography-label-1-large-font, 400 16px/120% var(--pkts-font-family-body-sans));
 }
 
 .pkts-input-row.pkts-label-right .pkts-input-label {
@@ -70,15 +23,6 @@
   color: var(--pkts-color-copy-alt, #6e6e70);
   font: 600 14px/120% var(--pkts-font-family-body-sans);
 }
-
-/* Required asterisk */
-
-/* .pkts-input-row .pkts-input-required {
-  margin-left: 2px;
-  color: var(--pkts-color-error, #d61200);
-} */
-
-/* Tooltip icon */
 
 .pkts-input-row .pkts-input-tooltip-icon {
   display: inline-block;

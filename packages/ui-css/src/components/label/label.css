@@ -1,0 +1,47 @@
+/* Base: sans / small / regular  (label.1.sans) */
+label,
+.label {
+  --label-font: var(
+    --pkts-typography-label-1-sans-font,
+    400 12px/120% var(--pkts-font-family-body-sans, system-ui, sans-serif)
+  );
+  --label-letter-spacing: var(--pkts-typography-label-1-sans-letterspacing, -0.18px);
+  --label-font-family: var(--pkts-font-family-body-sans, system-ui, sans-serif);
+
+  font: var(--label-font);
+  font-family: var(--label-font-family); /* must come after the shorthand */
+  letter-spacing: var(--label-letter-spacing);
+}
+
+/* Weight: semibold  (label.2.sans) */
+.label-semibold {
+  --label-font: var(
+    --pkts-typography-label-2-sans-font,
+    600 12px/120% var(--pkts-font-family-body-sans, system-ui, sans-serif)
+  );
+  --label-letter-spacing: var(--pkts-typography-label-2-sans-letterspacing, -0.18px);
+}
+
+/* Size: large  (label.1.large) */
+.label-large {
+  --label-font: var(
+    --pkts-typography-label-1-large-font,
+    400 16px/120% var(--pkts-font-family-body-sans, system-ui, sans-serif)
+  );
+  --label-letter-spacing: var(--pkts-typography-label-1-large-letterspacing, -0.18px);
+}
+
+/* Size + weight: large semibold  (label.2.large) */
+.label-large.label-semibold {
+  --label-font: var(
+    --pkts-typography-label-2-large-font,
+    600 18px/120% var(--pkts-font-family-body-sans, system-ui, sans-serif)
+  );
+  --label-letter-spacing: var(--pkts-typography-label-2-large-letterspacing, -0.18px);
+}
+
+/* Font: mono  (family from label.1.mono, no letterspacing token) */
+.label-mono {
+  --label-font-family: var(--pkts-font-family-body-mono, ui-monospace, monospace);
+  letter-spacing: normal;
+}

@@ -323,6 +323,14 @@ a.pkts-icon-button.pkts-square {
   background-color: var(--pkts-color-variant);
 }
 
+/* Avatar — variant border when showing an image */
+.pkts-avatar.pkts-grape:has(img):not(.broken-image),
+.pkts-avatar.pkts-teal:has(img):not(.broken-image),
+.pkts-avatar.pkts-berry:has(img):not(.broken-image),
+.pkts-avatar.pkts-orange:has(img):not(.broken-image) {
+  border-color: var(--pkts-color-variant);
+}
+
 /* Badge — routes shared variant into badge's internal fill token */
 .pkts-badge.pkts-grape,
 .pkts-badge.pkts-teal,
@@ -431,18 +439,19 @@ a.pkts-icon-button.pkts-square {
 
 .pkts-alert.pkts-error {
   background-color: var(--pkts-color-error, #d61200);
-  color: var(--pkts-color-action-copy, #e6e6e6);
+  color: var(--pkts-color-actions-copy, #e6e6e6);
 }
 
 .pkts-alert.pkts-error label,
 .pkts-alert.pkts-error p,
+.pkts-alert.pkts-error pkts-icon,
 .pkts-alert.pkts-error h1,
 .pkts-alert.pkts-error h2,
 .pkts-alert.pkts-error h3,
 .pkts-alert.pkts-error h4,
 .pkts-alert.pkts-error h5,
 .pkts-alert.pkts-error h6 {
-  color: var(--pkts-color-action-copy, #e6e6e6);
+  color: var(--pkts-color-actions-copy, #e6e6e6);
 }
 
 .pkts-alert.pkts-warning {
@@ -469,18 +478,19 @@ a.pkts-icon-button.pkts-square {
 
 .pkts-alert.pkts-success {
   background-color: var(--pkts-color-success, #0e8a0e);
-  color: var(--pkts-color-action-copy, #e6e6e6);
+  color: var(--pkts-color-actions-copy, #e6e6e6);
 }
 
 .pkts-alert.pkts-success label,
 .pkts-alert.pkts-success p,
+.pkts-alert.pkts-success pkts-icon,
 .pkts-alert.pkts-success h1,
 .pkts-alert.pkts-success h2,
 .pkts-alert.pkts-success h3,
 .pkts-alert.pkts-success h4,
 .pkts-alert.pkts-success h5,
 .pkts-alert.pkts-success h6 {
-  color: var(--pkts-color-action-copy, #e6e6e6);
+  color: var(--pkts-color-actions-copy, #e6e6e6);
 }
 
 /* ============================================
