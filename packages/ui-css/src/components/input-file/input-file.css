@@ -1,7 +1,9 @@
+/* ── Drop zone ───────────────────────────────────────────────────────────── */
+
 .pkts-input-file {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--pkts-size-spacing-xsmall, 8px);
   align-items: center;
   justify-content: center;
   min-height: 200px;
@@ -12,10 +14,15 @@
 .pkts-input-file.default {
   background: var(--pkts-color-core-white-600);
   color: var(--pkts-color-core-black-100);
+  border: 1px solid var(--pkts-color-core-white-700, #c8c8d0);
 }
 
-.pkts-input-file.default:hover {
+.pkts-input-file.default:hover:not(.pkts-disabled) {
   background: var(--pkts-color-core-white-800);
+}
+
+.pkts-input-file.default:active:not(.pkts-disabled) {
+  background: var(--pkts-color-core-white-900, #a8a8b4);
 }
 
 .pkts-input-file.branded {
@@ -27,45 +34,102 @@
     0px 2px 3px 0px rgba(0, 0, 0, 0.1);
 }
 
-.pkts-input-file.branded:hover {
+.pkts-input-file.branded:hover:not(.pkts-disabled) {
   background: var(--pkts-color-core-blue-200);
   box-shadow:
     0px 4px 5px 0px var(--pkts-color-core-blue-400),
     0px 2px 3px 0px var(--pkts-color-core-blue-400);
 }
 
+.pkts-input-file.branded:active:not(.pkts-disabled) {
+  background: var(--pkts-color-core-blue-300, #80c4e0);
+}
+
+.pkts-input-file.pkts-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ── Hidden native input ─────────────────────────────────────────────────── */
+
 .pkts-input-file-hidden {
   display: none;
 }
 
-.pkts-input-file-filenames {
-  display: flex;
-  flex-direction: column;
-  margin-top: 5px;
-  margin-left: 5px;
-}
-
-.pkts-input-file-filename-item {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 5px;
-}
-
-.pkts-input-file-filename-x-icon {
-  visibility: hidden;
-}
-
-.pkts-input-file-filename-item:hover .pkts-input-file-filename-x-icon {
-  visibility: visible;
-  cursor: pointer;
-}
+/* ── Wrapper ─────────────────────────────────────────────────────────────── */
 
 .pkts-input-file-wrapper {
   width: 100%;
 }
 
+/* ── Button mode: button + file list in a horizontal row ─────────────────── */
+
+.pkts-input-file-button-row {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--pkts-size-spacing-xsmall, 8px);
+}
+
+/* ── File list ───────────────────────────────────────────────────────────── */
+
+.pkts-input-file-filenames {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pkts-size-spacing-xxsmall, 4px);
+  margin-top: var(--pkts-size-spacing-xsmall, 8px);
+}
+
+/* No top margin when filenames sit inline next to the button */
+.pkts-input-file-button-row .pkts-input-file-filenames {
+  margin-top: 0;
+  align-self: center;
+}
+
+/* ── Individual file row ─────────────────────────────────────────────────── */
+
+.pkts-input-file-filename-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--pkts-size-spacing-xsmall, 8px);
+  font-family: var(--pkts-font-family-mono, 'Source Code Pro', monospace);
+  font-size: 0.875rem;
+}
+
+/* Trash icon (web component) — always visible */
+.pkts-input-file-filename-trash {
+  cursor: pointer;
+  flex-shrink: 0;
+  opacity: 0.6;
+}
+
+.pkts-input-file-filename-trash:hover {
+  opacity: 1;
+}
+
+/* X icon (React component) — reveal on row hover */
+.pkts-input-file-filename-x-icon {
+  visibility: hidden;
+  cursor: pointer;
+}
+
+.pkts-input-file-filename-item:hover .pkts-input-file-filename-x-icon {
+  visibility: visible;
+}
+
+/* ── Button (React asButton mode: full-width) ────────────────────────────── */
+
 .pkts-input-file-btn {
   display: block;
   width: 100%;
+}
+
+/* In the web component's button-row, the button sizes to its content */
+.pkts-input-file-button-row .pkts-input-file-btn {
+  width: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pkts-size-spacing-xxsmall, 4px);
 }
