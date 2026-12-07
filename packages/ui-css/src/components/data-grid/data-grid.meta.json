@@ -1,0 +1,67 @@
+{
+  "id": "data-grid",
+  "category": [
+    "Content Display",
+    "Structured Data"
+  ],
+  "packages": [
+    "ui-css",
+    "ui-web",
+    "ui-react"
+  ],
+  "markup": "<pkts-data-grid></pkts-data-grid>",
+  "demo": {
+    "props": {
+      "columns": "[{\"key\":\"name\",\"label\":\"Name\",\"width\":\"40%\",\"sortable\":true,\"type\":\"text\"},{\"key\":\"value\",\"label\":\"Value\",\"width\":\"30%\",\"sortable\":true,\"type\":\"text\"},{\"key\":\"createdAt\",\"label\":\"Created At\",\"width\":\"30%\",\"sortable\":true,\"type\":\"text\"}]",
+      "data": "[{\"name\":\"Jane Doe\",\"value\":\"@janedoe\",\"createdAt\":\"August 26, 1900\"},{\"name\":\"John Doe\",\"value\":\"@johndoe\",\"createdAt\":\"August 26, 1931\"},{\"name\":\"Alice Smith\",\"value\":\"@asmith\",\"createdAt\":\"March 15, 1945\"},{\"name\":\"Bob Johnson\",\"value\":\"@bjohnson\",\"createdAt\":\"July 4, 1976\"}]",
+      "sortable": true,
+      "interactionType": "cell"
+    }
+  },
+  "props": {
+    "columns": {
+      "type": "json",
+      "description": "Column definitions as a JSON array of `{ key, label, width?, sortable?, type? }` objects. `type` maps to a `pkts-input-*` component (text, number, date, select, email, password, search); unknown types fall back to `pkts-input-text`."
+    },
+    "data": {
+      "type": "json",
+      "description": "Row data as a JSON array of objects whose keys correspond to the column `key` values."
+    },
+    "sortable": {
+      "type": "boolean",
+      "description": "Enables client-side column sorting. Individual columns must also set `sortable: true` in their column definition to be sortable."
+    },
+    "variant": {
+      "options": {
+        "default": null,
+        "branded": "pkts-branded",
+        "simple": "pkts-simple"
+      },
+      "description": "Visual style of the grid. Identical to data-table variants."
+    },
+    "interactionType": {
+      "options": {
+        "cell": null,
+        "row": null,
+        "column": null
+      },
+      "description": "Scope of activation on click. `cell` activates only the clicked cell, `row` activates every cell in the row, `column` activates every cell in the column."
+    }
+  },
+  "overview": "DataGrid is an editable data grid where every table cell wraps an input component. It shares the same visual variants (default, branded, simple) and sort behavior as DataTable. Cells are readonly by default; clicking activates the input scope defined by `interaction-type` (cell, row, or column). The active scope is highlighted with a cyan outline. Hover and pressed states follow the same scope. A `change` event is emitted with `{ rowIndex, key, value }` when any input changes, where `rowIndex` refers to the original data index regardless of sort order.",
+  "bestPractices": {
+    "whenToUse": [
+      "Inline editing of tabular datasets without navigating to a separate form",
+      "Spreadsheet-style data entry where users edit one cell, row, or column at a time"
+    ],
+    "do": [
+      "Set `interaction-type=\"row\"` for record-based editing where all fields of a row are logically related",
+      "Listen to the `change` event and persist edits; `rowIndex` always refers to the original data position regardless of current sort order",
+      "Include `type` on columns to surface the most appropriate input (number for numeric fields, select for enums)"
+    ],
+    "dont": [
+      "Use DataGrid for read-only display — use DataTable instead",
+      "Rely on DataGrid to persist changes; it only emits events and stores values in memory until the page reloads"
+    ]
+  }
+}
