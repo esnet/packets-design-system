@@ -230,18 +230,9 @@ a.pkts-icon-button.pkts-simple:active pkts-icon {
   color: var(--pkts-color-actions-default-active, #c3c7d9);
 }
 
-.pkts-icon-button.pkts-branded pkts-icon,
-a.pkts-icon-button.pkts-branded pkts-icon,
-.pkts-icon-button.pkts-fancy pkts-icon,
-a.pkts-icon-button.pkts-fancy pkts-icon,
-.pkts-icon-button.pkts-destructive pkts-icon,
-a.pkts-icon-button.pkts-destructive pkts-icon {
-  color: var(--pkts-color-actions-white);
-}
-
-.pkts-icon-button.pkts-minimal pkts-icon,
-a.pkts-icon-button.pkts-minimal pkts-icon {
-  color: var(--pkts-color-actions-copy);
+.pkts-icon-button pkts-icon,
+.pkts-button pkts-icon {
+  color: currentColor;
 }
 
 /* ============================================
