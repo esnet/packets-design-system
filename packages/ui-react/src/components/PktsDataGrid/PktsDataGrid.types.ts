@@ -27,5 +27,5 @@ export interface PktsDataGridProps {
   sortable?: boolean;
   variant?: PktsDataGridVariant;
   interactionType?: InteractionType;
-  onChange?: (detail: PktsDataGridChangeDetail) => void;
+  onChange?: (_detail: PktsDataGridChangeDetail) => void;
 }

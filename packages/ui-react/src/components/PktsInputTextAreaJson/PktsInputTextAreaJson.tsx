@@ -36,10 +36,10 @@ const PktsInputTextAreaJson = forwardRef<HTMLTextAreaElement, PktsInputTextAreaJ
     const value = isControlled ? String(valueProp) : internalValue;
 
     useEffect(() => {
-      if (isControlled) {
+      if (valueProp !== undefined) {
         setJsonStatus(validateJson(String(valueProp)));
       }
-    }, [valueProp]); // eslint-disable-line react-hooks/exhaustive-deps
+    }, [valueProp]);
 
     function handleChange(e: React.ChangeEvent<HTMLTextAreaElement>) {
       const val = e.target.value;
@@ -55,7 +55,7 @@ const PktsInputTextAreaJson = forwardRef<HTMLTextAreaElement, PktsInputTextAreaJ
         if (!isControlled) setInternalValue(formatted);
         setJsonStatus('valid');
         onChange?.({ target: { value: formatted } } as React.ChangeEvent<HTMLTextAreaElement>);
-      } catch {}
+      } catch { /* noop: value was already validated as valid JSON */ }
     }
 
     const jsonError = jsonStatus === 'invalid';

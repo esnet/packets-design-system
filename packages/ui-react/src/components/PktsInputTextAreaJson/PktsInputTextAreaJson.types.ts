@@ -1,3 +1,3 @@
 import { PktsInputTextAreaProps } from '../PktsInputTextArea/PktsInputTextArea.types';
 
-export interface PktsInputTextAreaJsonProps extends PktsInputTextAreaProps {}
+export type PktsInputTextAreaJsonProps = PktsInputTextAreaProps;

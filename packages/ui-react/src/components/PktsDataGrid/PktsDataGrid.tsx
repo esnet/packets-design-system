@@ -1,6 +1,5 @@
 import React, { FC, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
-  GridColumnDefinition,
   InteractionType,
   PktsDataGridProps,
 } from "./PktsDataGrid.types";
