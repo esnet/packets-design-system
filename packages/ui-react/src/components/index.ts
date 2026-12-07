@@ -35,6 +35,7 @@ export { default as PktsInputDate } from "./PktsInputDate";
 export { default as PktsInputDatePicker } from "./PktsInputDatePicker";
 export { default as PktsInputDateRange } from "./PktsInputDateRange";
 export { default as PktsInputEmail } from "./PktsInputEmail";
+export { default as PktsInputFile } from "./PktsInputFile";
 export { default as PktsInputNumber } from "./PktsInputNumber";
 export { default as PktsInputSelectOption} from "./PktsInputSelectOption";
 export { default as PktsInputPassword } from "./PktsInputPassword";

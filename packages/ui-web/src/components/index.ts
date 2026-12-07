@@ -15,6 +15,7 @@ export { PktsInputTextArea } from "./PktsInputTextArea";
 export { PktsInputTextAreaJson } from "./PktsInputTextAreaJson";
 export { PktsInputNumber } from "./PktsInputNumber";
 export { PktsInputEmail } from "./PktsInputEmail";
+export { PktsInputFile } from "./PktsInputFile";
 export { PktsInputPassword } from "./PktsInputPassword";
 export { PktsIcon } from "./PktsIcon";
 export { PktsInputSwitch } from "./PktsInputSwitch";
