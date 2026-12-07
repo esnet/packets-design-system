@@ -1,0 +1,24 @@
+/* JSON textarea inherits all .pkts-input-text-area base styles */
+
+pkts-input-text-area-json textarea,
+.pkts-input-text-area-json textarea {
+  font-family: var(--pkts-font-family-code, 'Fira Code', 'Cascadia Code', 'Consolas', monospace);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  white-space: pre;
+  overflow-wrap: normal;
+  overflow-x: auto;
+  field-sizing: content;
+  min-height: 6lh; /* always show at least 6 lines */
+}
+
+.pkts-input-text-area-json__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pkts-size-spacing-xsmall, 8px);
+  margin-top: var(--pkts-size-spacing-xsmall, 8px);
+  padding-top: var(--pkts-size-spacing-xsmall, 8px);
+  border-top: var(--pkts-size-border-width-xsmall, 0.0625rem) solid var(--pkts-color-copy-alt, #3f424d);
+}
+

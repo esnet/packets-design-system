@@ -1,0 +1,60 @@
+{
+  "id": "input-text-area-json",
+  "category": [
+    "Controls",
+    "Text Control"
+  ],
+  "packages": [
+    "ui-web",
+    "ui-react"
+  ],
+  "demo": {
+    "props": {
+      "placeholder": "Paste or type JSON here…",
+      "resize": "both",
+      "value": "{\n  \"name\": \"example\",\n  \"version\": \"1.0.0\",\n  \"tags\": [\"packets\", \"design-system\"]\n}"
+    }
+  },
+  "props": {
+    "value": {
+      "type": "json"
+    },
+    "placeholder": {
+      "type": "string"
+    },
+    "variant": {
+      "options": [
+        "default",
+        "branded"
+      ]
+    },
+    "resize": {
+      "options": ["none", "vertical", "horizontal", "both"]
+    },
+    "disabled": {
+      "type": "boolean"
+    },
+    "error": {
+      "type": "boolean"
+    },
+    "readonly": {
+      "type": "boolean"
+    }
+  },
+  "overview": "InputTextAreaJson extends InputTextArea with built-in JSON validation and formatting. It renders a monospace textarea, validates content on every keystroke, shows a ✓ / ✗ status indicator, and provides a Format JSON button that pretty-prints valid JSON in place. The error state is set automatically when the content is not valid JSON and cleared when it becomes valid or empty.",
+  "bestPractices": {
+    "whenToUse": [
+      "When users need to author or paste raw JSON — configuration payloads, API request bodies, schema definitions",
+      "In developer-facing forms where real-time JSON validation reduces submission errors"
+    ],
+    "do": [
+      "Wrap in InputRow to attach a visible label and surface validation messages from the form layer",
+      "Use the value prop to seed the textarea with an initial JSON string",
+      "Let the built-in Format JSON button serve as the primary formatting action — do not add a separate button"
+    ],
+    "dont": [
+      "Don't use this component for plain text, Markdown, or other non-JSON content — use InputTextArea instead",
+      "Don't set the error prop manually to indicate JSON invalidity; the component manages that state internally based on content"
+    ]
+  }
+}
