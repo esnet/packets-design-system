@@ -30,8 +30,8 @@
 @import './components/input-text/input-text.css'; /* PktsInputText */
 @import './components/input-switch/input-switch.css'; /* PktsInputSwitch */
 @import './components/input-select-option/input-select-option.css'; /* PktsInputSelectOption */
-@import './components/input-select-multi/input-select-multi.css'; /* PktsInputSelectMulti */
 @import './components/input-select/input-select.css'; /* PktsInputSelect */
+@import './components/input-select-multi/input-select-multi.css'; /* PktsInputSelectMulti */
 @import './components/input-search/input-search.css'; /* PktsInputSearch */
 @import './components/input-row/input-row.css'; /* PktsInputRow */
 @import './components/input-radio/input-radio.css'; /* PktsInputRadio */
