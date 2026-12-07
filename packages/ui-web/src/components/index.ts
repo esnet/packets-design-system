@@ -44,7 +44,8 @@ export { PktsInputDatePickerDate } from "./PktsInputDatePicker/PktsInputDatePick
 export { PktsInputDatePickerTime } from "./PktsInputDatePicker/PktsInputDatePickerTime";
 export { PktsInputDatePicker } from "./PktsInputDatePicker/PktsInputDatePicker";
 export { PktsInputDate } from "./PktsInputDate";
-export { PktsDataTable } from "./PktsDataTable/PktsDataTable";
+export { PktsDataTable } from "./PktsDataTable";
+export type { ColumnDefinition, PktsDataTableVariant, SortDirection, PktsDataTableProps } from "./PktsDataTable";
 export { PktsDataGrid } from "./PktsDataGrid";
 export * from "./PktsFormControl";
 export { PktsTooltip } from "./PktsTooltip";

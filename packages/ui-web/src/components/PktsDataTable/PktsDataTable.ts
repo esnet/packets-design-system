@@ -1,20 +1,4 @@
-export interface ColumnDefinition {
-  key: string;
-  label: string;
-  width?: string;
-  sortable?: boolean;
-}
-
-export type PktsDataTableVariant = "default" | "branded" | "simple";
-
-export interface PktsDataTableProps {
-  columns?: ColumnDefinition[];
-  data?: any[];
-  sortable?: boolean;
-  variant?: PktsDataTableVariant;
-}
-
-type SortDirection = "ASC" | "DESC" | "NONE";
+import type { ColumnDefinition, PktsDataTableVariant, PktsDataTableProps, SortDirection } from "./PktsDataTable.types";
 
 export class PktsDataTable extends HTMLElement implements PktsDataTableProps {
   static tagName = "pkts-data-table";
@@ -24,7 +8,7 @@ export class PktsDataTable extends HTMLElement implements PktsDataTableProps {
   }
 
   private _columns?: ColumnDefinition[];
-  private _data?: any[];
+  private _data?: Record<string, unknown>[];
   private _variant?: PktsDataTableVariant;
   private sortState: Record<string, SortDirection> = {};
 
@@ -40,10 +24,10 @@ export class PktsDataTable extends HTMLElement implements PktsDataTableProps {
     }
   }
 
-  get data(): any[] | undefined {
+  get data(): Record<string, unknown>[] | undefined {
     return this._data;
   }
-  set data(v: any[] | undefined) {
+  set data(v: Record<string, unknown>[] | undefined) {
     this._data = v;
     if (v) {
       this.setAttribute("data", JSON.stringify(v));
