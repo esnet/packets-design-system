@@ -13,17 +13,17 @@
   "markup": "<span class=\"pkts-badge\">Label</span>",
   "demo": {
     "slots": {
-      "default": "36+"
+      "code": "36+"
     }
   },
   "props": {
     "variant": {
       "options": {
         "default": null,
-        "grape":"pkts-grape",
-        "teal":"pkts-teal",
-        "berry":"pkts-berry",
-        "orange":"pkts-orange"
+        "grape": "pkts-grape",
+        "teal": "pkts-teal",
+        "berry": "pkts-berry",
+        "orange": "pkts-orange"
       }
     },
     "offset": {

@@ -16,7 +16,7 @@
       "variant": "default"
     },
     "slots": {
-      "default": "Display Text"
+      "code": "Display Text"
     }
   },
   "props": {
@@ -42,12 +42,12 @@
     "do": [
       "Use size 1 for the primary display headline and size 2 for a secondary or sub-display line beneath it",
       "Use the branded variant when the headline should carry the product's primary color identity",
-      "Test legibility at smaller breakpoints — display text is very large and may need adjustment at mobile sizes"
+      "Test legibility at smaller breakpoints \u2014 display text is very large and may need adjustment at mobile sizes"
     ],
     "dont": [
-      "Don't use display text for section headings or body copy — it's purely large-scale decorative typography; use Headings instead",
+      "Don't use display text for section headings or body copy \u2014 it's purely large-scale decorative typography; use Headings instead",
       "Don't place more than one display headline in a single view; it dilutes the visual impact of each",
-      "Don't use the branded variant when the surrounding palette already supplies strong color — it can create excessive contrast"
+      "Don't use the branded variant when the surrounding palette already supplies strong color \u2014 it can create excessive contrast"
     ]
   }
 }

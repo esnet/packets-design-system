@@ -17,8 +17,11 @@
       "direction": "horizontal"
     },
     "slots": {
-      "default": "<pkts-button label=\"Default\"></pkts-button><pkts-button label=\"Branded\" variant=\"branded\"></pkts-button><pkts-button label=\"Destructive\" variant=\"destructive\"></pkts-button>",
-      "components": ["pkts-button", "pkts-icon-button"]
+      "components": [
+        "pkts-button",
+        "pkts-icon-button"
+      ],
+      "code": "<pkts-button label=\"Default\"></pkts-button><pkts-button label=\"Branded\" variant=\"branded\"></pkts-button><pkts-button label=\"Destructive\" variant=\"destructive\"></pkts-button>"
     }
   },
   "props": {

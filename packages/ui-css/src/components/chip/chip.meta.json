@@ -13,14 +13,14 @@
   "markup": "<span class=\"pkts-chip\">Label</span>",
   "demo": {
     "slots": {
-      "default": "Chip label"
+      "code": "Chip label"
     }
   },
   "props": {
     "variant": {
       "options": {
         "default": null,
-        "outlined":"pkts-outlined"
+        "outlined": "pkts-outlined"
       }
     },
     "rounded": {
@@ -29,7 +29,7 @@
     },
     "interactable": {
       "type": "boolean"
-    },    
+    },
     "disabled": {
       "type": "boolean",
       "css": {
@@ -38,7 +38,10 @@
     },
     "deletable": {
       "type": "boolean",
-      "packages": ["ui-web", "ui-react"]
+      "packages": [
+        "ui-web",
+        "ui-react"
+      ]
     },
     "onDelete": {
       "type": "string"

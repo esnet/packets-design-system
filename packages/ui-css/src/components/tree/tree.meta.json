@@ -15,8 +15,11 @@
       "content": "Circuit Group A"
     },
     "slots": {
-      "default": "<pkts-tree-leaf>Circuit A-1</pkts-tree-leaf><pkts-tree-leaf>Circuit A-2</pkts-tree-leaf><pkts-tree content=\"Circuit Group B\" active><pkts-tree content=\"Circuit Group C\"><pkts-tree-leaf>Circuit C 1</pkts-tree-leaf><pkts-tree-leaf>Circuit C 2</pkts-tree-leaf><pkts-tree-leaf>Circuit C 3</pkts-tree-leaf></pkts-tree><pkts-tree-leaf>Circuit B-1</pkts-tree-leaf><pkts-tree-leaf>Circuit B-2</pkts-tree-leaf></pkts-tree>",
-      "components": ["pkts-tree", "pkts-tree-leaf"]
+      "components": [
+        "pkts-tree",
+        "pkts-tree-leaf"
+      ],
+      "code": "<pkts-tree-leaf>Circuit A-1</pkts-tree-leaf><pkts-tree-leaf>Circuit A-2</pkts-tree-leaf><pkts-tree content=\"Circuit Group B\" active><pkts-tree content=\"Circuit Group C\"><pkts-tree-leaf>Circuit C 1</pkts-tree-leaf><pkts-tree-leaf>Circuit C 2</pkts-tree-leaf><pkts-tree-leaf>Circuit C 3</pkts-tree-leaf></pkts-tree><pkts-tree-leaf>Circuit B-1</pkts-tree-leaf><pkts-tree-leaf>Circuit B-2</pkts-tree-leaf></pkts-tree>"
     }
   },
   "props": {
@@ -56,7 +59,9 @@
     },
     "icon": {
       "required": false,
-      "packages": ["ui-react"],
+      "packages": [
+        "ui-react"
+      ],
       "description": "Custom group icon component; defaults to FolderIcon"
     },
     "className": {
@@ -66,7 +71,9 @@
     },
     "onIconClick": {
       "required": false,
-      "packages": ["ui-react"],
+      "packages": [
+        "ui-react"
+      ],
       "description": "Callback fired when the folder icon is clicked"
     }
   },
@@ -82,7 +89,7 @@
     ],
     "dont": [
       "Nest tree views more than two or three levels deep without considering alternative layouts",
-      "Use this component for flat lists — use a simpler list component instead"
+      "Use this component for flat lists \u2014 use a simpler list component instead"
     ]
   }
 }

@@ -17,7 +17,7 @@
       "weight": "regular"
     },
     "slots": {
-      "default": "Label Placeholder"
+      "code": "Label Placeholder"
     }
   },
   "props": {

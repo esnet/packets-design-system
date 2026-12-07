@@ -15,7 +15,7 @@
       "title": "Node nearing capacity"
     },
     "slots": {
-      "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Enim diam vulputate ut pharetra sit amet aliquam."
+      "code": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Enim diam vulputate ut pharetra sit amet aliquam."
     }
   },
   "props": {
@@ -27,7 +27,8 @@
         "info": "pkts-info",
         "success": "pkts-success",
         "warning": "pkts-warning",
-        "error": "pkts-error"      }
+        "error": "pkts-error"
+      }
     },
     "closeable": {
       "type": "boolean"

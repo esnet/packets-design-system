@@ -13,8 +13,10 @@
   "markup": "<div class=\"pkts-chip-group\">Label</div>",
   "demo": {
     "slots": {
-      "default": "<pkts-chip>Chip label 1</pkts-chip><pkts-chip>Chip label 2</pkts-chip><pkts-chip>Chip label 3</pkts-chip>",
-      "components": ["pkts-chip"]
+      "components": [
+        "pkts-chip"
+      ],
+      "code": "<pkts-chip>Chip label 1</pkts-chip><pkts-chip>Chip label 2</pkts-chip><pkts-chip>Chip label 3</pkts-chip>"
     }
   },
   "props": {

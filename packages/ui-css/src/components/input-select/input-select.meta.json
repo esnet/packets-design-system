@@ -56,8 +56,10 @@
       "children": "<PktsInputSelectOption value=\"us-west\">US West</PktsInputSelectOption><PktsInputSelectOption value=\"us-east\">US East</PktsInputSelectOption><PktsInputSelectOption value=\"us-central\">US Central</PktsInputSelectOption><PktsInputSelectOption value=\"eu-west\">EU West</PktsInputSelectOption><PktsInputSelectOption value=\"asia-pacific\">Asia Pacific</PktsInputSelectOption>"
     },
     "slots": {
-      "default": "<pkts-input-select-option value=\"us-west\">US West</pkts-input-select-option><pkts-input-select-option value=\"us-east\">US East</pkts-input-select-option><pkts-input-select-option value=\"us-central\">US Central</pkts-input-select-option><pkts-input-select-option value=\"eu-west\">EU West</pkts-input-select-option><pkts-input-select-option value=\"asia-pacific\">Asia Pacific</pkts-input-select-option>",
-      "components": ["pkts-input-select-option"]
+      "components": [
+        "pkts-input-select-option"
+      ],
+      "code": "<pkts-input-select-option value=\"us-west\">US West</pkts-input-select-option><pkts-input-select-option value=\"us-east\">US East</pkts-input-select-option><pkts-input-select-option value=\"us-central\">US Central</pkts-input-select-option><pkts-input-select-option value=\"eu-west\">EU West</pkts-input-select-option><pkts-input-select-option value=\"asia-pacific\">Asia Pacific</pkts-input-select-option>"
     }
   },
   "overview": "InputSelect is a fully custom single-selection dropdown that mimics the behavior of an HTML `<select>` element without using native select or option tags. It accepts `PktsInputOption` children, supports controlled and uncontrolled usage via `value`/`defaultValue`, and fires a synthesized change event compatible with the native `HTMLSelectElement` interface. For multi-selection with search-as-you-type filtering, use `PktsInputTypeahead` instead.",

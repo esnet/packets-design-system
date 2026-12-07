@@ -48,9 +48,9 @@
           "additionalProperties": { "type": ["string", "number", "boolean"] }
         },
         "slots": {
-          "description": "Slot name -> example content. Use `default` for the default slot. Value is either a plain HTML string or an icon descriptor object. The special `components` key lists component tags (e.g. pkts-button) that can be used in slots, rendered as links to their component pages in the docs.",
+          "description": "Slot name -> example content. Use `code` for the default slot. Value is either a plain HTML string or an icon descriptor object. The special `components` key lists component tags (e.g. pkts-button) that can be used in slots, rendered as links to their component pages in the docs.",
           "type": "object",
-          "propertyNames": { "pattern": "^(default|components|[a-z][a-z0-9-]*)$" },
+          "propertyNames": { "pattern": "^(code|components|[a-z][a-z0-9-]*)$" },
           "properties": {
             "components": {
               "description": "Component tags (e.g. pkts-button) that can be used in slots. Rendered as links to their component pages in the docs.",

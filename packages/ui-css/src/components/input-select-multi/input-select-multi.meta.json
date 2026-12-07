@@ -70,8 +70,10 @@
       "children": "<PktsInputSelectOption value=\"us-west\">US West</PktsInputSelectOption><PktsInputSelectOption value=\"us-east\">US East</PktsInputSelectOption><PktsInputSelectOption value=\"us-central\">US Central</PktsInputSelectOption><PktsInputSelectOption value=\"eu-west\">EU West</PktsInputSelectOption><PktsInputSelectOption value=\"asia-pacific\">Asia Pacific</PktsInputSelectOption>"
     },
     "slots": {
-      "default": "<pkts-input-select-option value=\"us-west\">US West</pkts-input-select-option><pkts-input-select-option value=\"us-east\">US East</pkts-input-select-option><pkts-input-select-option value=\"us-central\">US Central</pkts-input-select-option><pkts-input-select-option value=\"eu-west\">EU West</pkts-input-select-option><pkts-input-select-option value=\"asia-pacific\">Asia Pacific</pkts-input-select-option>",
-      "components": ["pkts-input-select-option"]
+      "components": [
+        "pkts-input-select-option"
+      ],
+      "code": "<pkts-input-select-option value=\"us-west\">US West</pkts-input-select-option><pkts-input-select-option value=\"us-east\">US East</pkts-input-select-option><pkts-input-select-option value=\"us-central\">US Central</pkts-input-select-option><pkts-input-select-option value=\"eu-west\">EU West</pkts-input-select-option><pkts-input-select-option value=\"asia-pacific\">Asia Pacific</pkts-input-select-option>"
     }
   },
   "overview": "InputMultiSelect is a multi-selection dropdown with live search filtering. It accepts options as a JSON array (web component) or `PktsInputOption` children (React), supports controlled and uncontrolled usage, and fires a change event with the full array of selected values. Selected values appear as removable chips inside the input box. Options are filtered as the user types. The `multi` prop (React only) can be set to `false` for single-select behavior. Use InputMultiSelect whenever users need to select one or more options from a searchable list.",

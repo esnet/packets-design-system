@@ -13,8 +13,10 @@
   "markup": "<div class=\"pkts-tabs\"><li class=\"pkts-tab\"><a href=\"#\">Tab Label</a></li><li class=\"pkts-tab\"><a href=\"#\">Tab Label</a></li><li class=\"pkts-tab\"><a href=\"#\">Tab Label</a></li></div>",
   "demo": {
     "slots": {
-      "default": "<pkts-tab class=\"pkts-active\" href=\"#\" label=\"Tab Label\" ></pkts-tab><pkts-tab href=\"#\" label=\"Tab Label\"></pkts-tab><pkts-tab href=\"#\" label=\"Tab Label\"></pkts-tab>",
-      "components": ["pkts-tab"]
+      "components": [
+        "pkts-tab"
+      ],
+      "code": "<pkts-tab class=\"pkts-active\" href=\"#\" label=\"Tab Label\" ></pkts-tab><pkts-tab href=\"#\" label=\"Tab Label\"></pkts-tab><pkts-tab href=\"#\" label=\"Tab Label\"></pkts-tab>"
     }
   },
   "props": {
@@ -36,7 +38,7 @@
       "Use `hasBorder` when the tab strip needs visual separation from surrounding content"
     ],
     "dont": [
-      "Don't nest PktsTabs inside another PktsTabs — use a flat structure instead",
+      "Don't nest PktsTabs inside another PktsTabs \u2014 use a flat structure instead",
       "Don't place non-tab elements as direct children"
     ]
   }

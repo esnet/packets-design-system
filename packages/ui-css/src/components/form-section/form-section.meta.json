@@ -13,7 +13,7 @@
   "markup": "<section class=\"pkts-form-section pkts-form-section--bg-surface-1\"><div class=\"form-slot\"><pkts-input-row label=\"Name\" required><input type=\"text\" placeholder=\"Jane Smith\"></pkts-input-row><pkts-input-row label=\"Email\"><input type=\"email\" placeholder=\"jane@example.com\"></pkts-input-row><pkts-input-row label=\"Role\"><select><option>Viewer</option><option>Editor</option><option>Admin</option></select></pkts-input-row></div></section>",
   "demo": {
     "slots": {
-      "default": "<pkts-input-row label=\"Name\" required><pkts-input-text placeholder=\"Jane Smith\"></pkts-input-text></pkts-input-row><pkts-input-row label=\"Email\"><pkts-input-email placeholder=\"jane@example.com\"></pkts-input-email></pkts-input-row>"
+      "code": "<pkts-input-row label=\"Name\" required><pkts-input-text placeholder=\"Jane Smith\"></pkts-input-text></pkts-input-row><pkts-input-row label=\"Email\"><pkts-input-email placeholder=\"jane@example.com\"></pkts-input-email></pkts-input-row>"
     }
   },
   "props": {
@@ -27,7 +27,11 @@
       "type": "boolean"
     },
     "background": {
-      "options": ["none", "surface-1", "surface-2"]
+      "options": [
+        "none",
+        "surface-1",
+        "surface-2"
+      ]
     }
   },
   "overview": "The Form Section component is a layout wrapper for groups of related form inputs. It organizes content into a two-column grid: a narrow left column for a section title and optional description, and a wider right column for the form controls.",

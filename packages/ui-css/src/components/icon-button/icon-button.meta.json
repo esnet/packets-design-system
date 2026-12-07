@@ -14,7 +14,10 @@
       "variant": "default"
     },
     "slots": {
-      "default": { "type": "icon", "name": "star" }
+      "code": {
+        "type": "icon",
+        "name": "star"
+      }
     }
   },
   "props": {
@@ -54,12 +57,12 @@
       "When a compact circular or pill-shaped button is needed alongside other elements such as in toolbars or card headers"
     ],
     "do": [
-      "Always provide an aria-label attribute so screen readers can announce the button's purpose — without it the button has no accessible name",
-      "Choose the variant that reflects the action's intent — use destructive for delete actions, branded for primary brand-colored actions"
+      "Always provide an aria-label attribute so screen readers can announce the button's purpose \u2014 without it the button has no accessible name",
+      "Choose the variant that reflects the action's intent \u2014 use destructive for delete actions, branded for primary brand-colored actions"
     ],
     "dont": [
-      "Don't place more than one icon or text inside the button — it should contain a single icon only",
-      "Don't use Icon Button when a text label can fit — labeled buttons communicate intent more clearly and require less cognitive load"
+      "Don't place more than one icon or text inside the button \u2014 it should contain a single icon only",
+      "Don't use Icon Button when a text label can fit \u2014 labeled buttons communicate intent more clearly and require less cognitive load"
     ]
   }
 }

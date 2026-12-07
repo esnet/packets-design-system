@@ -16,7 +16,7 @@
       "visited": "false"
     },
     "slots": {
-      "default": "This is a link"
+      "code": "This is a link"
     }
   },
   "props": {
@@ -47,8 +47,8 @@
       "Reflect visit history with the visited prop where relevant so users know which destinations they've already navigated to"
     ],
     "dont": [
-      "Don't use a link for actions that change application state — use a Button instead",
-      "Don't use generic link text like \"click here\" or \"read more\" — it's inaccessible to screen reader users navigating by links",
+      "Don't use a link for actions that change application state \u2014 use a Button instead",
+      "Don't use generic link text like \"click here\" or \"read more\" \u2014 it's inaccessible to screen reader users navigating by links",
       "Don't open links in a new tab without signaling it to the user (e.g. an external link icon and descriptive aria-label)"
     ]
   }

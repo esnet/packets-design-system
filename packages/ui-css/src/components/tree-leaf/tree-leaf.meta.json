@@ -35,7 +35,9 @@
     },
     "icon": {
       "required": false,
-      "packages": ["ui-react"],
+      "packages": [
+        "ui-react"
+      ],
       "description": "Custom leaf icon component; defaults to FileIcon"
     },
     "className": {
@@ -49,7 +51,7 @@
       "isSublist": true
     },
     "slots": {
-      "default": "Circuit A-1"
+      "code": "Circuit A-1"
     }
   },
   "bestPractices": {
@@ -64,7 +66,7 @@
     ],
     "dont": [
       "Use PktsTreeLeaf as a standalone component outside of a PktsTree",
-      "Nest another PktsTree inside a PktsTreeLeaf — use a sibling PktsTree instead"
+      "Nest another PktsTree inside a PktsTreeLeaf \u2014 use a sibling PktsTree instead"
     ]
   }
 }

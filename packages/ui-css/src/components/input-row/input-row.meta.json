@@ -16,8 +16,12 @@
       "label": "Input Row Example"
     },
     "slots": {
-      "default": "<pkts-input-text></pkts-input-text>",
-      "components": ["pkts-input-label", "pkts-input-message", "pkts-tooltip"]
+      "components": [
+        "pkts-input-label",
+        "pkts-input-message",
+        "pkts-tooltip"
+      ],
+      "code": "<pkts-input-text></pkts-input-text>"
     }
   },
   "props": {
@@ -68,12 +72,12 @@
       "Always give the wrapped input a `name` attribute so labels and form data stay linked correctly",
       "Pass `disabled` to both InputRow and the child input so the label and input are styled consistently",
       "Use `labelPlacement=\"left\"` or `\"right\"` only for compact inline inputs like switches and checkboxes",
-      "Use `errorMessage` for field-level validation feedback — it takes precedence over `successMessage` and `warningMessage`"
+      "Use `errorMessage` for field-level validation feedback \u2014 it takes precedence over `successMessage` and `warningMessage`"
     ],
     "dont": [
       "Don't nest more than one input element inside a single InputRow",
-      "Don't place `labelPlacement=\"bottom\"` in normal forms — use it only in rare layout-driven scenarios",
-      "Don't set more than one of `errorMessage`, `successMessage`, or `warningMessage` at the same time — only the highest-priority one will show"
+      "Don't place `labelPlacement=\"bottom\"` in normal forms \u2014 use it only in rare layout-driven scenarios",
+      "Don't set more than one of `errorMessage`, `successMessage`, or `warningMessage` at the same time \u2014 only the highest-priority one will show"
     ]
   }
 }

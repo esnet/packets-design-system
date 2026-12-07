@@ -16,7 +16,7 @@
       "label": "Label"
     },
     "slots": {
-      "default": "Value"
+      "code": "Value"
     }
   },
   "props": {
