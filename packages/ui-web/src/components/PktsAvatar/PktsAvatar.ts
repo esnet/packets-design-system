@@ -1,6 +1,6 @@
 import { PktsAvatarProps } from "./PktsAvatar.types";
 
-const _colorOptions = ["grape", "teal", "berry", "orange"];
+const _DEFAULT_COLOR = "grape";
 
 class PktsAvatarElement extends HTMLElement implements PktsAvatarProps {
   static tagName = "pkts-avatar";
@@ -81,13 +81,8 @@ class PktsAvatarElement extends HTMLElement implements PktsAvatarProps {
   protected imgEl?: HTMLImageElement;
   protected labelEl?: HTMLSpanElement;
   private _error: boolean = false;
-  private _computedBackgroundColor: string = "";
-
   constructor() {
     super();
-    // Compute random background color once
-    this._computedBackgroundColor =
-      _colorOptions[Math.floor(_colorOptions.length * Math.random())];
   }
 
   connectedCallback(): void {
@@ -125,9 +120,7 @@ class PktsAvatarElement extends HTMLElement implements PktsAvatarProps {
     const hasImageSrc = !!this.src || !!this.srcset;
     const size = this.size;
     const hoverable = this.hoverable;
-    const bgColor =
-      this.getAttribute("variant") ||
-      this._computedBackgroundColor;
+    const bgColor = this.getAttribute("variant") || _DEFAULT_COLOR;
 
     // Update container classes
     this.containerEl.className = [
