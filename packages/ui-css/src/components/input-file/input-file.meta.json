@@ -1,0 +1,61 @@
+{
+  "id": "input-file",
+  "category": [
+    "Controls",
+    "File Input"
+  ],
+  "packages": [
+    "ui-css",
+    "ui-web",
+    "ui-react"
+  ],
+  "markup": "<div class=\"pkts-input-file-wrapper\"><div class=\"pkts-input-file default\"><span>Click to select files or drag and drop files here</span></div><div class=\"pkts-input-file-filenames\"><div class=\"pkts-input-file-filename-item\">No files chosen</div></div></div>",
+  "props": {
+    "variant": {
+      "options": [
+        "default",
+        "branded"
+      ]
+    },
+    "label": {
+      "type": "string"
+    },
+    "showFilenames": {
+      "type": "boolean"
+    },
+    "asButton": {
+      "type": "boolean"
+    },
+    "maxFiles": {
+      "type": "number"
+    },
+    "accept": {
+      "type": "string",
+      "css": {
+        "attribute": "accept"
+      }
+    },
+    "multiple": {
+      "type": "boolean",
+      "css": {
+        "attribute": "multiple"
+      }
+    }
+  },
+  "overview": "A styled file input that supports drag-and-drop or button-triggered file selection. Files can be limited by count and displayed in a list with individual removal. Use the `branded` variant in contexts that already use the branded palette.",
+  "bestPractices": {
+    "whenToUse": [
+      "When users need to upload one or more files",
+      "When drag-and-drop support improves the upload experience"
+    ],
+    "do": [
+      "Set `maxFiles` to enforce upload limits and display the limit to users",
+      "Use the `asButton` variant when a compact inline trigger is needed instead of a drop zone",
+      "Use `accept` to restrict allowed file types at the browser level"
+    ],
+    "dont": [
+      "Use this component for downloads or file navigation",
+      "Rely on `maxFiles` alone for server-side validation — always validate on the backend"
+    ]
+  }
+}

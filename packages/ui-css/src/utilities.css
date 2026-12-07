@@ -235,7 +235,10 @@ a.pkts-icon-button.pkts-branded pkts-icon,
 .pkts-icon-button.pkts-fancy pkts-icon,
 a.pkts-icon-button.pkts-fancy pkts-icon,
 .pkts-icon-button.pkts-destructive pkts-icon,
-a.pkts-icon-button.pkts-destructive pkts-icon,
+a.pkts-icon-button.pkts-destructive pkts-icon {
+  color: var(--pkts-color-actions-white);
+}
+
 .pkts-icon-button.pkts-minimal pkts-icon,
 a.pkts-icon-button.pkts-minimal pkts-icon {
   color: var(--pkts-color-actions-copy);
