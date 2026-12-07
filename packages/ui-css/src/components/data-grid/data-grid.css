@@ -36,6 +36,10 @@
   vertical-align: middle;
 }
 
+.pkts-data-grid tbody td:not([data-active]) {
+  padding: var(--cell-padding);
+}
+
 /* Fill the cell */
 .pkts-data-grid tbody td > * {
   display: block;
