@@ -11,6 +11,7 @@ import { PktsButtonProps } from "./PktsButton.types";
  */
 const PktsButton: React.FC<PktsButtonProps> = ({
   variant = "default",
+  size,
   as = "button",
   className,
   label,
@@ -22,7 +23,7 @@ const PktsButton: React.FC<PktsButtonProps> = ({
   const Tag = as as React.ElementType;
   return (
     <Tag
-      className={clsx("pkts-button", `pkts-${variant}`, className)}
+      className={clsx("pkts-button", `pkts-${variant}`, size && `pkts-${size}`, className)}
       {...(as === "button" && { type: "button" })}
       {...props}
     >

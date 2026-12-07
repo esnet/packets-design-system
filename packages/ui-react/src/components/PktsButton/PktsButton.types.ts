@@ -10,9 +10,13 @@ type PktsButtonVariantType =
   | "accent"
   | "borderless";
 
+type PktsButtonSizeType = "xsmall" | "small" | "medium" | "xxlarge";
+
 type PktsButtonCustomProps = {
   /** Variant that affects color styling. */
   variant?: PktsButtonVariantType;
+  /** Size of the button. */
+  size?: PktsButtonSizeType;
   /** Text label for the button. When set, takes precedence over children. */
   label?: string;
   /** Element to render before the button label. Typically an icon or avatar. */
