@@ -5,9 +5,7 @@
   border: 1px solid transparent; /* no border in light mode, but leave placeholder. */ 
   background-color: var(--pkts-color-core-white-100, #ffffff);
   box-shadow: var(--pkts-box-shadow-core-light);
-}
 
-.dark .pkts-card {
-  border-color: var(--pkts-color-dark-shadow, #5c5f6b);
-  background-color: var(--pkts-color-dark-surface-1, #19191a);
+  border-color: var(--pkts-color-actions-grey, #5c5f6b);
+  background-color: var(--pkts-color-actions-default-rest, #19191a);
 }
