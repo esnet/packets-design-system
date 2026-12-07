@@ -1,0 +1,293 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Packets component meta",
+  "description": "One per ui-css component folder. Id = folder name; web tag = pkts-<id>; React name = Pkts<PascalId>. The tier (html-native, ui-css, web) is derived by the generator.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "category", "packages"],
+  "properties": {
+    "id": {
+      "description": "Component id. Must equal the folder name (generator check). Web tag = pkts-<id>; React name = Pkts<PascalId>.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+    },
+    "category": {
+      "description": "Sidebar path: [category] or [category, subcategory]. Sorted alphabetically within the path.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "figmaNodeId": {
+      "description": "Figma node id from the Figma URL, e.g. 123:456 or 123-456.",
+      "type": "string",
+      "pattern": "^\\d+[:-]\\d+$"
+    },
+    "packages": {
+      "description": "Packages this component ships in. html-native = raw HTML element styled by CSS (no pkts- class needed). ui-css = requires markup with pkts- class. Both html-native and ui-css require `markup`.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "enum": ["html-native", "ui-css", "ui-web", "ui-react"] }
+    },
+    "markup": {
+      "description": "Default ui-css template. Bare tags only = html-native; any pkts- class = ui-css. Tokens: {propName} inserts an escaped prop value, {slot} the default slot, {slot:name} a named slot. Prop effects (class, tag, wrap, attributes) are applied on top of this template.",
+      "type": "string",
+      "minLength": 1
+    },
+    "demo": {
+      "description": "Example content shared by every package, so a component renders a meaningful example with no input.",
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "props": {
+          "description": "Prop name -> example value.",
+          "type": "object",
+          "propertyNames": { "pattern": "^[a-z][A-Za-z0-9]*$" },
+          "additionalProperties": { "type": ["string", "number", "boolean"] }
+        },
+        "slots": {
+          "description": "Slot name -> example content. Use `default` for the default slot. Value is either a plain HTML string or an icon descriptor object. The special `components` key lists component tags (e.g. pkts-button) that can be used in slots, rendered as links to their component pages in the docs.",
+          "type": "object",
+          "propertyNames": { "pattern": "^(default|components|[a-z][a-z0-9-]*)$" },
+          "properties": {
+            "components": {
+              "description": "Component tags (e.g. pkts-button) that can be used in slots. Rendered as links to their component pages in the docs.",
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^pkts-[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+              }
+            }
+          },
+          "additionalProperties": {
+            "oneOf": [
+              { "type": "string", "minLength": 1 },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["type", "name"],
+                "properties": {
+                  "type": { "const": "icon" },
+                  "name": { "type": "string", "minLength": 1 }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "props": {
+      "description": "Prop name -> definition. Shared by every package; mirrors the .types.ts interface.",
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z][A-Za-z0-9]*$" },
+      "additionalProperties": { "$ref": "#/definitions/prop" }
+    },
+    "overview": {
+      "description": "Short description shown under the page title.",
+      "type": "string",
+      "minLength": 1
+    },
+    "bestPractices": {
+      "description": "Guidance shown on the component page.",
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "whenToUse": { "$ref": "#/definitions/stringList" },
+        "do": { "$ref": "#/definitions/stringList" },
+        "dont": { "$ref": "#/definitions/stringList" }
+      }
+    },
+    "todo": {
+      "description": "Open items for a human to resolve. Delete the property when empty. A component with a todo is hidden from the docs app.",
+      "$ref": "#/definitions/stringList"
+    }
+  },
+  "allOf": [
+    {
+      "description": "ui-css or html-native in packages requires markup.",
+      "if": {
+        "anyOf": [
+          { "properties": { "packages": { "contains": { "const": "ui-css" } } } },
+          { "properties": { "packages": { "contains": { "const": "html-native" } } } }
+        ]
+      },
+      "then": { "required": ["markup"] }
+    },
+    {
+      "description": "markup requires ui-css or html-native in packages.",
+      "if": { "required": ["markup"] },
+      "then": {
+        "properties": {
+          "packages": {
+            "anyOf": [
+              { "contains": { "const": "ui-css" } },
+              { "contains": { "const": "html-native" } }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "definitions": {
+    "stringList": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "cssClass": {
+      "description": "One or more space-separated CSS class names.",
+      "type": "string",
+      "pattern": "^[a-zA-Z][a-zA-Z0-9_-]*(\\s+[a-zA-Z][a-zA-Z0-9_-]*)*$"
+    },
+    "optionName": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+    },
+    "attributeName": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "tagName": {
+      "description": "A native element name. No hyphen, so custom elements are impossible.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*$"
+    },
+    "wrapTag": {
+      "description": "Inline elements allowed for `wrap`. Extend this list as needed.",
+      "enum": ["strong", "em", "b", "i", "u", "s", "del", "ins", "mark", "small", "sub", "sup", "code", "kbd", "abbr", "span"]
+    },
+    "packageList": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "enum": ["html-native", "ui-css", "ui-web", "ui-react"] }
+    },
+    "effect": {
+      "description": "What an active value does to the ui-css markup. Several keys can be combined.",
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "class": {
+          "description": "Add class(es) to the root element.",
+          "$ref": "#/definitions/cssClass"
+        },
+        "tag": {
+          "description": "Swap the root element's tag.",
+          "$ref": "#/definitions/tagName"
+        },
+        "wrap": {
+          "description": "Wrap the root element's inner content in this inline element.",
+          "$ref": "#/definitions/wrapTag"
+        },
+        "attributes": {
+          "description": "Attribute name -> value. An empty string writes a bare attribute.",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "$ref": "#/definitions/attributeName" },
+          "additionalProperties": { "type": "string" }
+        }
+      }
+    },
+    "prop": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "description": "Optional when `options` is present (then it is an enum). `node` = HTML slot content in ui-web, ReactNode in ui-react. `json` = a JSON-encoded string passed as an attribute; the playground uses single-quote attribute format in web snippets and JSON.parse() in React snippets.",
+          "enum": ["string", "number", "boolean", "enum", "node", "json"]
+        },
+        "required": { "type": "boolean" },
+        "default": {
+          "description": "Real component default from .types.ts. Not the demo value; see top-level `demo`.",
+          "type": ["string", "number", "boolean"]
+        },
+        "options": {
+          "description": "Array form: first = default and adds no class; each other option adds pkts-<option>. Object form: option -> null (no change) | class string | effect object.",
+          "oneOf": [
+            {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": { "$ref": "#/definitions/optionName" }
+            },
+            {
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": { "$ref": "#/definitions/optionName" },
+              "additionalProperties": {
+                "oneOf": [
+                  { "type": "null" },
+                  { "$ref": "#/definitions/cssClass" },
+                  { "$ref": "#/definitions/effect" }
+                ]
+              }
+            }
+          ]
+        },
+        "css": {
+          "description": "How the value affects ui-css markup.",
+          "oneOf": [
+            { "const": true },
+            { "$ref": "#/definitions/cssClass" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["attribute"],
+              "properties": {
+                "attribute": { "$ref": "#/definitions/attributeName" }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["tag"],
+              "properties": {
+                "tag": { "const": true }
+              }
+            },
+            { "$ref": "#/definitions/effect" }
+          ]
+        },
+        "when": {
+          "description": "Prop applies only while other props have these values.",
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "pattern": "^[a-z][A-Za-z0-9]*$" },
+          "additionalProperties": { "type": ["string", "number", "boolean"] }
+        },
+        "packages": {
+          "description": "Restrict the prop to some of the component's packages. Omit = all.",
+          "$ref": "#/definitions/packageList"
+        },
+        "description": {
+          "description": "Human-readable explanation of what this prop does. Rendered as a tooltip in the docs playground.",
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "description": "Without options or description, type is required.",
+          "if": {
+            "allOf": [
+              { "not": { "required": ["options"] } },
+              { "not": { "required": ["description"] } }
+            ]
+          },
+          "then": { "required": ["type"] }
+        },
+        {
+          "description": "With options, type (if given) must be enum.",
+          "if": { "required": ["options"] },
+          "then": { "properties": { "type": { "const": "enum" } } }
+        }
+      ]
+    }
+  }
+}
