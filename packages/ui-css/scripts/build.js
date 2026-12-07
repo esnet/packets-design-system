@@ -3,6 +3,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { rollup } from 'rollup';
 import { buildComponentRegistry } from './component-registry.js';
+import { validateMeta } from './validate-meta.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -41,7 +42,7 @@ function copyGlobalStyles() {
   console.log('\n📋 Copying global styles...');
 
   const styleFiles = ['tokens.css', 'typography.css', 'surfaces.css', 'grid.css', 'animations.css', 'color-mode.css'];
-  const sourceDir = path.join(UI_DIR, 'src/style');
+  const sourceDir = path.join(SRC_DIR, 'base');
   const targetDir = path.join(SRC_DIR, 'base');
 
   for (const file of styleFiles) {
@@ -82,8 +83,8 @@ function generateIndexCSS(registry) {
   css += '/* Component Styles */\n';
 
   for (const [componentName, metadata] of Object.entries(registry)) {
-    const componentFile = `./components/${metadata.kebabName}.css`;
-    const componentPath = path.join(SRC_DIR, 'components', `${metadata.kebabName}.css`);
+    const componentFile = `./components/${metadata.kebabName}/${metadata.kebabName}.css`;
+    const componentPath = path.join(SRC_DIR, 'components', metadata.kebabName, `${metadata.kebabName}.css`);
 
     if (fs.existsSync(componentPath)) {
       css += `@import '${componentFile}'; /* ${componentName} */\n`;
@@ -113,21 +114,25 @@ async function build() {
   console.log('\n🚀 Building Packets UI CSS...\n');
 
   try {
-    // 1. Setup directories
+    // 1. Validate component meta.json files
+    console.log('\n🔍 Validating component meta.json files...');
+    await validateMeta();
+
+    // 2. Setup directories
     setupDirectories();
 
-    // 2. Build component registry (for tearsheet)
+    // 3. Build component registry (for tearsheet)
     console.log('\n📋 Building component registry...');
     const registry = await buildComponentRegistry();
     console.log(`\n✓ Registered ${Object.keys(registry).length} components`);
 
-    // 3. Copy global styles from ui package
+    // 4. Copy global styles from ui package
     copyGlobalStyles();
 
-    // 4. Generate index.css with imports
+    // 5. Generate index.css with imports
     generateIndexCSS(registry);
 
-    // 5. Build CSS with Rollup (both minified and unminified)
+    // 6. Build CSS with Rollup (both minified and unminified)
     console.log('\n📦 Building CSS with Rollup...');
 
     // Import rollup config
@@ -143,18 +148,10 @@ async function build() {
       console.log(`✓ Built ${outputFile} (${formatBytes(stats.size)})`);
     }
 
-    // 6. Copy tearsheet
-    console.log('\n📄 Copying tearsheet...');
-    const tearsheetSrc = path.join(SRC_DIR, 'tearsheet.html');
-    const tearsheetDest = path.join(DIST_DIR, 'tearsheet.html');
-    fs.copyFileSync(tearsheetSrc, tearsheetDest);
-    console.log(`✓ Copied tearsheet to ${tearsheetDest}`);
-
     console.log('\n✅ Build complete!\n');
     console.log('Output files:');
     console.log(`  - dist/styles.css`);
     console.log(`  - dist/styles.min.css`);
-    console.log(`  - dist/tearsheet.html`);
     console.log('');
 
   } catch (error) {
