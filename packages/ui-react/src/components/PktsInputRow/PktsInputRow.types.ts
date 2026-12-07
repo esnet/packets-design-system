@@ -2,7 +2,7 @@ import * as React from "react";
 
 export type PktsInputRowLabelPlacement = "top" | "left" | "right" | "bottom";
 
-export interface PktsInputRowProps {
+export interface PktsInputRowProps extends React.HTMLAttributes<HTMLDivElement> {
   label?: string;
   labelPlacement?: PktsInputRowLabelPlacement;
   required?: boolean;

@@ -13,6 +13,7 @@ export function PktsInputRow({
   disabled = false,
   labelPlacement = "top",
   tooltip,
+  ...rest
 }: PktsInputRowProps) {
   const labelEl = (
     <div className={clsx("pkts-input-label", disabled && "pkts-disabled")}>
@@ -47,12 +48,14 @@ export function PktsInputRow({
 
   return (
     <div
+      {...rest}
       className={clsx(
         "pkts-input-row",
         labelPlacement === "top" && "pkts-label-top",
         labelPlacement === "left" && "pkts-label-left",
         labelPlacement === "right" && "pkts-label-right",
         labelPlacement === "bottom" && "pkts-label-bottom",
+        rest.className,
       )}
     >
       {header}
