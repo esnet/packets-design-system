@@ -1,0 +1,95 @@
+{
+  "id": "tree",
+  "category": [
+    "Navigation",
+    "Hierarchical"
+  ],
+  "figmaNodeId": "9212:12121",
+  "packages": [
+    "ui-web",
+    "ui-react"
+  ],
+  "overview": "A collapsible tree structure for displaying hierarchical data. Each node renders a row with a chevron, a folder icon, and a content label. Nodes can be initially open or locked open via alwaysOpen. The active state applies a persistent background highlight. Child leaf nodes are rendered via the companion PktsTree.PktsTreeLeaf sub-component.",
+  "demo": {
+    "props": {
+      "content": "Circuit Group A"
+    },
+    "slots": {
+      "components": [
+        "pkts-tree",
+        "pkts-tree-leaf"
+      ],
+      "code": "<pkts-tree-leaf>Circuit A-1</pkts-tree-leaf><pkts-tree-leaf>Circuit A-2</pkts-tree-leaf><pkts-tree content=\"Circuit Group B\" active><pkts-tree content=\"Circuit Group C\"><pkts-tree-leaf>Circuit C 1</pkts-tree-leaf><pkts-tree-leaf>Circuit C 2</pkts-tree-leaf><pkts-tree-leaf>Circuit C 3</pkts-tree-leaf></pkts-tree><pkts-tree-leaf>Circuit B-1</pkts-tree-leaf><pkts-tree-leaf>Circuit B-2</pkts-tree-leaf></pkts-tree>"
+    }
+  },
+  "props": {
+    "content": {
+      "type": "node",
+      "required": false,
+      "description": "Row label content"
+    },
+    "children": {
+      "type": "node",
+      "required": true,
+      "description": "Child tree or leaf nodes rendered in the collapsible list"
+    },
+    "initiallyOpen": {
+      "type": "boolean",
+      "required": false,
+      "default": true,
+      "description": "Whether the tree is expanded on initial render"
+    },
+    "active": {
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "Applies a persistent background highlight to indicate the item is selected"
+    },
+    "disabled": {
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "Mutes the row and disables expand/collapse interaction"
+    },
+    "alwaysOpen": {
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "Locks the tree open and prevents collapsing"
+    },
+    "icon": {
+      "required": false,
+      "packages": [
+        "ui-react"
+      ],
+      "description": "Custom group icon component; defaults to FolderIcon"
+    },
+    "className": {
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes to apply to the root element"
+    },
+    "onIconClick": {
+      "required": false,
+      "packages": [
+        "ui-react"
+      ],
+      "description": "Callback fired when the folder icon is clicked"
+    }
+  },
+  "bestPractices": {
+    "whenToUse": [
+      "When visualizing hierarchical or tree-structured data (e.g. file systems, nested configs)",
+      "When users need to expand or collapse groups of related items"
+    ],
+    "do": [
+      "Use PktsTree.PktsTreeLeaf for leaf nodes to ensure consistent styling",
+      "Set alwaysOpen when the tree must always be visible and should not allow collapsing",
+      "Provide a meaningful content value so the row label is readable at all levels"
+    ],
+    "dont": [
+      "Nest tree views more than two or three levels deep without considering alternative layouts",
+      "Use this component for flat lists \u2014 use a simpler list component instead"
+    ]
+  }
+}

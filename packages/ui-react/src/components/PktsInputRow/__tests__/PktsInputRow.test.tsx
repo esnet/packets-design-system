@@ -11,6 +11,7 @@ test.describe("PktsInputRow", () => {
     test(theme, async ({ mount }) => {
       const testBox = (
         <ComponentTestBox
+          theme={theme as "light" | "dark"}
           size="small"
           component={
             <div
@@ -28,19 +29,19 @@ test.describe("PktsInputRow", () => {
                 <PktsInputText />
               </PktsInputRow>
               <PktsInputRow
-                error="Error text"
+                errorMessage="Error text"
                 label="Input Switch"
                 labelPlacement="left"
               >
-                <PktsInputSwitch checked />
+                <PktsInputSwitch defaultChecked />
               </PktsInputRow>
               <PktsInputRow
                 required
-                success="Successful text"
+                successMessage="Successful text"
                 label="Input Checkbox"
                 labelPlacement="right"
               >
-                <PktsInputCheckbox checked />
+                <PktsInputCheckbox defaultChecked />
               </PktsInputRow>
             </div>
           }

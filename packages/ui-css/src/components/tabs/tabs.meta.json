@@ -1,0 +1,45 @@
+{
+  "id": "tabs",
+  "category": [
+    "Navigation",
+    "Sectional"
+  ],
+  "figmaNodeId": "9156:362",
+  "packages": [
+    "ui-css",
+    "ui-web",
+    "ui-react"
+  ],
+  "markup": "<div class=\"pkts-tabs\"><li class=\"pkts-tab\"><a href=\"#\">Tab Label</a></li><li class=\"pkts-tab\"><a href=\"#\">Tab Label</a></li><li class=\"pkts-tab\"><a href=\"#\">Tab Label</a></li></div>",
+  "demo": {
+    "slots": {
+      "components": [
+        "pkts-tab"
+      ],
+      "code": "<pkts-tab class=\"pkts-active\" href=\"#\" label=\"Tab Label\" ></pkts-tab><pkts-tab href=\"#\" label=\"Tab Label\"></pkts-tab><pkts-tab href=\"#\" label=\"Tab Label\"></pkts-tab>"
+    }
+  },
+  "props": {
+    "hasBorder": {
+      "type": "boolean",
+      "css": {
+        "class": "pkts-has-border"
+      }
+    }
+  },
+  "overview": "PktsTabs is a composable container that manages the layout of a horizontal list of tab items. It accepts PktsTab children. The optional `hasBorder` prop renders a border around the tab strip.",
+  "bestPractices": {
+    "whenToUse": [
+      "Use to switch between related views or content panels within the same page context",
+      "Use when there are two or more distinct content areas that users switch between without navigating away"
+    ],
+    "do": [
+      "Control active tab state externally by tracking a selected index and passing `isActive` to the relevant PktsTab",
+      "Use `hasBorder` when the tab strip needs visual separation from surrounding content"
+    ],
+    "dont": [
+      "Don't nest PktsTabs inside another PktsTabs \u2014 use a flat structure instead",
+      "Don't place non-tab elements as direct children"
+    ]
+  }
+}

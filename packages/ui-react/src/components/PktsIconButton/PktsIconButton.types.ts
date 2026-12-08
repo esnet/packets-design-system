@@ -1,11 +1,13 @@
 import * as React from "react";
 
 type PktsIconButtonVariantType =
-  | "primary"
-  | "secondary"
+  | "default"
   | "branded"
-  | "tertiary"
-  | "destructive";
+  | "fancy"
+  | "destructive"
+  | "borderless"
+  | "minimal"
+  | "simple";
 
 type PktsIconButtonCustomProps = {
   /** Variant that affects color styling. */
@@ -14,6 +16,7 @@ type PktsIconButtonCustomProps = {
   square?: boolean;
   /** Button content. Should be a single lucide-react icon. */
   children: React.ReactNode;
+  size?: "small" | "medium" | "xxlarge";
 };
 
 type AsButtonProps = {

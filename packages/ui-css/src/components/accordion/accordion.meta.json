@@ -1,0 +1,53 @@
+{
+  "id": "accordion",
+  "category": [
+    "Content Display",
+    "Disclosure"
+  ],
+  "figmaNodeId": "9175:1743",
+  "packages": [
+    "ui-web",
+    "ui-react"
+  ],
+  "demo": {
+    "props": {
+      "header": "Accordion Title"
+    },
+    "slots": {
+      "code": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+    }
+  },
+  "props": {
+    "header": {
+      "type": "string"
+    },
+    "footer": {
+      "type": "string"
+    },
+    "variant": {
+      "options": [
+        "default",
+        "branded"
+      ]
+    },
+    "open": {
+      "type": "boolean"
+    }
+  },
+  "overview": "A collapsible container with a header, optional footer, and a toggleable content region. Use it to progressively disclose information that does not need to be visible at all times. Two variants are available: `primary` renders a styled card with a colored header and footer, while `inline` renders a lightweight version without a background or padding that can live inside body copy. Action buttons can be placed in the header for context-specific controls.",
+  "bestPractices": {
+    "whenToUse": [
+      "When a section of content is secondary and can be hidden by default to reduce visual noise",
+      "When grouping related content inside a larger page layout (e.g. a side panel or detail view)"
+    ],
+    "do": [
+      "Provide a descriptive `header` string so users know what content they are revealing",
+      "Use the `inline` variant when embedding the accordion inside prose or a form layout",
+      "Use `actionButtons` for operations scoped to the accordion (e.g. edit, refresh) rather than page-level actions"
+    ],
+    "dont": [
+      "Nest accordions deeply - prefer alternative layouts if more than one level of nesting is needed",
+      "Use the `footer` prop with the `inline` variant - the footer is suppressed automatically"
+    ]
+  }
+}

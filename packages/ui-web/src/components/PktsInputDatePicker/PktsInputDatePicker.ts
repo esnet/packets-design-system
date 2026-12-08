@@ -62,8 +62,10 @@ export class PktsInputDatePicker
     newVal: string | null,
   ) {
     if (oldVal !== newVal) {
-      // Don't re-render after initial render - this would destroy child components
-      if (!this.querySelector(".pkts-input-date-picker")) {
+      // Re-render when type changes (different child layout needed).
+      // For value/range-end-value, update child props in-place to avoid
+      // destroying the picker-date component's selection state.
+      if (!this.querySelector(".pkts-input-date-picker") || name === "type") {
         this.render();
       } else {
         // Update child component properties directly without re-rendering
@@ -158,8 +160,10 @@ export class PktsInputDatePicker
     }
 
     if (timePickerEl) {
-      timePickerEl.value = this.value;
+      // Settings must be set before value: the value setter triggers a synchronous
+      // render via attributeChangedCallback, so settings must already be in place.
       timePickerEl.settings = this.timeSettings;
+      timePickerEl.value = this.value;
 
       // Listen for changes from time picker
       timePickerEl.addEventListener("change", (e: CustomEvent) => {

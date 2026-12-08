@@ -1,6 +1,5 @@
-import React, { FC, useMemo } from "react";
+import React, { FC } from "react";
 import { PktsTabsProps } from "./PktsTabs.types";
-import PktsTab from "./PktsTab";
 import clsx from "clsx";
 
 /**
@@ -14,25 +13,17 @@ import clsx from "clsx";
 const PktsTabs: FC<PktsTabsProps> = ({
   children,
   className,
-  border = false,
-  verticalPadding = true,
+  hasBorder = false,
 }) => {
-  const tabChildren = useMemo(() => {
-    return React.Children.toArray(children).filter(
-      (child) => (child as React.ReactElement).type !== PktsTab.displayName,
-    );
-  }, [children]);
-
   return (
     <div
       className={clsx(
         "pkts-tabs",
-        border && "pkts-has-border",
-        !verticalPadding && "pkts-no-padding",
+        hasBorder && "pkts-has-border",
         className,
       )}
     >
-      <ul className="tab-list">{tabChildren}</ul>
+      <ul className="tab-list">{children}</ul>
     </div>
   );
 };

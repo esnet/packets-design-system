@@ -10,9 +10,11 @@ import { PktsButtonProps } from "./PktsButton.types";
  * @returns {React.ReactElement}
  */
 const PktsButton: React.FC<PktsButtonProps> = ({
-  variant = "secondary",
+  variant = "default",
+  size,
   as = "button",
   className,
+  label,
   prepend,
   append,
   children,
@@ -21,12 +23,12 @@ const PktsButton: React.FC<PktsButtonProps> = ({
   const Tag = as as React.ElementType;
   return (
     <Tag
-      className={clsx("pkts-button", `pkts-${variant}`, className)}
+      className={clsx("pkts-button", `pkts-${variant}`, size && `pkts-${size}`, className)}
       {...(as === "button" && { type: "button" })}
       {...props}
     >
       {prepend}
-      {children}
+      {label ?? children}
       {append}
     </Tag>
   );

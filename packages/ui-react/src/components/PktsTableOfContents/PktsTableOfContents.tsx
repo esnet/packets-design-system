@@ -1,33 +1,34 @@
 import React from "react";
 import clsx from "clsx";
-import { PktsTableOfContentsProps } from "./PktsTableOfContents.types";
-import { defaultRenderLink } from "../../lib/utils/LinkTypeUtils";
+import { PktsTableOfContentsProps, SectionLinkType } from "./PktsTableOfContents.types";
 
-/**
- * PktsTableOfContents Component
- *
- * Visual representation of the sections of a page.
- *
- * @param {PktsTableOfContentsProps} props
- * @returns {React.FunctionComponent}
- */
+const defaultRenderSectionLink = (link: SectionLinkType) => {
+  const { href, children, target = "_top" } = link;
+  return (
+    <a href={href} target={target} className="branded">
+      {children}
+    </a>
+  );
+};
+
 const PktsTableOfContents: React.FC<PktsTableOfContentsProps> = ({
   title = "Table of Contents",
   sections = [],
   isSticky = true,
-  renderSectionLink = defaultRenderLink,
+  renderSectionLink = defaultRenderSectionLink,
 }) => {
   return (
     <nav className={clsx("pkts-table-of-contents", isSticky && "pkts-sticky")}>
       <h6>{title}</h6>
       <ul>
-        {sections.map((sectionLink, index) => {
-          return (
-            <li key={`table-of-contents-section-${index}`}>
-              {renderSectionLink(sectionLink)}
-            </li>
-          );
-        })}
+        {sections.map((sectionLink, index) => (
+          <li
+            key={`table-of-contents-section-${index}`}
+            className={clsx(sectionLink.active && "active")}
+          >
+            {renderSectionLink(sectionLink)}
+          </li>
+        ))}
       </ul>
     </nav>
   );
@@ -36,5 +37,3 @@ const PktsTableOfContents: React.FC<PktsTableOfContentsProps> = ({
 PktsTableOfContents.displayName = "PktsTableOfContents";
 
 export default PktsTableOfContents;
-// TODO: improve jsdoc about section - perhaps make composable
-// TODO: refactor to make composable

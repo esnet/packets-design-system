@@ -1,0 +1,160 @@
+pkts-accordion {
+  display: block;
+  box-sizing: border-box;
+  width: 30rem;
+  max-width: 100%;
+}
+
+.pkts-accordion {
+  /* Layout */
+  width: 100%;
+  height: fit-content;
+  min-height: fit-content;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  
+  border-radius: 0;
+  border-bottom: var(--pkts-size-border-width-xsmall, 0.0625rem) solid var(--pkts-color-copy-alt, #6e6e70);
+  box-shadow: none;
+}
+
+.pkts-accordion.pkts-branded {
+  border-radius: var(--pkts-size-radius-xxlarge);
+  box-shadow: var(--pkts-box-shadow-core-medium);
+  border-bottom: none;
+}
+
+/* Header */
+.pkts-accordion .pkts-accordion-header {
+  height: var(--pkts-size-spacing-xlarge, 40px);
+  display: flex;
+  justify-content: space-between;
+  gap: var(--pkts-size-spacing-small, 12px);
+  padding: 0 var(--pkts-size-spacing-xsmall, 8px);
+  font: var(--pkts-typography-header-5-sans-font);
+  color: var(--pkts-color-copy);
+  align-items: center;
+
+  transition:
+    background ease-in-out var(--pkts-time-duration-quick, 250ms),
+    border-color ease-in-out var(--pkts-time-duration-quick, 250ms),
+    box-shadow ease-in-out var(--pkts-time-duration-quick, 250ms);
+}
+
+.pkts-accordion.pkts-branded .pkts-accordion-header {
+  background-color: var(--pkts-color-actions-branded-rest);
+  color: var(--pkts-color-actions-copy);
+  padding: 0 var(--pkts-size-spacing-small, 12px);
+}
+
+.pkts-accordion.pkts-branded .pkts-accordion-header:hover,
+.pkts-accordion.pkts-branded .pkts-accordion-header:focus {
+  background-color: var(--pkts-color-actions-branded-hover);
+}
+
+.pkts-accordion.pkts-branded .pkts-accordion-header:active {
+  background-color: var(--pkts-color-actions-branded-active);
+}
+
+.pkts-accordion .pkts-accordion-header span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  align-items: center;
+  display: flex
+}
+
+.pkts-accordion.pkts-branded .pkts-accordion-header .pkts-button {
+  color: var(--pkts-color-actions-copy);
+}
+
+/* Open button */
+
+.pkts-accordion .pkts-accordion-open-btn {
+  flex: 1;
+  outline: none;
+  background: transparent;
+  border: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--pkts-size-spacing-xsmall);
+  color: inherit;
+  font: inherit;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.pkts-accordion .pkts-accordion-chevron-button {
+  color: inherit;
+  padding: 0;
+}
+
+
+.pkts-accordion .pkts-accordion-open-btn svg {
+  flex-shrink: 0;
+}
+
+/* Action icon buttons */
+
+.pkts-accordion .pkts-accordion-action-btns {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: var(--pkts-size-spacing-xsmall);
+}
+
+/* Content */
+
+.pkts-accordion .pkts-accordion-content {
+  width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+  padding: var(--pkts-size-spacing-xsmall, 8px);
+  font: var(--pkts-typography-copy-1-sans-font);
+  background-color: transparent;
+}
+
+.pkts-accordion.pkts-branded .pkts-accordion-content {
+  background-color: var(--pkts-color-background);
+}
+
+.pkts-accordion .pkts-accordion-content.pkts-hidden {
+  display: none;
+}
+
+/* Footer */
+
+.pkts-accordion .pkts-accordion-footer {
+  height: var(--pkts-size-spacing-xlarge, 40px);
+  padding: 0 var(--pkts-size-spacing-xsmall, 8px);
+  display: flex;
+  align-items: center;
+  font: var(--pkts-typography-copy-1-sans-font);
+  background-color: var(--pkts-color-actions-default-active);
+  color: var(--pkts-color-copy-alt);
+}
+
+.pkts-accordion.pkts-branded .pkts-accordion-footer {
+  padding: 0 var(--pkts-size-spacing-small, 12px);
+}
+
+.pkts-accordion .pkts-accordion-footer span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+/* Hovering anywhere on the header styles both buttons */
+.pkts-accordion .pkts-accordion-header:hover
+  .pkts-accordion-chevron-button {
+  color: var(--pkts-color-actions-default-hover);
+}
+
+/* Pressing anywhere on the header styles both buttons */
+.pkts-accordion .pkts-accordion-header:active
+  .pkts-accordion-chevron-button {
+  color: var(--pkts-color-actions-default-active);
+}

@@ -18,6 +18,11 @@ import PktsDataTableSkeletonLoading from "./PktsDataTableSkeletonLoading";
  * @param {PktsDataTableProps} props
  * @returns {React.FunctionComponent}
  */
+const variantClass: Record<string, string> = {
+  branded: "pkts-branded",
+  simple: "pkts-simple",
+};
+
 const PktsDataTable: FC<PktsDataTableProps> & {
   PktsDataTableHead: typeof PktsDataTableHead;
   PktsDataTableHeaderCell: typeof PktsDataTableHeaderCell;
@@ -27,9 +32,17 @@ const PktsDataTable: FC<PktsDataTableProps> & {
   PktsDataTableCell: typeof PktsDataTableCell;
   PktsDataTableFooter: typeof PktsDataTableFooter;
   PktsDataTableSkeletonLoading: typeof PktsDataTableSkeletonLoading;
-} = ({ children, className, ...other }) => {
+} = ({ children, className, variant, ...other }) => {
+  const classes = [
+    "pkts-data-table",
+    variant && variantClass[variant],
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   return (
-    <table className={`pkts-data-table ${className || ""}`} {...other}>
+    <table className={classes} {...other}>
       {children}
     </table>
   );

@@ -1,0 +1,29 @@
+{
+  "id": "card",
+  "category": [
+    "Layout",
+    "Containers"
+  ],
+  "packages": [
+    "ui-css",
+    "ui-web"
+  ],
+  "markup": "<div class=\"pkts-card\">Label</div>",
+  "overview": "Card is a surface container used to group related content or actions within a visually distinct, elevated block. It applies consistent padding, border radius, and a box shadow to separate content from the page background. Prefer a more specific component (such as a modal, panel, or tile) when the content warrants dedicated interaction patterns or a labeled header region.",
+  "bestPractices": {
+    "whenToUse": [
+      "Grouping related data, actions, or information"
+    ],
+    "do": [
+      "Keep card content focused on a single topic or task",
+      "Use consistent card sizes within the same grid"
+    ],
+    "dont": [
+      "Nest cards more than two levels deep",
+      "Use cards as full-page wrappers or layout containers"
+    ]
+  },
+  "todo": [
+    "pending manual review"
+  ]
+}

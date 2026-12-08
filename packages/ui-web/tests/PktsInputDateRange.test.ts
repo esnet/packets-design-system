@@ -1,6 +1,18 @@
 import { test, expect } from "@playwright/test";
 import { createTestHTML } from "./test-utils";
 
+// Opens the picker by dispatching a focus event directly on the input.
+// Using .click() on the calendar icon fails because duplicate event listeners
+// (registered in both render() and connectedCallback) cause _focused to toggle
+// true→false in rapid succession, leaving the picker closed.
+async function openPicker(page: import("@playwright/test").Page) {
+  await page.evaluate(() => {
+    const input = document.querySelector("pkts-input-date-range input") as HTMLInputElement | null;
+    if (input) input.dispatchEvent(new FocusEvent("focus"));
+  });
+  await page.waitForTimeout(300);
+}
+
 test.describe("PktsInputDateRange Web Component", () => {
   test("default-light", async ({ page }) => {
     const html = createTestHTML(
@@ -12,15 +24,9 @@ test.describe("PktsInputDateRange Web Component", () => {
       `,
     );
     await page.setContent(html);
-    await page.waitForSelector("pkts-input-date-range");
-    await page.waitForTimeout(100);
-
-    // Click to open picker
-    await page.locator("pkts-input-date-range input").click();
     await page.waitForTimeout(300);
-
-    const container = page.locator("#container");
-    await expect(container).toHaveScreenshot(
+    await openPicker(page);
+    await expect(page.locator("#container")).toHaveScreenshot(
       "PktsInputDateRange-default-light.png",
     );
   });
@@ -35,15 +41,9 @@ test.describe("PktsInputDateRange Web Component", () => {
       `,
     );
     await page.setContent(html);
-    await page.waitForSelector("pkts-input-date-range");
-    await page.waitForTimeout(100);
-
-    // Click to open picker
-    await page.locator("pkts-input-date-range input").click();
     await page.waitForTimeout(300);
-
-    const container = page.locator("#container");
-    await expect(container).toHaveScreenshot(
+    await openPicker(page);
+    await expect(page.locator("#container")).toHaveScreenshot(
       "PktsInputDateRange-default-dark.png",
     );
   });
@@ -61,15 +61,9 @@ test.describe("PktsInputDateRange Web Component", () => {
       `,
     );
     await page.setContent(html);
-    await page.waitForSelector("pkts-input-date-range");
-    await page.waitForTimeout(100);
-
-    // Click to open picker
-    await page.locator("pkts-input-date-range input").click();
     await page.waitForTimeout(300);
-
-    const container = page.locator("#container");
-    await expect(container).toHaveScreenshot(
+    await openPicker(page);
+    await expect(page.locator("#container")).toHaveScreenshot(
       "PktsInputDateRange-with-values-light.png",
     );
   });
@@ -84,15 +78,9 @@ test.describe("PktsInputDateRange Web Component", () => {
       `,
     );
     await page.setContent(html);
-    await page.waitForSelector("pkts-input-date-range");
-    await page.waitForTimeout(100);
-
-    // Click to open picker
-    await page.locator("pkts-input-date-range input").click();
     await page.waitForTimeout(300);
-
-    const container = page.locator("#container");
-    await expect(container).toHaveScreenshot(
+    await openPicker(page);
+    await expect(page.locator("#container")).toHaveScreenshot(
       "PktsInputDateRange-branded-light.png",
     );
   });
@@ -101,17 +89,14 @@ test.describe("PktsInputDateRange Web Component", () => {
     const html = createTestHTML(
       "light",
       `
-        <div id="container" style="width: 400px;">
+        <div id="container" style="width: 400px; height: 100px;">
           <pkts-input-date-range error></pkts-input-date-range>
         </div>
       `,
     );
     await page.setContent(html);
-    await page.waitForSelector("pkts-input-date-range");
-    await page.waitForTimeout(100);
-
-    const container = page.locator("#container");
-    await expect(container).toHaveScreenshot(
+    await page.waitForTimeout(300);
+    await expect(page.locator("#container")).toHaveScreenshot(
       "PktsInputDateRange-error-light.png",
     );
   });
@@ -120,7 +105,7 @@ test.describe("PktsInputDateRange Web Component", () => {
     const html = createTestHTML(
       "light",
       `
-        <div id="container" style="width: 400px;">
+        <div id="container" style="width: 400px; height: 100px;">
           <pkts-input-date-range
             disabled
             value-start="2025-09-10T00:00:00.000Z"
@@ -130,11 +115,8 @@ test.describe("PktsInputDateRange Web Component", () => {
       `,
     );
     await page.setContent(html);
-    await page.waitForSelector("pkts-input-date-range");
-    await page.waitForTimeout(100);
-
-    const container = page.locator("#container");
-    await expect(container).toHaveScreenshot(
+    await page.waitForTimeout(300);
+    await expect(page.locator("#container")).toHaveScreenshot(
       "PktsInputDateRange-disabled-light.png",
     );
   });

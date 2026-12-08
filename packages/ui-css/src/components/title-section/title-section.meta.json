@@ -1,0 +1,68 @@
+{
+  "id": "title-section",
+  "category": [
+    "Foundation",
+    "Rich Text"
+  ],
+  "figmaNodeId": "9982-51537",
+  "packages": [
+    "ui-css",
+    "ui-web",
+    "ui-react"
+  ],
+  "markup": "<section class=\"pkts-title-section\"><h1 class=\"title\">{title}</h1><h4 class=\"subtitle\">{subtitle}</h4></section>",
+  "demo": {
+    "props": {
+      "title": "Page Title",
+      "subtitle": "Supporting subtitle",
+      "direction": "vertical",
+      "icon": "star",
+      "iconTarget": "subtitle",
+      "iconPosition": "start"
+    }
+  },
+  "props": {
+    "title": { "type": "string" },
+    "subtitle": { "type": "string" },
+    "direction": {
+      "options": {
+        "vertical": null,
+        "horizontal": "horizontal"
+      }
+    },
+    "icon": { "type": "string" },
+    "iconTarget": {
+      "options": {
+        "title": null,
+        "subtitle": null
+      }
+    },
+    "iconPosition": {
+      "options": {
+        "start": null,
+        "end": null
+      }
+    },
+    "background": {
+      "options": {
+        "false": null,
+        "true": "background"
+      }
+    }
+  },
+  "overview": "PktsTitleSection is a composable layout component that standardises the presentation of a page title and optional subtitle at the top of a content area. It renders an H1 for the primary title and an H4 for the subtitle, both of which are omitted when not provided. Additional content can be passed as children and will appear below the title and subtitle.",
+  "bestPractices": {
+    "whenToUse": [
+      "Use at the top of a primary content area to establish a clear page heading hierarchy",
+      "Use when a page needs both a main title and a supporting subtitle displayed together with consistent spacing"
+    ],
+    "do": [
+      "Always provide a `title` — the component is designed around anchoring content with a primary heading",
+      "Use `subtitle` for secondary context such as a description or section label"
+    ],
+    "dont": [
+      "Don't use this component for section headings mid-page — it is intended for top-level page introductions only",
+      "Don't pass H1 or H4 elements as children expecting them to be styled as title or subtitle — use the dedicated props instead"
+    ]
+  }
+}

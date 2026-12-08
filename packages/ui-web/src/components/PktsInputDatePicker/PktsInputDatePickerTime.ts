@@ -31,7 +31,15 @@ export class PktsInputDatePickerTime extends HTMLElement {
     }
   }
 
-  public settings?: PktsInputDatePickerTimeSettings;
+  private _settings?: PktsInputDatePickerTimeSettings;
+
+  get settings(): PktsInputDatePickerTimeSettings | undefined {
+    return this._settings;
+  }
+  set settings(v: PktsInputDatePickerTimeSettings | undefined) {
+    this._settings = v;
+    if (this.isConnected) this.render();
+  }
 
   constructor() {
     super();
@@ -70,6 +78,15 @@ export class PktsInputDatePickerTime extends HTMLElement {
 
       if (precision === "meridiem") {
         this._handleMeridiemChange(wheelValue as Meridiem);
+      } else if (precision === "hour") {
+        // In 12-hour mode the wheel shows 0-11; preserve the current AM/PM offset
+        const { format } = mergeSettings(this._settings);
+        let hour = Number(wheelValue);
+        if (format === "12-hour") {
+          const meridiem = this.value ? getMeridiem(this.value) : "AM";
+          hour += meridiem === "PM" ? 12 : 0;
+        }
+        this._handleTimeChange("hour", hour);
       } else {
         this._handleTimeChange(precision as TimePrecision, Number(wheelValue));
       }

@@ -1,0 +1,37 @@
+{
+  "id": "module",
+  "category": [
+    "Layout",
+    "Containers"
+  ],
+  "packages": [
+    "ui-web",
+    "ui-react"
+  ],
+  "props": {
+    "surface": {
+      "type": "boolean"
+    },
+    "title": {
+      "type": "string"
+    }
+  },
+  "overview": "A generic section wrapper that applies consistent horizontal padding at different breakpoints. When the `surface` prop is enabled the component also adds a border radius and vertical padding to visually elevate the content as a card-like surface. Use this component to frame page sections or content blocks; prefer a more specific layout component (such as Card) when richer structural features like headers, footers, or actions are required.",
+  "bestPractices": {
+    "whenToUse": [
+      "When wrapping a section of page content that needs standard horizontal gutters",
+      "When a lightweight visual container with optional surface elevation is needed without the overhead of a full card structure"
+    ],
+    "do": [
+      "Use the `surface` prop to visually separate the module from its background when elevation is needed",
+      "Provide a `title` only when the section heading belongs semantically inside the module"
+    ],
+    "dont": [
+      "Use this component as a replacement for Card when actions, media, or structured header/footer areas are required",
+      "Nest multiple surface modules directly inside each other - use spacing tokens instead"
+    ]
+  },
+  "todo": [
+    "pending manual review"
+  ]
+}

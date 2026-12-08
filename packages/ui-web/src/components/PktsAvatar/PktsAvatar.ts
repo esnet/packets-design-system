@@ -1,12 +1,12 @@
 import { PktsAvatarProps } from "./PktsAvatar.types";
 
-const _colorOptions = ["grape", "lime", "berry", "orange"];
+const _DEFAULT_COLOR = "grape";
 
 class PktsAvatarElement extends HTMLElement implements PktsAvatarProps {
   static tagName = "pkts-avatar";
 
   static get observedAttributes(): string[] {
-    return ["alt", "src", "srcset", "size", "background-color", "hoverable"];
+    return ["alt", "label", "src", "srcset", "size", "variant", "hoverable"];
   }
 
   get alt(): string {
@@ -51,18 +51,18 @@ class PktsAvatarElement extends HTMLElement implements PktsAvatarProps {
     this.setAttribute("size", v ?? "medium");
   }
 
-  get backgroundColor(): "grape" | "lime" | "berry" | "orange" {
+  get variant(): "grape" | "teal" | "berry" | "orange" {
     return (
-      (this.getAttribute("background-color") as
+      (this.getAttribute("variant") as
         | "grape"
-        | "lime"
+        | "teal"
         | "berry"
         | "orange") ?? "grape"
     );
   }
 
-  set backgroundColor(v: "grape" | "lime" | "berry" | "orange") {
-    this.setAttribute("background-color", v);
+  set variant(v: "grape" | "teal" | "berry" | "orange") {
+    this.setAttribute("variant", v);
   }
 
   get hoverable(): boolean {
@@ -81,13 +81,8 @@ class PktsAvatarElement extends HTMLElement implements PktsAvatarProps {
   protected imgEl?: HTMLImageElement;
   protected labelEl?: HTMLSpanElement;
   private _error: boolean = false;
-  private _computedBackgroundColor: string = "";
-
   constructor() {
     super();
-    // Compute random background color once
-    this._computedBackgroundColor =
-      _colorOptions[Math.floor(_colorOptions.length * Math.random())];
   }
 
   connectedCallback(): void {
@@ -125,8 +120,7 @@ class PktsAvatarElement extends HTMLElement implements PktsAvatarProps {
     const hasImageSrc = !!this.src || !!this.srcset;
     const size = this.size;
     const hoverable = this.hoverable;
-    const bgColor =
-      this.getAttribute("background-color") || this._computedBackgroundColor;
+    const bgColor = this.getAttribute("variant") || _DEFAULT_COLOR;
 
     // Update container classes
     this.containerEl.className = [
@@ -139,8 +133,9 @@ class PktsAvatarElement extends HTMLElement implements PktsAvatarProps {
       .filter(Boolean)
       .join(" ");
 
-    // Generate fallback label
-    const fallbackLabel = this.alt.slice(0, 2);
+    // Generate fallback label — prefer explicit label attr, then alt
+    const labelText = this.getAttribute("label") || this.alt;
+    const fallbackLabel = labelText.slice(0, 2);
 
     // Update content
     if (hasImageSrc && !this._error) {

@@ -10,7 +10,7 @@ export class PktsInputText extends HTMLElement implements PktsInputTextProps {
       "variant",
       "disabled",
       "error",
-      "action-buttons",
+      "readonly",
     ];
   }
 
@@ -49,9 +49,16 @@ export class PktsInputText extends HTMLElement implements PktsInputTextProps {
     v ? this.setAttribute("error", "") : this.removeAttribute("error");
   }
 
+  get readonly(): boolean {
+    return this.hasAttribute("readonly");
+  }
+  set readonly(v: boolean) {
+    v ? this.setAttribute("readonly", "") : this.removeAttribute("readonly");
+  }
+
   protected inputEl!: HTMLInputElement;
   protected containerEl!: HTMLDivElement;
-  public actionButtons: string | undefined = undefined;
+  protected _actionButtonsHtml: string | undefined = undefined;
 
   constructor() {
     super();
@@ -71,16 +78,27 @@ export class PktsInputText extends HTMLElement implements PktsInputTextProps {
     if (oldVal !== newVal) this.render();
   }
 
-  private _renderInitial(): void {
+  protected _renderInitial(): void {
+    const slottedChildren = Array.from(
+      this.querySelectorAll<HTMLElement>('[slot="action-buttons"]'),
+    );
+
     this.innerHTML = `
             <div class="pkts-input-text">
                 <input type="text" />
-                ${this.actionButtons || this.getAttribute("action-buttons") || ""}
+                ${this._actionButtonsHtml ?? ""}
             </div>
         `;
 
     this.containerEl = this.querySelector("div")!;
     this.inputEl = this.querySelector("input")!;
+
+    if (slottedChildren.length) {
+      const slotContainer = document.createElement("div");
+      slotContainer.className = "action-buttons";
+      slottedChildren.forEach((el) => slotContainer.appendChild(el));
+      this.containerEl.appendChild(slotContainer);
+    }
   }
 
   private _attachEventListener(): void {
@@ -98,6 +116,7 @@ export class PktsInputText extends HTMLElement implements PktsInputTextProps {
       this.variant === "branded" ? "pkts-branded" : "",
       this.error ? "pkts-error" : "",
       this.disabled ? "pkts-disabled" : "",
+      this.readonly ? "pkts-readonly" : "",
       this.getAttribute("class") || "",
     ]
       .filter(Boolean)

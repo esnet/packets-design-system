@@ -1,0 +1,11 @@
+.pkts-card {
+  display: block;
+  padding: var(--pkts-size-spacing-medium, 16px);
+  border-radius: var(--pkts-size-radius-large, 8px);
+  border: 1px solid transparent; /* no border in light mode, but leave placeholder. */ 
+  background-color: var(--pkts-color-core-white-100, #ffffff);
+  box-shadow: var(--pkts-box-shadow-core-light);
+
+  border-color: var(--pkts-color-actions-grey, #5c5f6b);
+  background-color: var(--pkts-color-actions-default-rest, #19191a);
+}

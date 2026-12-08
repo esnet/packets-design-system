@@ -1,0 +1,124 @@
+/* ==============================================================================
+   PKTS-INPUT-SWITCH - Composable Base Class
+   ==============================================================================
+
+   Base styles for input switch component. Variants are composable:
+   - Color variants: .pkts-secondary
+   - State is automatically detected from checkbox state
+
+   Usage: <div class="pkts-input-switch">
+*/
+
+.pkts-input-switch {
+  --interaction-rest: var(--pkts-color-actions-branded-rest);
+  --interaction-hover: var(--pkts-color-actions-branded-hover);
+  --interaction-active: var(--pkts-color-actions-branded-active);
+
+  position: relative;
+  overflow: hidden;
+  width: 52px;
+  height: 26px;
+
+  transition:
+    border-color var(--pkts-time-duration-quick, 250ms) ease,
+    box-shadow var(--pkts-time-duration-quick, 250ms) ease,
+    background-color var(--pkts-time-duration-quick, 250ms) ease;
+
+  border-style: solid;
+  border-width: var(--pkts-size-border-width-xsmall, 0.125rem);
+  border-radius: var(--pkts-size-radius-circle, 999px);
+
+  background-color: var(--pkts-color-copy-alt, #c2c2c2);
+  border-color: var(--pkts-color-copy-alt, #c2c2c2);
+}
+
+/* Secondary color variant */
+.pkts-input-switch.pkts-secondary {
+  --interaction-rest: var(--pkts-color-core-orange-600);
+  --interaction-hover: var(--pkts-color-core-orange-700);
+  --interaction-active: var(--pkts-color-core-orange-700);
+}
+
+/* Checked state - automatic detection */
+.pkts-input-switch:has(input:checked) {
+  background-color: var(--interaction-rest);
+  border-color: var(--interaction-rest);
+}
+
+/* false and hover/focus */
+.pkts-input-switch:hover:not(:has(input:disabled)),
+.pkts-input-switch:focus-within:not(:has(input:disabled)) {
+  background-color: var(--pkts-color-actions-default-hover, #c2c2c2);
+}
+
+/* true and hover/focus */
+.pkts-input-switch:hover:not(:has(input:disabled)):has(input:checked),
+.pkts-input-switch:focus-within:not(:has(input:disabled)):has(input:checked) {
+  background-color: var(--interaction-hover, #c2c2c2);
+}
+
+/* false and active */
+.pkts-input-switch:has(input:active):not(:has(input:checked)):not(:has(input:disabled)) {
+  background-color: var(--pkts-color-actions-default-active, #c2c2c2);
+}
+
+/* true and active */
+.pkts-input-switch:has(input:checked):has(input:active):not(:has(input:disabled)) {
+  background-color: var(--interaction-active, #c2c2c2);
+}
+
+/* Actual input element, invisible but spans entire component for functionality */
+.pkts-input-switch input {
+  all: unset;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  cursor: pointer;
+}
+
+.pkts-input-switch:has(input:disabled) input {
+  cursor: default;
+}
+
+.pkts-input-switch .indicator {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+  top: 0;
+  left: 0;
+
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  pointer-events: none;
+  user-select: none;
+  border-radius: var(--pkts-size-radius-circle, 999px);
+
+  background-color: var(--pkts-color-core-white-100, #ffffff);
+  color: var(--pkts-color-copy-alt);
+}
+
+.pkts-input-switch .indicator pkts-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Move indicator to right when checked */
+.pkts-input-switch:has(input:checked) .indicator {
+  right: 0;
+  left: auto;
+  color: var(--interaction-rest);
+}
+
+/* Active state for checked indicator */
+.pkts-input-switch:has(input:checked:active):not(:has(input:disabled)) .indicator {
+  background-color: var(--pkts-color-core-blue-100, #cff1ff);
+}
+
+/* Disabled indicator */
+.pkts-input-switch:has(input:disabled) .indicator {
+  background-color: var(--pkts-color-core-white-400, #d9d9d9);
+}

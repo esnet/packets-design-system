@@ -1,0 +1,63 @@
+{
+  "id": "label",
+  "category": [
+    "Foundation",
+    "Rich Text"
+  ],
+  "packages": [
+    "html-native",
+    "ui-css"
+  ],
+  "figmaNodeId": "9982-51537",
+  "markup": "<label for=\"input\">Label Placeholder</label>",
+  "demo": {
+    "props": {
+      "font": "sans",
+      "size": "default",
+      "weight": "regular"
+    },
+    "slots": {
+      "code": "Label Placeholder"
+    }
+  },
+  "props": {
+    "font": {
+      "options": {
+        "sans": null,
+        "mono": "label-mono"
+      }
+    },
+    "size": {
+      "options": {
+        "default": null,
+        "large": "label-large"
+      }
+    },
+    "weight": {
+      "options": {
+        "regular": null,
+        "semibold": "label-semibold"
+      }
+    }
+  },
+  "overview": "The text label for form controls. Use it to name inputs, selects, checkboxes, and other fields so their purpose is clear to every user, including those using assistive technology.",
+  "bestPractices": {
+    "whenToUse": [
+      "To name a form control such as a text input, select, textarea, checkbox, or radio button",
+      "When a field needs a visible, persistent description of what to enter or select",
+      "When a label should display technical values such as IDs, keys, or code-like identifiers (mono font)"
+    ],
+    "do": [
+      "Always associate the label with its control using the for attribute and a matching id, or by wrapping the control",
+      "Keep label text short and descriptive, ideally one to three words",
+      "Use the semibold weight to establish hierarchy when labels sit near regular-weight helper or body text",
+      "Use the large size for prominent fields or when the label needs more visual presence in spacious layouts"
+    ],
+    "dont": [
+      "Don't use a label for general text or captions that aren't tied to a form control; use the Body component instead",
+      "Don't use placeholder text as a replacement for a visible label",
+      "Don't combine the mono font with large or semibold styles; the design tokens only define mono at the default, regular style",
+      "Don't use labels as headings or section titles; use the Headings component instead"
+    ]
+  }
+}

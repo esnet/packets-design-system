@@ -1,0 +1,101 @@
+.pkts-tree {
+  --icon-size: var(--pkts-size-spacing-medium, 1rem);
+  --row-gap-size: var(--pkts-size-spacing-xxsmall, 4px);
+
+  margin: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+  /* Section row — flex container, analogous to .pkts-tree-leaf itself */
+  .pkts-tree .section-row {
+    display: flex;
+    align-items: center;
+    gap: var(--row-gap-size);
+  }
+
+  /* Content wrapper — interactive surface, analogous to .pkts-tree-leaf > .content-wrapper */
+  .pkts-tree .section-row > .content-wrapper {
+    display: flex;
+    align-items: center;
+    padding: 4px 8px;
+    gap: var(--row-gap-size);
+    border-radius: var(--pkts-size-radius-xxlarge, 6px);
+    transition: background var(--pkts-time-duration-short, 100ms) ease-in-out;
+    cursor: pointer;
+  }
+
+  /* Content — analogous to .pkts-tree-leaf .content */
+  .pkts-tree .content {
+    display: block;
+    flex: 1;
+  }
+
+  /* Hover */
+  .pkts-tree:not(.disabled) .section-row > .content-wrapper:hover {
+    background-color: var(--pkts-color-actions-default-hover);
+  }
+
+  /* Pressed */
+  .pkts-tree:not(.disabled) .section-row > .content-wrapper:active {
+    background-color: var(--pkts-color-actions-default-active);
+  }
+
+  /* Active (persistent selected state) — own row */
+  .pkts-tree.active > .section-row > .content-wrapper {
+    background-color: var(--pkts-color-actions-default-active);
+    border: 1px solid var(--pkts-color-copy-alt);
+  }
+
+  /* Propagate active to all descendant tree rows */
+  .pkts-tree.active .list .pkts-tree > .section-row > .content-wrapper {
+    background-color: var(--pkts-color-actions-default-active);
+    border: 1px solid var(--pkts-color-copy-alt);
+  }
+
+  /* Propagate active to all descendant leaf rows */
+  .pkts-tree.active .list .pkts-tree-leaf > .content-wrapper {
+    background-color: var(--pkts-color-actions-default-active);
+    border: 1px solid var(--pkts-color-copy-alt);
+  }
+
+  /* Icons */
+  .pkts-tree .icon {
+    display: inline-flex;
+    width: var(--icon-size);
+    height: var(--icon-size);
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* .pkts-tree .icon.groupIcon {
+    color: var(--pkts-color-core-blue-600);
+  }
+
+  .pkts-tree .icon.accordion-indicator {
+    color: var(--pkts-color-core-black-100);
+  } */
+
+  /* List */
+  .pkts-tree .list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    list-style: none;
+    padding: 0 var(--pkts-size-spacing-medium, 16px) 0;
+    margin: 0;
+  }
+
+  .pkts-tree .list > * {
+    padding: 0 var(--row-gap-size);
+    animation: ESFadeInUp var(--pkts-time-duration-medium) ease-in-out;
+  }
+
+  @media (prefers-reduced-motion) {
+    .pkts-tree .list > * {
+      animation: none;
+    }
+  }

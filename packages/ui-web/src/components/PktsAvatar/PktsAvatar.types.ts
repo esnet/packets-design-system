@@ -3,6 +3,6 @@ export interface PktsAvatarProps {
   src?: string;
   srcset?: string;
   size?: "small" | "medium" | "large";
-  backgroundColor?: "grape" | "lime" | "berry" | "orange";
+  variant?: "grape" | "teal" | "berry" | "orange";
   hoverable?: boolean;
 }

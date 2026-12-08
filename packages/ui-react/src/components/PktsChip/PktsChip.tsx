@@ -13,8 +13,9 @@ import { X } from "lucide-react";
  * @returns {React.ReactElement}
  */
 export function PktsChip({
-  variant = "primary",
+  variant = "default",
   rounded = true,
+  interactable,
   prepend,
   append,
   onDelete,
@@ -28,7 +29,8 @@ export function PktsChip({
       className={clsx(
         "pkts-chip",
         rounded && "pkts-rounded",
-        variant === "outline" && "pkts-outline",
+        variant === "outlined" && "pkts-outlined",
+        interactable && "pkts-interactable",
         prepend && "pkts-prepend",
         (append || onDelete) && "pkts-append",
         className,

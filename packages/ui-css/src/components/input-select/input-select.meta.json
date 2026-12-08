@@ -1,0 +1,81 @@
+{
+  "id": "input-select",
+  "category": [
+    "Controls",
+    "Select Control"
+  ],
+  "figmaNodeId": "9321:52390",
+  "packages": [
+    "ui-web",
+    "ui-react"
+  ],
+  "props": {
+    "options": {
+      "type": "json",
+      "description": "Options to display as a JSON array of `{ value, label }` objects. Alternatively, nest `input-select-option` elements as children to define options declaratively."
+    },
+    "value": {
+      "type": "string",
+      "css": {
+        "attribute": "value"
+      }
+    },
+    "placeholder": {
+      "type": "string",
+      "css": {
+        "attribute": "placeholder"
+      }
+    },
+    "variant": {
+      "options": [
+        "default",
+        "branded"
+      ]
+    },
+    "disabled": {
+      "type": "boolean",
+      "css": {
+        "attribute": "disabled"
+      }
+    },
+    "error": {
+      "type": "boolean",
+      "css": true
+    },
+    "readonly": {
+      "type": "boolean",
+      "css": {
+        "attribute": "readonly"
+      }
+    }
+  },
+  "demo": {
+    "props": {
+      "placeholder": "Select a region",
+      "options": "[{\"value\":\"us-west\",\"label\":\"US West\"},{\"value\":\"us-east\",\"label\":\"US East\"},{\"value\":\"us-central\",\"label\":\"US Central\"},{\"value\":\"eu-west\",\"label\":\"EU West\"},{\"value\":\"asia-pacific\",\"label\":\"Asia Pacific\"}]",
+      "children": "<PktsInputSelectOption value=\"us-west\">US West</PktsInputSelectOption><PktsInputSelectOption value=\"us-east\">US East</PktsInputSelectOption><PktsInputSelectOption value=\"us-central\">US Central</PktsInputSelectOption><PktsInputSelectOption value=\"eu-west\">EU West</PktsInputSelectOption><PktsInputSelectOption value=\"asia-pacific\">Asia Pacific</PktsInputSelectOption>"
+    },
+    "slots": {
+      "components": [
+        "pkts-input-select-option"
+      ],
+      "code": "<pkts-input-select-option value=\"us-west\">US West</pkts-input-select-option><pkts-input-select-option value=\"us-east\">US East</pkts-input-select-option><pkts-input-select-option value=\"us-central\">US Central</pkts-input-select-option><pkts-input-select-option value=\"eu-west\">EU West</pkts-input-select-option><pkts-input-select-option value=\"asia-pacific\">Asia Pacific</pkts-input-select-option>"
+    }
+  },
+  "overview": "InputSelect is a fully custom single-selection dropdown that mimics the behavior of an HTML `<select>` element without using native select or option tags. It accepts `PktsInputOption` children, supports controlled and uncontrolled usage via `value`/`defaultValue`, and fires a synthesized change event compatible with the native `HTMLSelectElement` interface. For multi-selection with search-as-you-type filtering, use `PktsInputTypeahead` instead.",
+  "bestPractices": {
+    "whenToUse": [
+      "Use InputSelect when a user needs to choose exactly one option from a pre-defined list",
+      "Use it inside a form where a name prop is needed so the value is accessible via FormData"
+    ],
+    "do": [
+      "Provide a descriptive placeholder so users know what the field is for before selecting",
+      "Wrap in InputRow to display a label and any error messaging",
+      "Pass only PktsInputOption elements as children - other child types are filtered out"
+    ],
+    "dont": [
+      "Don't use InputSelect for multi-selection; use PktsInputTypeahead instead",
+      "Don't omit name when using inside an HTML form that depends on FormData"
+    ]
+  }
+}

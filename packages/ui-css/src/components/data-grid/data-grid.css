@@ -1,0 +1,139 @@
+/* ==============================================================================
+   PKTS-DATA-GRID - Editable Data Grid Component
+   ==============================================================================
+
+   Extends pkts-data-table visually. The rendered table carries both
+   pkts-data-table and pkts-data-grid classes, so all data-table styles apply.
+   This file adds grid-specific overrides: input chrome reset, and state styles
+   driven by data attributes set by JS on each <td>.
+
+   State attributes on <td>:
+     data-hover   – cell is in the hovered scope
+     data-pressed – cell is in the pressed scope
+     data-active  – cell is in the active (editable) scope
+
+   Usage:
+     <table class="pkts-data-table pkts-data-grid">
+       <thead>...</thead>
+       <tbody>
+         <tr>
+           <td data-col="name" data-original-index="0">
+             <pkts-input-text value="Jane"></pkts-input-text>
+           </td>
+         </tr>
+       </tbody>
+     </table>
+*/
+
+/* ---------------------------------------------------------------------------
+   Cell layout
+   --------------------------------------------------------------------------- */
+
+.pkts-data-grid tbody td {
+  padding: 0;
+  outline: none;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.pkts-data-grid tbody td:not([data-active]) {
+  padding: var(--cell-padding);
+}
+
+/* Fill the cell */
+.pkts-data-grid tbody td > * {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Suppress data-table row-level :hover since JS drives per-cell scope */
+.pkts-data-grid tbody tr:hover,
+.pkts-data-grid tbody tr:nth-child(even):hover {
+  background-color: initial;
+}
+
+/* ---------------------------------------------------------------------------
+   Readonly chrome reset (inputs look like plain text by default)
+   --------------------------------------------------------------------------- */
+
+/* React input wrappers */
+.pkts-data-grid tbody td .pkts-input-text,
+.pkts-data-grid tbody td .pkts-input-number,
+.pkts-data-grid tbody td .pkts-input-email,
+.pkts-data-grid tbody td .pkts-input-search,
+.pkts-data-grid tbody td .pkts-input-password {
+  border-color: transparent;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+/* Web component tags */
+.pkts-data-grid tbody td pkts-input-text,
+.pkts-data-grid tbody td pkts-input-number,
+.pkts-data-grid tbody td pkts-input-date,
+.pkts-data-grid tbody td pkts-input-select,
+.pkts-data-grid tbody td pkts-input-email,
+.pkts-data-grid tbody td pkts-input-password,
+.pkts-data-grid tbody td pkts-input-search {
+  --pkts-input-border-color: transparent;
+  background-color: transparent;
+}
+
+/* Select-like inputs: no pointer events when not active */
+.pkts-data-grid tbody td:not([data-active]) .pkts-input-select,
+.pkts-data-grid tbody td:not([data-active]) pkts-input-select {
+  pointer-events: none;
+  opacity: 1;
+}
+
+/* ---------------------------------------------------------------------------
+   Hover state  (--pkts-color-actions-default-hover)
+   --------------------------------------------------------------------------- */
+
+.pkts-data-grid tbody td[data-hover] {
+  background-color: var(--pkts-color-actions-default-hover, rgba(0, 0, 0, 0.05));
+  transition: background-color var(--pkts-time-duration-short, 100ms) ease-in;
+}
+
+/* ---------------------------------------------------------------------------
+   Pressed state  (--pkts-color-actions-default-active)
+   --------------------------------------------------------------------------- */
+
+.pkts-data-grid tbody td[data-pressed] {
+  background-color: var(
+    --pkts-color-actions-default-active,
+    rgba(0, 0, 0, 0.12)
+  );
+}
+
+/* ---------------------------------------------------------------------------
+   Active state  (editable – cyan outline matching data-table active row)
+   --------------------------------------------------------------------------- */
+
+.pkts-data-grid tbody td[data-active] {
+  box-shadow: inset 0 0 0 2px var(--pkts-color-secondary, #00bfff);
+  cursor: default;
+}
+
+/* Show input chrome in active cells */
+.pkts-data-grid tbody td[data-active] .pkts-input-text,
+.pkts-data-grid tbody td[data-active] .pkts-input-number,
+.pkts-data-grid tbody td[data-active] .pkts-input-email,
+.pkts-data-grid tbody td[data-active] .pkts-input-search,
+.pkts-data-grid tbody td[data-active] .pkts-input-password {
+  border-color: revert;
+  background-color: revert;
+  box-shadow: revert;
+}
+
+.pkts-data-grid tbody td[data-active] pkts-input-text,
+.pkts-data-grid tbody td[data-active] pkts-input-number,
+.pkts-data-grid tbody td[data-active] pkts-input-date,
+.pkts-data-grid tbody td[data-active] pkts-input-select,
+.pkts-data-grid tbody td[data-active] pkts-input-email,
+.pkts-data-grid tbody td[data-active] pkts-input-password,
+.pkts-data-grid tbody td[data-active] pkts-input-search {
+  --pkts-input-border-color: revert;
+  background-color: revert;
+}

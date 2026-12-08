@@ -1,0 +1,74 @@
+/* ==============================================================================
+   PKTS-INPUT-DATE
+   ==============================================================================
+
+   Extends pkts-input-text. Adds a calendar icon in the action-buttons area
+   that opens a pkts-input-date-picker popup positioned below the field.
+
+   HTML structure (rendered by PktsInputDate):
+     <pkts-input-date>
+       <div class="pkts-input-text pkts-input-date [pkts-branded] [pkts-error]">
+         <input type="date">
+         <div class="action-buttons">
+           <div id="calendarBtn"><svg>...</svg></div>
+         </div>
+       </div>
+       <pkts-input-date-picker hidden>
+         <div class="pkts-input-date-picker pkts-input-date-picker-date">...</div>
+       </pkts-input-date-picker>
+     </pkts-input-date>
+*/
+
+/* Host — positioning context for the absolute picker popup */
+
+pkts-input-date {
+  display: inline-block;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  vertical-align: top;
+  font: var(
+    --pkts-typography-copy-1-sans-font,
+    400 16px/120% var(--pkts-font-family-body-sans)
+  );
+}
+
+/* Suppress native browser calendar picker chrome */
+
+pkts-input-date input[type='date']::-webkit-calendar-picker-indicator,
+pkts-input-date input[type='time']::-webkit-calendar-picker-indicator,
+pkts-input-date input[type='datetime-local']::-webkit-calendar-picker-indicator {
+  display: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Calendar icon button — cursor feedback */
+
+pkts-input-date .action-buttons #calendarBtn {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  color: var(--pkts-color-copy-alt, #6e6e70);
+  transition: color var(--pkts-time-duration-quick, 250ms) ease;
+}
+
+pkts-input-date .action-buttons #calendarBtn:hover {
+  color: var(--pkts-color-copy, #3d3d3d);
+}
+
+.dark pkts-input-date .action-buttons #calendarBtn {
+  color: var(--pkts-color-dark-copy-alt, #a8a8a8);
+}
+
+.dark pkts-input-date .action-buttons #calendarBtn:hover {
+  color: var(--pkts-color-dark-copy, #ffffff);
+}
+
+/* Picker element — make it layout-transparent so the inner
+   .pkts-input-date-picker div anchors to the host element */
+
+pkts-input-date pkts-input-date-picker:not([hidden]) {
+  display: contents;
+}

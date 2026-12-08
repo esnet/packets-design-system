@@ -1,0 +1,8 @@
+{
+  "opacity": {
+    "disabled": {
+      "type": "number",
+      "value": 0.7
+    }
+  }
+}

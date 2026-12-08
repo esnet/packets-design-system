@@ -1,0 +1,59 @@
+.pkts-input-row {
+  width: 100%;
+  cursor: auto;
+  box-sizing: border-box;
+  gap: var(--pkts-size-spacing-xxsmall, 0.25rem);
+  color: var(--pkts-color-copy, #3d3d3d);
+  display: flex;
+  align-self: flex-start;
+}
+
+.pkts-input-row:has(input[type="checkbox"]),
+.pkts-input-row:has(input[type="radio"]) {
+  width: fit-content;
+  display: inline-flex;
+}
+
+.pkts-input-row.pkts-label-top {
+  flex-wrap: nowrap;
+  flex-direction: column;
+}
+
+.pkts-input-row.pkts-label-left {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pkts-size-spacing-xsmall, 0.5rem);
+}
+
+.pkts-input-row.pkts-label-right {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--pkts-size-spacing-xsmall, 0.5rem);
+}
+
+.pkts-input-row.pkts-label-bottom {
+  flex-wrap: nowrap;
+  flex-direction: column-reverse;
+}
+
+/* Header: label + tooltip side by side */
+
+.pkts-input-row-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--pkts-size-spacing-xsmall, 0.5rem);
+}
+
+/* Footer: required (left) + status message (right) */
+
+.pkts-input-row-footer {
+  display: flex;
+  justify-content: space-between;
+  align-self: stretch;
+}
+
+.pkts-input-row-footer .pkts-input-row-status {
+  text-align: right;
+}
+

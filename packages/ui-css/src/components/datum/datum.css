@@ -1,0 +1,19 @@
+.pkts-datum {
+  width: 100%;
+}
+
+.pkts-datum label,
+.pkts-datum .label {
+  display: block;
+  color: var(--pkts-color-copy-alt, #a8a8a8);
+}
+
+.pkts-datum span,
+.pkts-datum .value {
+  font: var(
+    --pkts-typography-copy-1-sans-font,
+    400 16px/120% var(--pkts-font-family-body-sans)
+  );
+
+  color: var(--pkts-color-copy, #3d3d3d);
+}

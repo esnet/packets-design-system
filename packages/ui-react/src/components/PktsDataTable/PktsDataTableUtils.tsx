@@ -1,5 +1,5 @@
 import React from "react";
-import { ArrowDownWideNarrowIcon, ArrowUpNarrowWideIcon } from "lucide-react";
+import { ArrowDownWideNarrowIcon, ArrowUpNarrowWideIcon, ChevronsUpDownIcon } from "lucide-react";
 
 /**
  * Get Icon
@@ -16,6 +16,6 @@ export const getSortIcon = (type: string) => {
     case "DESC":
       return <ArrowUpNarrowWideIcon size={16} />;
     default:
-      return <></>;
+      return <ChevronsUpDownIcon size={16} />;
   }
 };

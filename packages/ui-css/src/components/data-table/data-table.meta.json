@@ -1,0 +1,58 @@
+{
+  "id": "data-table",
+  "category": [
+    "Content Display",
+    "Structured Data"
+  ],
+  "packages": [
+    "ui-css",
+    "ui-web",
+    "ui-react"
+  ],
+  "markup": "<pkts-data-table></pkts-data-table>",
+  "demo": {
+    "props": {
+      "columns": "[{\"key\":\"name\",\"label\":\"Name\",\"width\":\"40%\",\"sortable\":true},{\"key\":\"value\",\"label\":\"Value\",\"width\":\"30%\",\"sortable\":true},{\"key\":\"createdAt\",\"label\":\"Created At\",\"width\":\"30%\",\"sortable\":true}]",
+      "data": "[{\"name\":\"Jane Doe\",\"value\":\"@janedoe\",\"createdAt\":\"August 26, 1900\"},{\"name\":\"John Doe\",\"value\":\"@johndoe\",\"createdAt\":\"August 26, 1931\"},{\"name\":\"Alice Smith\",\"value\":\"@asmith\",\"createdAt\":\"March 15, 1945\"},{\"name\":\"Bob Johnson\",\"value\":\"@bjohnson\",\"createdAt\":\"July 4, 1976\"}]",
+      "sortable": true
+    }
+  },
+  "props": {
+    "columns": {
+      "type": "json",
+      "description": "Column definitions as a JSON array of `{ key, label, width?, sortable? }` objects. Each `key` must match a property name in the `data` rows."
+    },
+    "data": {
+      "type": "json",
+      "description": "Row data as a JSON array of objects whose keys correspond to the column `key` values."
+    },
+    "sortable": {
+      "type": "boolean",
+      "description": "Enables client-side column sorting. Individual columns must also set `sortable: true` in their column definition to be sortable."
+    },
+    "variant": {
+      "options": {
+        "default": null,
+        "branded": "pkts-branded",
+        "simple": "pkts-simple"
+      },
+      "description": "Visual style of the table. `default` uses a gray header, `branded` uses a blue header, `simple` removes the header background and tints all rows gray."
+    }
+  },
+  "overview": "DataTable is a composable, responsive data table with a styled header, body, footer, sortable column headers, skeleton loading state, and alternating row backgrounds. On narrow viewports it collapses to a block layout and shows column labels inline before each cell value. The React implementation exposes sub-components (`PktsDataTableHead`, `PktsDataTableHeaderCell`, `PktsDataTableBody`, `PktsDataTableRow`, `PktsDataTableCell`, `PktsDataTableFooter`, `PktsDataTableSkeletonLoading`) for full compositional control. The Web Component accepts `columns` and `data` as JSON attributes and handles rendering and sorting internally.",
+  "bestPractices": {
+    "whenToUse": [
+      "Displaying structured tabular datasets where sorting or pagination is needed",
+      "Showing network, metrics, or event data in an admin or monitoring interface"
+    ],
+    "do": [
+      "Use `PktsDataTableSkeletonLoading` while data is being fetched to prevent layout shift",
+      "Set `sort` on `PktsDataTableHeaderCell` (`\"ASC\"`, `\"DESC\"`, or `\"NONE\"`) and manage sort state externally in React for full control",
+      "Use the `columnLabel` prop on `PktsDataTableCell` so the responsive mobile view can display the correct column heading"
+    ],
+    "dont": [
+      "Embed full DataTable components inside a DataTable cell - use simpler inline components for nested data",
+      "Rely on the table to manage pagination state; implement pagination controls separately"
+    ]
+  }
+}

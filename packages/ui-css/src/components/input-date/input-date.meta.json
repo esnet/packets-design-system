@@ -1,0 +1,56 @@
+{
+  "id": "input-date",
+  "category": [
+    "Controls",
+    "Text Control"
+  ],
+  "figmaNodeId": "12441:19381",
+  "packages": [
+    "ui-web",
+    "ui-react"
+  ],
+  "props": {
+    "type": {
+      "options": {
+        "date": null,
+        "time": null,
+        "datetime": null,
+        "daterange": null
+      }
+    },
+    "value": {
+      "type": "string"
+    },
+    "placeholder": {
+      "type": "string"
+    },
+    "disabled": {
+      "type": "boolean"
+    },
+    "readonly": {
+      "type": "boolean"
+    },
+    "timeSettings": {
+      "description": "Controls which time wheels are shown and how they behave. `format` switches between `\"12-hour\"` (shows an AM/PM meridiem wheel, default) and `\"24-hour\"` (no meridiem wheel, hour range 0 to 23). `hour`, `minute`, and `second` each accept `false` to hide that wheel, `true` to show it with defaults, or a `Range` object (`{ min, max, step }`) to customise the values shown — for example `minute: { step: 15 }` renders only 0, 15, 30, 45."
+    },
+    "dateSettings": {
+      "description": "Constrains which dates are selectable in the calendar. `min` sets the earliest selectable date and `max` sets the latest. Dates outside this range are rendered as disabled buttons in the day grid."
+    }
+  },
+  "overview": "A date input field with a calendar icon that opens an `InputDatePicker` popup. The trigger icon opens the picker on hover or click. Use `InputDateRange` when two dates need to be selected.",
+  "bestPractices": {
+    "whenToUse": [
+      "When users need to pick a single date, time, or datetime from a calendar",
+      "When consistent date format and validation is needed across a form"
+    ],
+    "do": [
+      "Supply `dateSettings.min` and `dateSettings.max` to constrain selectable dates",
+      "Use `InputDateRange` when a start and end date both need to be selected",
+      "Use `InputDatePicker` directly when you need an inline calendar without an input field"
+    ],
+    "dont": [
+      "Allow freeform typing without also providing a clear placeholder format (e.g. MM/DD/YYYY)",
+      "Use `type=\"datetime\"` when only a date or only a time is required"
+    ]
+  }
+}

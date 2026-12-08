@@ -1,0 +1,76 @@
+{
+  "id": "tooltip",
+  "category": [
+    "Communication",
+    "Overlays"
+  ],
+  "packages": [
+    "ui-web",
+    "ui-react"
+  ],
+  "demo": {
+    "props": {
+      "tooltipTitle": "Tooltip Title",
+      "showTitle": true,
+      "description": "Supplementary information about this element.",
+      "position": "top-left"
+    }
+  },
+  "props": {
+    "position": {
+      "options": [
+        "top-right",
+        "top-center",
+        "top-left",
+        "bottom-right",
+        "bottom-center",
+        "bottom-left",
+        "right-top",
+        "right-center",
+        "right-bottom"
+      ],
+      "description": "Popup placement relative to the anchor. Defaults to top-right."
+    },
+    "tooltipTitle": {
+      "type": "string",
+      "description": "Bold title shown at the top of the tooltip popup."
+    },
+    "showTitle": {
+      "type": "boolean",
+      "default": true,
+      "description": "When false, hides the title even if tooltipTitle is set."
+    },
+    "description": {
+      "type": "string",
+      "description": "Body text displayed inside the tooltip popup."
+    },
+    "showDismiss": {
+      "type": "boolean",
+      "description": "When true, shows a dismiss (×) button that fires a pkts-close event."
+    },
+    "showLearnMore": {
+      "type": "boolean",
+      "description": "When true, shows a Learn more button that fires a pkts-learn-more event."
+    },
+    "tooltipId": {
+      "type": "string",
+      "description": "Custom ID for the tooltip popup, used for aria-describedby on the anchor."
+    }
+  },
+  "overview": "PktsTooltip renders a hover-triggered popup positioned relative to a default info icon anchor. Nine position options (top, bottom, right × left/center/right alignment) are supported, with top-right as the default. The popup shows an optional bold title, body description, dismiss button, and Learn more button. The anchor receives aria-describedby pointing to the popup for accessibility.",
+  "bestPractices": {
+    "whenToUse": [
+      "Use to surface supplementary information about a UI element without cluttering the main layout",
+      "Use when inline help text or context for an icon, label, or action would benefit the user on hover"
+    ],
+    "do": [
+      "Provide a tooltipId when using multiple tooltips on the same page to ensure correct aria-describedby associations",
+      "Keep tooltip content concise — a short title and one to two lines of body text",
+      "Use showDismiss for tooltips the user may want to close manually, such as onboarding hints"
+    ],
+    "dont": [
+      "Don't place critical information only in a tooltip — ensure it is accessible without hover",
+      "Don't use tooltips for interactive forms or long-form content; use a popover or modal instead"
+    ]
+  }
+}

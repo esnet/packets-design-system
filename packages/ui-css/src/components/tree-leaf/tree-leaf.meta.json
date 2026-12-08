@@ -1,0 +1,72 @@
+{
+  "id": "tree-leaf",
+  "category": [
+    "Navigation",
+    "Hierarchical"
+  ],
+  "packages": [
+    "ui-web",
+    "ui-react"
+  ],
+  "overview": "A leaf node used inside a PktsTree. Renders a row with a corner-down-right indicator and file icon. By default the sublist arrow is shown; set isSublist to false to remove it. The active state applies a persistent background highlight; disabled mutes the row and blocks interaction.",
+  "props": {
+    "children": {
+      "type": "node",
+      "required": true,
+      "description": "Content of the leaf node"
+    },
+    "isSublist": {
+      "type": "boolean",
+      "required": false,
+      "default": true,
+      "description": "Shows the corner-down-right arrow indicator. Defaults to true; set to false to remove the arrow"
+    },
+    "active": {
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "Applies a persistent background highlight to indicate the item is selected"
+    },
+    "disabled": {
+      "type": "boolean",
+      "required": false,
+      "default": false,
+      "description": "Mutes the row and disables pointer interaction"
+    },
+    "icon": {
+      "required": false,
+      "packages": [
+        "ui-react"
+      ],
+      "description": "Custom leaf icon component; defaults to FileIcon"
+    },
+    "className": {
+      "type": "string",
+      "required": false,
+      "description": "Additional CSS classes to apply to the leaf element"
+    }
+  },
+  "demo": {
+    "props": {
+      "isSublist": true
+    },
+    "slots": {
+      "code": "Circuit A-1"
+    }
+  },
+  "bestPractices": {
+    "whenToUse": [
+      "As a child of PktsTree to represent a leaf node in a hierarchy",
+      "When the item has no children and does not need to expand or collapse"
+    ],
+    "do": [
+      "Always nest PktsTreeLeaf inside a PktsTree",
+      "Use active to highlight the currently selected or focused leaf",
+      "Use isSublist when the leaf is acting as a plain list item without an icon"
+    ],
+    "dont": [
+      "Use PktsTreeLeaf as a standalone component outside of a PktsTree",
+      "Nest another PktsTree inside a PktsTreeLeaf \u2014 use a sibling PktsTree instead"
+    ]
+  }
+}

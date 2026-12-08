@@ -1,0 +1,97 @@
+{
+  "id": "input-select-multi",
+  "category": [
+    "Controls",
+    "Select Control"
+  ],
+  "packages": [
+    "ui-web",
+    "ui-react"
+  ],
+  "props": {
+    "options": {
+      "type": "json",
+      "description": "Options to display as a JSON array of `{ value, label }` objects. Alternatively, nest `input-select-option` elements as children to define options declaratively."
+    },
+    "value": {
+      "type": "string",
+      "css": {
+        "attribute": "value"
+      }
+    },
+    "placeholder": {
+      "type": "string",
+      "css": {
+        "attribute": "placeholder"
+      }
+    },
+    "variant": {
+      "options": [
+        "default",
+        "branded"
+      ]
+    },
+    "disabled": {
+      "type": "boolean",
+      "css": {
+        "attribute": "disabled"
+      }
+    },
+    "error": {
+      "type": "boolean",
+      "css": true
+    },
+    "multi": {
+      "type": "boolean"
+    },
+    "name": {
+      "type": "string",
+      "css": {
+        "attribute": "name"
+      }
+    },
+    "defaultValue": {
+      "type": "string"
+    },
+    "onChange": {
+      "type": "string"
+    },
+    "onSearchChange": {
+      "type": "string"
+    },
+    "loading": {
+      "type": "boolean"
+    }
+  },
+  "demo": {
+    "props": {
+      "placeholder": "Select regions",
+      "options": "[{\"value\":\"us-west\",\"label\":\"US West\"},{\"value\":\"us-east\",\"label\":\"US East\"},{\"value\":\"us-central\",\"label\":\"US Central\"},{\"value\":\"eu-west\",\"label\":\"EU West\"},{\"value\":\"asia-pacific\",\"label\":\"Asia Pacific\"}]",
+      "children": "<PktsInputSelectOption value=\"us-west\">US West</PktsInputSelectOption><PktsInputSelectOption value=\"us-east\">US East</PktsInputSelectOption><PktsInputSelectOption value=\"us-central\">US Central</PktsInputSelectOption><PktsInputSelectOption value=\"eu-west\">EU West</PktsInputSelectOption><PktsInputSelectOption value=\"asia-pacific\">Asia Pacific</PktsInputSelectOption>"
+    },
+    "slots": {
+      "components": [
+        "pkts-input-select-option"
+      ],
+      "code": "<pkts-input-select-option value=\"us-west\">US West</pkts-input-select-option><pkts-input-select-option value=\"us-east\">US East</pkts-input-select-option><pkts-input-select-option value=\"us-central\">US Central</pkts-input-select-option><pkts-input-select-option value=\"eu-west\">EU West</pkts-input-select-option><pkts-input-select-option value=\"asia-pacific\">Asia Pacific</pkts-input-select-option>"
+    }
+  },
+  "overview": "InputMultiSelect is a multi-selection dropdown with live search filtering. It accepts options as a JSON array (web component) or `PktsInputOption` children (React), supports controlled and uncontrolled usage, and fires a change event with the full array of selected values. Selected values appear as removable chips inside the input box. Options are filtered as the user types. The `multi` prop (React only) can be set to `false` for single-select behavior. Use InputMultiSelect whenever users need to select one or more options from a searchable list.",
+  "bestPractices": {
+    "whenToUse": [
+      "Use InputMultiSelect when users need to pick multiple values from a list",
+      "Use it when the option list is long enough that filtering by typing saves time",
+      "Use it when you need to dynamically load options based on the user's search query via `onSearchChange`"
+    ],
+    "do": [
+      "Wrap in `InputRow` to attach a visible label and show validation messages",
+      "Provide a `name` prop so selected values are accessible via `FormData`",
+      "Use the `loading` prop to show a loading indicator while options are fetched asynchronously",
+      "Pass only `PktsInputOption` elements as children in React - other child types are filtered out"
+    ],
+    "dont": [
+      "Don't use InputMultiSelect for single-select when the option list is short - `PktsInputSelect` is simpler",
+      "Don't expect `value` and `defaultValue` to be strings in React; they are always `string[]` even in single-select mode"
+    ]
+  }
+}

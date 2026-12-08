@@ -75,7 +75,7 @@ test.describe("PktsInputSwitch", () => {
   });
 
   test("functions", async ({ mount }) => {
-    const component = (await mount(<PktsInputSwitch />)).locator("input");
+    const component = await mount(<PktsInputSwitch />);
     await component.click();
     await expect(component).toBeChecked();
     await component.click();

@@ -1,0 +1,237 @@
+/* ==============================================================================
+   PKTS-DATA-TABLE - Semantic Table Component
+   ==============================================================================
+
+   Uses natural table element selectors for clean, semantic markup.
+
+   Usage: <table class="pkts-data-table">
+            <thead>...</thead>
+            <tbody>...</tbody>
+          </table>
+*/
+
+.pkts-data-table {
+  --header-copy-color: var(--pkts-color-actions-copy);
+  --body-copy-color: var(--pkts-color-copy, #1a1a1a);
+
+  --background-color: var(--pkts-color-surface-1, #fff);
+  --header-background-color: var(--pkts-color-copy-alt, #5c5f6b);
+
+  --table-row-even-background-color: var(--pkts-color-surface-2, #fff);
+  --table-row-odd-background-color: var(--pkts-color-surface-1, #fff);
+
+  --label-typography: var(--pkts-typography-header-6-sans-font);
+
+  --corner-radius: var(--pkts-size-radius-large, 6px);
+  --cell-padding: var(--pkts-size-spacing-xsmall, 8px)
+    var(--pkts-size-spacing-medium, 16px);
+
+  table-layout: auto;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  border-radius: var(--corner-radius);
+  background-color: var(--background-color);
+}
+
+@media (min-width: 640px) {
+  .pkts-data-table {
+    table-layout: auto;
+    display: table;
+    overflow: hidden;
+  }
+}
+
+/* Variant: Branded — blue header */
+.pkts-data-table.pkts-branded {
+  --header-background-color: var(--pkts-color-secondary);
+}
+
+/* Variant: Simple */
+.pkts-data-table.pkts-simple {
+  --header-background-color: var(--pkts-color-surface-2);
+  --header-copy-color: var(--body-copy-color);
+  --table-row-even-background-color: var(--pkts-color-background, #fff);
+  --table-row-odd-background-color: var(--pkts-color-background, #fff);
+}
+
+.pkts-data-table.pkts-simple tbody tr {
+  background-color: var(--table-row-odd-background-color);
+}
+
+.pkts-data-table.pkts-simple tbody tr:nth-child(even) {
+  background-color: var(--table-row-even-background-color);
+}
+
+.pkts-data-table.pkts-simple tfoot {
+  background-color: rgba(0, 0, 0, 0.04);
+  color: var(--body-copy-color);
+}
+
+.pkts-data-table.pkts-simple tfoot td {
+  color: var(--body-copy-color);
+}
+
+/* Table Header */
+
+.pkts-data-table thead {
+  background-color: var(--header-background-color);
+  color: var(--header-copy-color);
+  display: block;
+}
+
+@media (min-width: 640px) {
+  .pkts-data-table thead {
+    display: table-header-group;
+  }
+}
+
+.pkts-data-table thead th {
+  padding: var(--cell-padding);
+  display: none;
+  vertical-align: top;
+}
+
+.pkts-data-table thead th:first-of-type {
+  border-top-left-radius: var(--corner-radius);
+  display: block;
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .pkts-data-table thead th:first-of-type {
+    display: table-cell;
+    width: auto;
+  }
+}
+
+.pkts-data-table thead th:last-of-type {
+  border-top-right-radius: var(--corner-radius);
+}
+
+.pkts-data-table thead th .labelWrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--pkts-size-spacing-xxsmall);
+  width: 100%;
+  font: var(--label-typography);
+  color: var(--header-copy-color);
+  cursor: pointer;
+}
+
+@media (min-width: 640px) {
+  .pkts-data-table thead th {
+    display: table-cell;
+    max-height: 10px;
+    max-width: 100px;
+  }
+}
+
+/* Table Body */
+
+.pkts-data-table tbody {
+  display: block;
+}
+
+@media (min-width: 640px) {
+  .pkts-data-table tbody {
+    display: table-row-group;
+  }
+}
+
+.pkts-data-table tbody tr {
+  display: block;
+  padding: var(--pkts-size-spacing-medium) 0;
+  transition: background ease-in var(--pkts-time-duration-short, 100ms);
+  color: var(--body-copy-color);
+}
+
+.pkts-data-table tbody tr:nth-child(even) {
+  background-color: var(--table-row-even-background-color);
+}
+
+@media (min-width: 640px) {
+  .pkts-data-table tbody tr {
+    display: table-row;
+  }
+}
+
+.pkts-data-table tbody td {
+  padding: var(--cell-padding);
+  vertical-align: middle;
+  display: block;
+}
+
+.pkts-data-table tbody td::before {
+  display: block;
+  content: attr(data-parent);
+  font: var(--label-typography);
+  color: var(--pkts-color-copy-alt);
+}
+
+@media (min-width: 640px) {
+  .pkts-data-table tbody td {
+    display: table-cell;
+    width: auto;
+  }
+
+  .pkts-data-table tbody td::before {
+    display: none;
+    content: "";
+  }
+}
+
+/* Table Footer */
+
+.pkts-data-table tfoot {
+  background-color: var(--header-background-color);
+  padding: var(--cell-padding);
+  color: var(--header-copy-color);
+  display: block;
+  position: sticky;
+  bottom: 0;
+}
+
+@media (min-width: 640px) {
+  .pkts-data-table tfoot {
+    display: table-footer-group;
+  }
+}
+
+.pkts-data-table tfoot tr {
+  display: block;
+}
+
+@media (min-width: 640px) {
+  .pkts-data-table tfoot tr {
+    display: table-row;
+  }
+}
+
+.pkts-data-table tfoot td {
+  padding: var(--cell-padding);
+  vertical-align: top;
+  display: block;
+  color: var(--header-copy-color);
+}
+
+@media (min-width: 640px) {
+  .pkts-data-table tfoot td {
+    display: table-cell;
+  }
+}
+
+.pkts-data-table tfoot td:first-of-type {
+  border-bottom-left-radius: var(--pkts-size-radius-large);
+}
+
+.pkts-data-table tfoot td:last-of-type {
+  border-bottom-right-radius: var(--pkts-size-radius-large);
+}
+
+/* Sort Icon */
+
+.pkts-data-table-sort-icon {
+  display: inline-block;
+  width: var(--pkts-size-spacing-medium);
+}

@@ -1,14 +1,35 @@
 import * as React from "react";
 
+export type PktsTooltipPosition =
+  | "top-right"
+  | "top-center"
+  | "top-left"
+  | "bottom-right"
+  | "bottom-center"
+  | "bottom-left"
+  | "right-top"
+  | "right-center"
+  | "right-bottom";
+
 export interface PktsTooltipProps {
-  /** Title of the tooltip, bolded and separated. */
-  title?: string;
-  /** Anchor node for the tooltip, which acts as the trigger for the tooltip. */
-  anchor: React.ReactNode;
-  /** Tooltip contents. */
-  children?: React.ReactNode;
-  /** When provided, provides an X icon and attaches this as a onClick callback. */
-  onClickX?: () => void;
-  /** Tooltip ID for specifying `aria-describedby` on anchor. */
+  /** Popup placement relative to the anchor. Defaults to top-right. */
+  position?: PktsTooltipPosition;
+  /** Bold title shown at the top of the tooltip popup. */
+  tooltipTitle?: string;
+  /** When true, shows the title. Defaults to true. */
+  showTitle?: boolean;
+  /** Body text or content displayed inside the tooltip popup. */
+  description?: React.ReactNode;
+  /** When true, shows a dismiss (×) button. */
+  showDismiss?: boolean;
+  /** When true, shows a Learn more button. */
+  showLearnMore?: boolean;
+  /** Anchor element that triggers the tooltip. Defaults to an info icon. */
+  anchor?: React.ReactNode;
+  /** ID for the tooltip popup, used for aria-describedby on the anchor. */
   id?: string;
+  /** Called when the dismiss button is clicked. */
+  onDismiss?: () => void;
+  /** Called when the Learn more button is clicked. */
+  onLearnMore?: () => void;
 }

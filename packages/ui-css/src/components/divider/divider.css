@@ -1,0 +1,27 @@
+/* ==============================================================================
+   PKTS-DIVIDER - Composable Base Class
+   ==============================================================================
+
+   Base styles for divider component. Variants are composable:
+   - Color variants: .pkts-branded
+
+   Usage: <hr class="pkts-divider es-branded">
+*/
+hr,
+.pkts-divider {
+  /* Layout */
+  height: var(--pkts-size-border-width-small, 2px);
+  width: 100%;
+
+  /* Styling */
+  border-radius: var(--pkts-size-radius-circle, 999px);
+  border: none;
+
+  /* Set the thickness of the line */
+  background-color: var(--pkts-color-copy-alt, #6E6E70);
+}
+
+/* Branded variant */
+.pkts-divider.pkts-branded {
+  background-color: var(--pkts-color-primary, #0088B5);
+}

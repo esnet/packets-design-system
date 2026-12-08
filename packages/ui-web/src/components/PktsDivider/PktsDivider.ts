@@ -7,22 +7,19 @@ class PktsDividerElement extends HTMLElement implements PktsDividerProps {
     return ["variant"];
   }
 
-  get variant(): "primary" | "branded" {
-    return (this.getAttribute("variant") as "primary" | "branded") ?? "primary";
+  get variant(): "default" | "branded" {
+    return (this.getAttribute("variant") as "default" | "branded") ?? "default";
   }
 
-  set variant(v: "primary" | "branded") {
-    this.setAttribute("variant", v ?? "primary");
+  set variant(v: "default" | "branded") {
+    this.setAttribute("variant", v ?? "default");
   }
-
-  protected hrEl!: HTMLHRElement;
 
   constructor() {
     super();
   }
 
   connectedCallback(): void {
-    this._renderInitial();
     this.render();
   }
 
@@ -36,19 +33,10 @@ class PktsDividerElement extends HTMLElement implements PktsDividerProps {
     }
   }
 
-  private _renderInitial(): void {
-    this.innerHTML = `<hr class="pkts-divider">`;
-    this.hrEl = this.querySelector("hr")!;
-  }
-
   protected render(): void {
-    if (!this.hrEl) return;
-
-    const variant = this.variant;
-
-    this.hrEl.className = [
+    this.className = [
       "pkts-divider",
-      variant === "branded" && "pkts-branded",
+      this.variant === "branded" && "pkts-branded",
     ]
       .filter(Boolean)
       .join(" ");

@@ -1,0 +1,50 @@
+{
+  "id": "input-date-picker",
+  "category": [
+    "Controls",
+    "Select Control"
+  ],
+  "figmaNodeId": "9797:10983",
+  "packages": [
+    "ui-web",
+    "ui-react"
+  ],
+  "props": {
+    "type": {
+      "options": {
+        "date": null,
+        "time": null,
+        "datetime": null,
+        "daterange": null
+      }
+    },
+    "value": {
+      "type": "string"
+    },
+    "rangeEndValue": {
+      "type": "string"
+    },
+    "timeSettings": {
+      "description": "Controls which time wheels are shown and how they behave. `format` switches between `\"12-hour\"` (shows an AM/PM meridiem wheel, default) and `\"24-hour\"` (no meridiem wheel, hour range 0 to 23). `hour`, `minute`, and `second` each accept `false` to hide that wheel, `true` to show it with defaults, or a `Range` object (`{ min, max, step }`) to customise the values shown — for example `minute: { step: 15 }` renders only 0, 15, 30, 45."
+    },
+    "dateSettings": {
+      "description": "Constrains which dates are selectable in the calendar. `min` sets the earliest selectable date and `max` sets the latest. Dates outside this range are rendered as disabled buttons in the day grid."
+    }
+  },
+  "overview": "A popup calendar and time-wheel picker that supports single-date, time-only, datetime, and date-range selection modes. This component is a subcomponent of `InputDate` and `InputDateRange`, prefer to use those instead. This component is specifically the date picker popup, unattached to any anchor or input.",
+  "bestPractices": {
+    "whenToUse": [
+      "When you need to embed a calendar or time picker inline and are building a higher-level input wrapper",
+      "When none of the higher-level date input components (`InputDate`, `InputDateRange`) suit your layout"
+    ],
+    "do": [
+      "Use `InputDate` or `InputDateRange` in most cases instead of this component directly",
+      "Supply `dateSettings.min` and `dateSettings.max` to prevent selection of invalid dates",
+      "Use `type=\"daterange\"` together with both `value`/`onChange` and `rangeEndValue`/`onChangeRangeEnd`"
+    ],
+    "dont": [
+      "Mount this component without a positioned ancestor - it is absolutely positioned and will overflow otherwise",
+      "Use `type=\"datetime\"` when only date or only time is needed"
+    ]
+  }
+}

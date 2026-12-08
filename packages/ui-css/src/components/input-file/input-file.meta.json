@@ -1,0 +1,59 @@
+{
+  "id": "input-file",
+  "category": [
+    "Controls",
+    "Select Control"
+  ],
+  "packages": [
+    "ui-web",
+    "ui-react"
+  ],
+  "props": {
+    "type": {
+      "options": [
+        "drop-zone",
+        "button"
+      ]
+    },
+    "variant": {
+      "options": [
+        "default",
+        "branded"
+      ]
+    },
+    "label": {
+      "type": "string"
+    },
+    "showFilenames": {
+      "type": "boolean"
+    },
+    "maxFiles": {
+      "type": "number"
+    },
+    "disabled": {
+      "type": "boolean"
+    },
+    "accept": {
+      "type": "string"
+    },
+    "multiple": {
+      "type": "boolean"
+    }
+  },
+  "overview": "File input component with drag-and-drop zone or button-triggered selection. Use `type=\"drop-zone\"` for a prominent upload target, or `type=\"button\"` for a compact inline trigger. Supports file count limits, filename display with individual removal, and disabled state.",
+  "bestPractices": {
+    "whenToUse": [
+      "When users need to upload one or more files",
+      "When drag-and-drop support improves the upload experience"
+    ],
+    "do": [
+      "Set `maxFiles` to enforce upload limits and display the limit to users",
+      "Use `type=\"button\"` when a compact inline trigger is needed instead of a full drop zone",
+      "Use `accept` to restrict allowed file types at the browser level"
+    ],
+    "dont": [
+      "Use this component for downloads or file navigation",
+      "Rely on `maxFiles` or `accept` alone — always validate uploads on the backend"
+    ]
+  }
+}

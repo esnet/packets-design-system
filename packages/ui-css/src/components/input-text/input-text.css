@@ -1,0 +1,112 @@
+/* ==============================================================================
+   PKTS-INPUT-TEXT - Composable Base Class
+   ==============================================================================
+
+   Base styles for text input component. Variants are applied via composable classes:
+   - Variant: .pkts-branded
+   - State: .pkts-error, .pkts-disabled
+
+   Usage: <div class="pkts-input-text"><input type="text"></div>
+*/
+
+.pkts-input-text {
+  /* Layout */
+  display: inline-flex;
+  width: 100%;
+  box-sizing: border-box;
+
+  /* Styling */
+  background-color: var(--pkts-color-actions-default-rest, #ffffff);
+  color: var(--pkts-color-copy, #3d3d3d);
+  border-style: solid;
+  border-width: var(--pkts-size-border-width-xsmall, 0.0625rem);
+  border-color: var(--pkts-color-copy-alt, #3f424d);
+
+  transition:
+    border-color var(--pkts-time-duration-quick, 250ms) ease,
+    box-shadow var(--pkts-time-duration-quick, 250ms) ease;
+
+  /* Typography */
+  font: var(
+    --pkts-typography-copy-1-sans-font,
+    400 16px/120% var(--pkts-font-family-body-sans)
+  );
+}
+
+/* Input element styles */
+.pkts-input-text input {
+  all: unset;
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  padding: var(--pkts-size-spacing-xsmall, 8px);
+}
+
+.pkts-input-text input::placeholder {
+  color: var(--pkts-color-light-copy-alt, #6e6e70);
+}
+
+.pkts-input-text input:disabled {
+  color: var(--pkts-color-core-white-900, #a8a8a8);
+}
+
+.pkts-input-text input:disabled::placeholder {
+  color: var(--pkts-color-core-white-900, #a8a8a8);
+}
+
+/* Branded variant - input padding adjustment */
+
+.pkts-input-text.pkts-branded input {
+  padding: var(--pkts-size-spacing-xsmall, 0.0625rem)
+    var(--pkts-size-spacing-medium, 0.25rem);
+}
+
+.pkts-input-text.pkts-readonly {
+  background-color: transparent;
+  color: var(--pkts-color-copy, #3d3d3d);
+  border: none;
+  cursor: none;
+  pointer-events: none;
+}
+
+.pkts-input-text.pkts-readonly input {
+  padding: 0;
+  font: var(
+    --pkts-typography-copy-2-sans-font,
+    400 18px/120% var(--pkts-font-family-body-sans)
+  );
+}
+
+/* Action buttons container */
+
+.pkts-input-text .action-buttons,
+.pkts-input-text div {
+  cursor: pointer;
+  padding-right: var(--pkts-size-spacing-xxsmall, 4px);
+  display: flex;
+  align-items: center;
+}
+
+.pkts-input-text.pkts-branded .action-buttons:last-child,
+.pkts-input-text.pkts-branded div:last-child,
+.pkts-input-text.pkts-input-email .action-buttons:has(> :only-child) {
+  padding-right: var(--pkts-size-spacing-xsmall, 8px);
+}
+
+.pkts-input-text input:disabled + .action-buttons,
+.pkts-input-text input:disabled + div {
+  cursor: default;
+  pointer-events: none;
+  color: var(--pkts-color-core-white-900, #a8a8a8);
+}
+
+.pkts-input-text .action-buttons svg,
+.pkts-input-text div svg {
+  width: 20px;
+  height: 20px;
+}
+
+.pkts-input-text.pkts-readonly .action-buttons {
+  display: none;
+  cursor: none;
+}

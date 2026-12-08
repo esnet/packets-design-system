@@ -15,11 +15,13 @@ const COMPONENT_METADATA = {
   'input-password': { variants: ['branded', 'error'] },
   'input-number': { variants: ['branded', 'error'] },
   'input-search': { variants: ['branded', 'error'] },
+  'input-select': { variants: ['branded', 'error'] },
+  'input-date': { variants: ['branded', 'error'] },
   'input-checkbox': { variants: ['branded'] },
   'input-switch': { variants: ['secondary', 'checked'] },
   'input-text-area': { variants: ['error'] },
   'alert': { variants: ['error', 'warning', 'info', 'success'] },
-  'avatar': { sizes: ['small', 'medium', 'large'], colors: ['grape', 'lime', 'berry', 'orange'] },
+  'avatar': { sizes: ['small', 'medium', 'large'], colors: ['grape', 'teal', 'berry', 'orange'] },
   'datum': {},
   'divider': { variants: ['branded'] },
   'breadcrumbs': {},
@@ -27,6 +29,7 @@ const COMPONENT_METADATA = {
   'table-of-contents': {},
   'spinner': {},
   'data-table': {},
+  'data-grid': {},
   'form-section': {},
   'title-section': {},
   'skeleton-surface': {},
@@ -43,7 +46,7 @@ const COMPONENT_METADATA = {
  */
 export async function buildComponentRegistry() {
   const componentsDir = path.join(__dirname, '../src/components');
-  const cssFiles = await glob('*.css', { cwd: componentsDir });
+  const cssFiles = await glob('*/*.css', { cwd: componentsDir });
 
   const registry = {};
 

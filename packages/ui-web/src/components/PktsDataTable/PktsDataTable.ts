@@ -1,27 +1,15 @@
-export interface ColumnDefinition {
-  key: string;
-  label: string;
-  width?: string;
-  sortable?: boolean;
-}
-
-export interface PktsDataTableProps {
-  columns?: ColumnDefinition[];
-  data?: any[];
-  sortable?: boolean;
-}
-
-type SortDirection = "ASC" | "DESC" | "NONE";
+import type { ColumnDefinition, PktsDataTableVariant, PktsDataTableProps, SortDirection } from "./PktsDataTable.types";
 
 export class PktsDataTable extends HTMLElement implements PktsDataTableProps {
   static tagName = "pkts-data-table";
 
   static get observedAttributes() {
-    return ["columns", "data", "sortable"];
+    return ["columns", "data", "sortable", "variant"];
   }
 
   private _columns?: ColumnDefinition[];
-  private _data?: any[];
+  private _data?: Record<string, unknown>[];
+  private _variant?: PktsDataTableVariant;
   private sortState: Record<string, SortDirection> = {};
 
   get columns(): ColumnDefinition[] | undefined {
@@ -36,10 +24,10 @@ export class PktsDataTable extends HTMLElement implements PktsDataTableProps {
     }
   }
 
-  get data(): any[] | undefined {
+  get data(): Record<string, unknown>[] | undefined {
     return this._data;
   }
-  set data(v: any[] | undefined) {
+  set data(v: Record<string, unknown>[] | undefined) {
     this._data = v;
     if (v) {
       this.setAttribute("data", JSON.stringify(v));
@@ -56,6 +44,18 @@ export class PktsDataTable extends HTMLElement implements PktsDataTableProps {
       this.setAttribute("sortable", "");
     } else {
       this.removeAttribute("sortable");
+    }
+  }
+
+  get variant(): PktsDataTableVariant | undefined {
+    return this._variant;
+  }
+  set variant(v: PktsDataTableVariant | undefined) {
+    this._variant = v;
+    if (v && v !== "default") {
+      this.setAttribute("variant", v);
+    } else {
+      this.removeAttribute("variant");
     }
   }
 
@@ -85,6 +85,8 @@ export class PktsDataTable extends HTMLElement implements PktsDataTableProps {
         } catch (e) {
           console.error("Failed to parse data JSON:", e);
         }
+      } else if (name === "variant") {
+        this._variant = (newVal as PktsDataTableVariant) || undefined;
       }
       this.render();
     }
@@ -135,20 +137,27 @@ export class PktsDataTable extends HTMLElement implements PktsDataTableProps {
   }
 
   private _renderSortIcon(direction: SortDirection): string {
-    // Using Lucide icons matching the React implementation
     if (direction === "ASC") {
       // ArrowDownWideNarrowIcon
       return `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="M11 4h4"/><path d="M11 8h7"/><path d="M11 12h10"/></svg>`;
-    } else if (direction === "DESC") {
+    }
+    if (direction === "DESC") {
       // ArrowUpNarrowWideIcon
       return `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/><path d="M11 12h4"/><path d="M11 16h7"/><path d="M11 20h10"/></svg>`;
     }
+    // NONE — ChevronsUpDown: indicates the column is sortable but unsorted
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>`;
+  }
+
+  private _variantClass(): string {
+    if (this._variant === "branded") return " pkts-branded";
+    if (this._variant === "simple") return " pkts-simple";
     return "";
   }
 
   protected render(): void {
     if (!this._columns || !this._data) {
-      this.innerHTML = `<table class="pkts-data-table"></table>`;
+      this.innerHTML = `<table class="pkts-data-table${this._variantClass()}"></table>`;
       return;
     }
 
@@ -165,7 +174,7 @@ export class PktsDataTable extends HTMLElement implements PktsDataTableProps {
           <th ${widthAttr}>
             <div class="labelWrapper" ${isSortable ? `data-sort-key="${col.key}"` : ""} ${isSortable ? `style="cursor: pointer;"` : ""}>
               ${col.label}
-              ${isSortable && sortDirection !== "NONE" ? `<span class="pkts-data-table-sort-icon">${this._renderSortIcon(sortDirection)}</span>` : ""}
+              ${isSortable ? `<span class="pkts-data-table-sort-icon">${this._renderSortIcon(sortDirection)}</span>` : ""}
             </div>
           </th>
         `;
@@ -184,7 +193,7 @@ export class PktsDataTable extends HTMLElement implements PktsDataTableProps {
       .join("");
 
     this.innerHTML = `
-      <table class="pkts-data-table">
+      <table class="pkts-data-table${this._variantClass()}">
         <thead>
           <tr>${headerCells}</tr>
         </thead>

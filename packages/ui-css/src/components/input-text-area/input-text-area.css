@@ -1,0 +1,94 @@
+.pkts-input-text-area {
+  /* Layout */
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--pkts-size-spacing-xsmall, 8px);
+  overflow: auto;
+  min-height: var(--pkts-size-spacing-xxxlarge, 5.5rem);
+  min-width: var(--pkts-size-spacing-xxxlarge, 5.5rem);
+
+  /* Styling */
+  box-sizing: border-box;
+  border-style: solid;
+  border-width: var(--pkts-size-border-width-xsmall, 0.0625rem);
+  border-color: var(--pkts-color-copy-alt, #3f424d);
+  background-color: var(--pkts-color-actions-default-rest, #ffffff);
+  color: var(--pkts-color-copy, #3d3d3d);
+
+
+  transition: border-color var(--pkts-time-duration-quick, 250ms) ease,
+    box-shadow var(--pkts-time-duration-quick, 250ms) ease;
+}
+
+  .pkts-input-text-area {
+  font: var(--pkts-typography-copy-1-sans-font,
+    400 16px/120% var(--pkts-font-family-body-sans));
+}
+  /* Variants */
+
+  .pkts-input-text-area.pkts-branded {
+    border-radius: var(--pkts-size-radius-xlarge, 6px);
+  }
+
+  /* Modifiers */
+
+  .pkts-input-text-area.pkts-vertical {
+    resize: vertical;
+  }
+
+  .pkts-input-text-area.pkts-horizontal {
+    resize: horizontal;
+  }
+
+  .pkts-input-text-area.pkts-both {
+    resize: both;
+  }
+
+  .pkts-input-text-area.pkts-none {
+    resize: none;
+  }
+
+.pkts-input-text-area textarea {
+  all: unset;
+  font: inherit;
+  word-break: break-all;
+  width: 100%;
+  flex: 1;
+  height: fit-content;
+}
+
+/* Pseudo-elements */
+
+.pkts-input-text-area textarea::-webkit-resizer {
+    padding: var(--pkts-size-spacing-xxsmall, 4px);
+    background-color: transparent;
+    background-image: none;
+  }
+
+.pkts-input-text-area textarea::-webkit-scrollbar {
+    display: none;
+  }
+
+.pkts-input-text-area textarea::placeholder {
+    color: var(--pkts-color-copy-alt, #6e6e70);
+  }
+
+/* Pseudo-events */
+
+.pkts-input-text-area textarea:disabled {
+    color: var(--pkts-color-core-white-900, #a8a8a8);
+  }
+
+.pkts-input-text-area textarea:disabled::placeholder {
+      color: var(--pkts-color-core-white-900, #a8a8a8);
+    }
+
+.pkts-input-text-area svg {
+  align-self: flex-end;
+  color: inherit;
+  transform: scaleX(-1);
+  width: var(--pkts-size-spacing-medium, 8px);
+  height: var(--pkts-size-spacing-medium, 8px);
+}

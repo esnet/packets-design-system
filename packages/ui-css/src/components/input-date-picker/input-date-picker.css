@@ -1,0 +1,385 @@
+/* ==============================================================================
+   PKTS-INPUT-DATE-PICKER - Date/Time Picker Components
+   ==============================================================================
+
+   Styles for the date and time picker components.
+   Can be used standalone (inline display) or anchored inside PktsInputDate / PktsInputDateRange
+   where it becomes absolutely positioned relative to that container.
+
+   Components:
+   - .pkts-input-date-picker      - Main picker container (inline by default; absolute when inside input-date/input-date-range)
+   - .pkts-input-date-picker-date - Calendar grid for date selection
+   - .pkts-input-date-picker-time - Time wheel picker
+*/
+
+/* Main Picker Container */
+
+.pkts-input-date-picker {
+  /* Layout — inline by default for standalone use */
+  display: flex;
+
+  /* Sizing */
+  width: fit-content;
+  height: fit-content;
+  min-height: 272px;
+
+  /* Styling */
+  background-color: var(--pkts-color-light-surface-2, #f2f2f2);
+  color: var(--pkts-color-light-copy, #3d3d3d);
+  box-shadow: var(--pkts-box-shadow-core-medium);
+
+  /* Typography */
+  font: var(
+    --pkts-typography-copy-1-sans-font,
+    400 16px/120% var(--pkts-font-family-body-sans)
+  );
+}
+
+/* Anchored inside pkts-input-date / pkts-input-date-range — absolutely positioned below the field */
+
+pkts-input-date .pkts-input-date-picker,
+.pkts-input-date-range .pkts-input-date-picker {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: var(--pkts-z-index-overlay, 100);
+}
+
+.dark .pkts-input-date-picker {
+  background-color: var(--pkts-color-dark-surface-2, #000000);
+  color: var(--pkts-color-dark-copy, #ffffff);
+}
+
+.pkts-input-date-picker.pkts-branded {
+  border-radius: var(--pkts-size-radius-medium, 0.25rem);
+}
+
+/* Shared Button Styles */
+/* Used by both date and time picker buttons */
+
+.pkts-input-date-picker button {
+  cursor: pointer;
+  outline: none;
+  box-sizing: border-box;
+  border-radius: var(--pkts-size-radius-medium, 0.5rem);
+  border-width: var(--pkts-size-border-width-small, 0.125rem);
+  border-style: solid;
+  border-color: transparent;
+  background: transparent;
+  color: var(--pkts-color-light-copy, #3d3d3d);
+}
+
+.dark .pkts-input-date-picker button {
+  color: var(--pkts-color-dark-copy, #ffffff);
+}
+
+.pkts-input-date-picker button:hover:not(:disabled) {
+  text-decoration: underline;
+  background-color: var(--pkts-color-light-surface-1, #e3e3e3);
+  color: var(--pkts-color-light-copy, #3d3d3d);
+}
+
+.dark .pkts-input-date-picker button:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--pkts-color-dark-primary, #9e9e9e) 50%, transparent);
+  color: var(--pkts-color-dark-copy, #ffffff);
+}
+
+.pkts-input-date-picker button:focus:not(:disabled) {
+  text-decoration: underline;
+  border-color: var(--pkts-color-light-primary, #4d4d4f);
+}
+
+.dark .pkts-input-date-picker button:focus:not(:disabled) {
+  border-color: var(--pkts-color-dark-secondary, #e6e6e6);
+}
+
+.pkts-input-date-picker button:active:not(:disabled),
+.pkts-input-date-picker button.selected {
+  text-decoration: underline;
+  background-color: var(--pkts-color-light-primary, #4d4d4f);
+  color: var(--pkts-color-light-surface-2);
+  border-color: transparent !important;
+}
+
+.dark .pkts-input-date-picker button:active:not(:disabled),
+.dark .pkts-input-date-picker button.selected {
+  background-color: var(--pkts-color-dark-primary, #9e9e9e);
+  color: var(--pkts-color-light-copy, #3d3d3d);
+}
+
+.pkts-input-date-picker button:disabled {
+  border-color: transparent;
+  cursor: default;
+  color: var(--pkts-color-core-white-600, #cccccc);
+}
+
+.dark .pkts-input-date-picker button:disabled {
+  color: var(--pkts-color-core-white-900, #a8a8a8);
+}
+
+/* Date Picker Styles */
+
+.pkts-input-date-picker-date {
+  display: flex;
+  flex-direction: column;
+  padding: var(--pkts-size-spacing-xsmall, 0.5rem);
+}
+
+/* Navigation */
+
+.pkts-input-date-picker-date .nav {
+  display: flex;
+  gap: var(--pkts-size-spacing-xsmall, 0.5rem);
+  justify-content: space-between;
+  align-items: center;
+  min-height: var(--pkts-size-spacing-large, 2rem);
+  width: 100%;
+}
+
+.pkts-input-date-picker-date .nav-info {
+  display: flex;
+  gap: var(--pkts-size-spacing-medium, 1rem);
+  justify-content: center;
+  align-items: center;
+}
+
+.pkts-input-date-picker-date .nav-info button {
+  outline: none;
+  background: inherit;
+  font: inherit;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pkts-input-date-picker-date .nav-info button svg {
+  cursor: pointer;
+  width: var(--pkts-size-spacing-medium, 1rem);
+  height: var(--pkts-size-spacing-medium, 1rem);
+}
+
+.pkts-input-date-picker-date .nav-button {
+  background: inherit;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 24px;
+  height: 24px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+/* Day Grid */
+
+.pkts-input-date-picker-date .day-grid {
+  display: grid;
+  height: 100%;
+  width: fit-content;
+  grid-template-columns: repeat(7, 1fr);
+  place-items: center;
+}
+
+.pkts-input-date-picker-date .day-grid-header {
+  aspect-ratio: 1 / 1;
+  width: var(--pkts-size-spacing-large, 2rem);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pkts-input-date-picker-date .day-grid-button {
+  background: inherit;
+  font: inherit;
+  color: inherit;
+  aspect-ratio: 1 / 1;
+  width: var(--pkts-size-spacing-large, 2rem);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  margin: 0;
+}
+
+.pkts-input-date-picker-date .day-grid-button.today {
+  border-radius: var(--pkts-size-radius-circle, 999px);
+  border-color: var(--pkts-color-light-primary, #4d4d4f);
+}
+
+.dark .pkts-input-date-picker-date .day-grid-button.today {
+  border-color: var(--pkts-color-dark-secondary, #e6e6e6);
+}
+
+/* Date Range Specific Styles */
+
+.pkts-input-date-picker-date .day-grid-button.date-range-start {
+  border-radius: var(--pkts-size-radius-medium, 0.5rem)
+    var(--pkts-size-radius-none, 0px) var(--pkts-size-radius-none, 0px)
+    var(--pkts-size-radius-medium, 0.5rem) !important;
+}
+
+.pkts-input-date-picker-date .day-grid-button.date-range-end {
+  border-radius: var(--pkts-size-radius-none, 0px)
+    var(--pkts-size-radius-medium, 0.5rem)
+    var(--pkts-size-radius-medium, 0.5rem) var(--pkts-size-radius-none, 0px) !important;
+}
+
+.pkts-input-date-picker-date .day-grid-button.date-range-edge {
+  background-color: var(--pkts-color-light-primary, #4d4d4f) !important;
+  color: var(--pkts-color-light-surface-2, #f2f2f2) !important;
+}
+
+.dark .pkts-input-date-picker-date .day-grid-button.date-range-edge {
+  background-color: var(--pkts-color-dark-primary, #9e9e9e) !important;
+  color: var(--pkts-color-light-copy, #3d3d3d) !important;
+}
+
+.pkts-input-date-picker-date .day-grid-button.date-range-middle {
+  background-color: color-mix(in srgb, var(--pkts-color-light-primary, #4d4d4f) 30%, transparent) !important;
+  color: var(--pkts-color-light-copy, #3d3d3d) !important;
+  border-radius: var(--pkts-size-radius-none, 0px) !important;
+  border: none !important;
+}
+
+.dark .pkts-input-date-picker-date .day-grid-button.date-range-middle {
+  background-color: color-mix(in srgb, var(--pkts-color-dark-primary, #9e9e9e) 30%, transparent) !important;
+  color: var(--pkts-color-dark-copy, #ffffff) !important;
+}
+
+/* Month Grid */
+
+.pkts-input-date-picker-date .month-grid {
+  display: grid;
+  height: 100%;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--pkts-size-spacing-small, 0.75rem);
+  place-items: center;
+  min-width: 224px;
+}
+
+.pkts-input-date-picker-date .month-grid-button {
+  background: inherit;
+  font: inherit;
+  color: inherit;
+  border-style: solid;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+/* Year Grid */
+
+.pkts-input-date-picker-date .year-grid {
+  display: grid;
+  height: 100%;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--pkts-size-spacing-xxsmall, 0.25rem);
+  place-items: center;
+  min-width: 224px;
+}
+
+.pkts-input-date-picker-date .year-grid-button {
+  background: inherit;
+  font: inherit;
+  color: inherit;
+  border-style: solid;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+/* Time Picker Styles */
+
+.pkts-input-date-picker-time {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: var(--pkts-size-spacing-xsmall, 0.5rem);
+}
+
+.pkts-input-date-picker-time .time-wheel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  width: var(--pkts-size-spacing-large, 2rem);
+}
+
+.pkts-input-date-picker-time .time-wheel .label {
+  min-height: var(--pkts-size-spacing-large, 2rem);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pkts-input-date-picker-time .time-wheel-button-group {
+  flex: 1;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  grid-auto-rows: 32px;
+  place-items: center;
+  width: var(--pkts-size-spacing-large, 2rem);
+  max-height: calc(var(--pkts-size-spacing-large, 2rem) * 7);
+  overflow: auto;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  --fade-from-color: var(--pkts-color-light-surface-2, #f2f2f2);
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--fade-from-color) 20%,
+    var(--fade-from-color) 80%,
+    transparent 100%
+  );
+}
+
+.dark .pkts-input-date-picker-time .time-wheel-button-group {
+  --fade-from-color: var(--pkts-color-dark-surface-2, #000000);
+}
+
+.pkts-input-date-picker-time {
+  background-color: var(--pkts-color-light-surface-2, #f2f2f2);
+}
+
+.dark .pkts-input-date-picker-time {
+  background-color: var(--pkts-color-dark-surface-2, #000000);
+}
+
+.pkts-input-date-picker-time .time-wheel-button-group::-webkit-scrollbar {
+  display: none;
+}
+
+.pkts-input-date-picker-time .time-wheel-button {
+  background: inherit;
+  font: inherit;
+  color: inherit;
+  padding: 0;
+  aspect-ratio: 1 / 1;
+  width: var(--pkts-size-spacing-large, 2rem);
+  border: none;
+  margin: 0;
+}
+
+.pkts-input-date-picker-time .padding {
+  width: 100%;
+  grid-row: span 3;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Input Date/DateRange Container Styles */
+/* Layout for the input-date-range container (input-date lives in input-date.css) */
+
+.pkts-input-date-range {
+  display: inline-flex;
+  width: 100%;
+  position: relative;
+}

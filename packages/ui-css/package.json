@@ -22,6 +22,7 @@
     },
     "scripts": {
         "build": "node scripts/build.js",
+        "validate": "node scripts/validate-meta.js",
         "build:rollup": "rollup -c",
         "dev": "rollup -c --watch",
         "clean": "rm -rf .turbo && rm -rf node_modules && rm -rf dist",

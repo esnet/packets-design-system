@@ -1,0 +1,94 @@
+/* ==============================================================================
+   PKTS-ICON-BUTTON - Composable Base Class
+   ==============================================================================
+
+   Base styles for icon button component. Variants are applied via composable classes:
+   - Color variants: .pkts-primary, .pkts-secondary, .pkts-tertiary, .pkts-destructive, .pkts-branded
+   - Layout variants: .pkts-square
+
+   Usage: <button class="pkts-icon-button es-primary es-medium">
+*/
+
+.pkts-icon-button {
+  --rest-color: var(--pkts-color-actions-default-rest);
+  --rest-border: var(--pkts-color-primary);
+  --rest-box-shadow: var(--pkts-box-shadow-core-none);
+  --hover-color:  var(--pkts-color-actions-default-rest);
+  --hover-border: var(--pkts-color-actions-branded-hover);
+  --hover-box-shadow: var(--pkts-box-shadow-core-none);
+  --active-color: var(--pkts-color-actions-default-rest);
+  --active-border: var(--pkts-color-actions-branded-active);
+  --active-box-shadow: var(--pkts-box-shadow-core-none);
+
+  --spacing-horizontal-layout-gap: var(--pkts-size-spacing-xxsmall, 4px);
+
+  --spacing-height-xsmall: var(--pkts-size-spacing-medium, 1rem);
+  --spacing-height-small: var(--pkts-size-spacing-large, 2rem);
+  --spacing-height-medium: var(--pkts-size-spacing-xlarge, 2.5rem);
+  --spacing-height-xxlarge: var(--pkts-size-spacing-xxlarge, 64px);
+
+  --spacing-padding-horizontal: var(--pkts-size-spacing-large, 32px);
+  --spacing-padding-vertical: var(--pkts-size-spacing-xxsmall, 4px);
+
+  --spacing-border-radius: var(--pkts-size-radius-xxlarge, 18px);
+  --spacing-border-width: var(--pkts-size-border-width-small, 0.125rem);
+
+  --icon-size: 1.25rem;
+
+  /* Layout */
+  display: inline-flex;
+  width: auto;
+  min-height: var(--spacing-height-medium);
+  box-sizing: border-box;
+
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-horizontal-layout-gap);
+
+  padding: var(--pkts-size-spacing-xxsmall, 0.25rem)
+    var(--pkts-size-spacing-medium, 16px);
+
+  /* Styling */
+  border-radius: var(--spacing-border-radius);
+  border: var(--spacing-border-width) solid
+    var(--rest-border, #004573);
+  background: var(--rest-color);
+  color: var(--pkts-color-copy, #3f424d);
+
+  transition:
+    background ease-in-out var(--pkts-time-duration-quick, 250ms),
+    border-color ease-in-out var(--pkts-time-duration-quick, 250ms),
+    box-shadow ease-in-out var(--pkts-time-duration-quick, 250ms);
+}
+
+/* Pseudo-events */
+
+.pkts-icon-button:hover {
+  cursor: pointer;
+  border-color: var(--hover-border);
+  background: var(--hover-color);
+  box-shadow: 0 0 0 1px var(--hover-border);
+}
+
+.pkts-icon-button:active {
+  cursor: pointer;
+  border-color: var(--active-border);
+  background: var(--active-color);
+  box-shadow: 0 0 0 1px var(--active-border);
+}
+
+/* Icon sizing — inherits --icon-size from parent */
+.pkts-icon-button svg,
+.pkts-icon-button i {
+  width: var(--icon-size);
+  height: var(--icon-size);
+  font-size: var(--icon-size);
+  flex-shrink: 0;
+}
+
+/* Square variant — equal width and height, no horizontal padding, circular border-radius */
+.pkts-icon-button.pkts-square {
+  border-radius: var(--pkts-size-radius-circle, 999px);
+  width: var(--spacing-height-medium);
+  padding: 0;
+}

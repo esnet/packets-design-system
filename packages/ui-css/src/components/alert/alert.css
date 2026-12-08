@@ -1,0 +1,74 @@
+/* ==============================================================================
+   PKTS-ALERT - Composable Base Class
+   ==============================================================================
+
+   Base styles for alert component. Variants are applied via composable classes:
+   - Semantic variants: .pkts-error, .pkts-warning, .pkts-info, .pkts-success
+
+   Usage: <div class="pkts-alert es-error">
+*/
+
+.pkts-alert {
+  --icon-size: var(--pkts-size-touchtarget-min, 32px);
+  --section-gap: var(--pkts-size-spacing-medium, 16px);
+  --title-label-font: var(
+    --pkts-typography-header-5-sans-font,
+    600 20px/140% var(--pkts-font-family-header-sans)
+  );
+
+  border-radius: var(--pkts-size-radius-xlarge, 8px);
+  padding: var(--pkts-size-spacing-medium, 16px);
+  display: flex;
+  gap: var(--section-gap);
+  background-color: var(--pkts-color-surface-2, #f2f2f2);
+  position: relative; 
+
+  animation: fadeInSlideUp var(--pkts-time-duration-quick, 250ms) ease-in-out;
+}
+
+@media (prefers-reduced-motion) {
+  .pkts-alert {
+    animation: none;
+  }
+}
+
+/* Icon - class-based or semantic */
+.pkts-alert .icon,
+.pkts-alert svg {
+  display: block;
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+
+.pkts-alert .close-button {
+  position: absolute;
+  top: 0px;
+  right: 4px;
+  background: none;
+  border: 0;
+  padding: 4px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+/* Title - class-based or semantic */
+.pkts-alert .title,
+.pkts-alert h5 {
+  margin: 0;
+  font: var(--title-label-font);
+  text-decoration: none;
+}
+
+@keyframes fadeInSlideUp {
+  from {
+    translate: 0 var(--pkts-size-spacing-medium, 16px);
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    translate: 0 0;
+    opacity: 1;
+    transform: scale(1);
+  }
+}

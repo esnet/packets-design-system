@@ -1,0 +1,48 @@
+{
+  "id": "dropdown",
+  "category": [
+    "Navigation",
+    "Sectional"
+  ],
+  "packages": [
+    "ui-react"
+  ],
+  "props": {
+    "anchor": {
+      "type": "string",
+      "required": true
+    },
+    "caret": {
+      "type": "boolean"
+    },
+    "mode": {
+      "options": {
+        "hover": null,
+        "active": null,
+        "both": null
+      }
+    },
+    "children": {
+      "type": "string",
+      "required": true
+    }
+  },
+  "overview": "The Dropdown component is a flexible container that reveals hidden content when its anchor element is interacted with. It supports uncontrolled behavior (automatically opening on click or focus of any descendant) as well as controlled behavior where the open state is managed externally. On open, the dropdown automatically repositions itself to avoid clipping at viewport edges. An optional caret indicator can be shown to visually connect the content panel back to the anchor.",
+  "bestPractices": {
+    "whenToUse": [
+      "When an action or selection requires revealing additional options without navigating away",
+      "When screen space is limited and content should be shown on demand"
+    ],
+    "do": [
+      "Provide a clearly labeled anchor element (e.g. a button) so users understand the dropdown is interactive",
+      "Use the `mode` prop to control whether the dropdown opens on hover, click, or both, based on the context"
+    ],
+    "dont": [
+      "Place large amounts of primary content inside a dropdown - reserve it for supplemental options or menus",
+      "Nest dropdowns deeply, as this creates complex focus and navigation challenges"
+    ]
+  },
+  "todo": [
+    "pending manual review"
+  ]
+}

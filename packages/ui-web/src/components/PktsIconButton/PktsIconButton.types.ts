@@ -1,5 +1,6 @@
 export interface PktsIconButtonProps {
-  variant?: "primary" | "secondary" | "branded" | "tertiary" | "destructive";
+  variant?: "default" | "branded" | "fancy" | "destructive" | "borderless" | "minimal" | "simple";
+  size?: "small" | "medium" | "xxlarge";
   disabled?: boolean;
   square?: boolean;
 }

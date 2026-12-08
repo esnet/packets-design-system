@@ -22,31 +22,31 @@ test.describe("PktsAvatar", () => {
               <PktsAvatar
                 alt="EL"
                 src={exampleImage}
-                backgroundColor="lime"
+                variant="lime"
                 size="small"
               />
-              <PktsAvatar alt="EL" src={exampleImage} backgroundColor="lime" />
+              <PktsAvatar alt="EL" src={exampleImage} variant="lime" />
               <PktsAvatar
                 alt="EL"
                 src={exampleImage}
-                backgroundColor="lime"
+                variant="lime"
                 size="large"
               />
               <PktsAvatar
                 alt="EL"
                 src="invalid-image-source"
-                backgroundColor="grape"
+                variant="grape"
                 size="small"
               />
               <PktsAvatar
                 alt="EL"
                 src="invalid-image-source"
-                backgroundColor="grape"
+                variant="grape"
               />
               <PktsAvatar
                 alt="EL"
                 src="invalid-image-source"
-                backgroundColor="grape"
+                variant="grape"
                 size="large"
               />
             </div>

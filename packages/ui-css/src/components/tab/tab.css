@@ -1,0 +1,75 @@
+/* ==============================================================================
+   PKTS-TAB - Composable Base Class
+   ==============================================================================
+
+   Base styles for tab component. State classes are composable:
+   - State: .pkts-active
+
+   Usage: <li class="pkts-tab pkts-active">
+*/
+
+.pkts-tab {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: var(--pkts-size-spacing-xxsmall, 4px);
+
+  min-width: var(--pkts-size-spacing-xxlarge, 64px);
+  width: fit-content;
+  min-height: var(--pkts-size-spacing-large, 32px);
+
+  border-radius: var(--pkts-size-spacing-xsmall);
+  transition: background ease-in var(--pkts-time-duration-short, 100ms);
+}
+
+li.pkts-tab {
+  padding: 0;
+  margin: 0;
+}
+
+.pkts-tab:hover {
+  background-color: var(--pkts-color-actions-default-hover);
+}
+
+.pkts-tab:hover a {
+  text-decoration: none;
+}
+
+.pkts-tab:active {
+  background-color: var(--pkts-color-actions-default-active);
+}
+
+.pkts-tab.pkts-branded:active {
+  background-color: var(--pkts-color-actions-branded-active);
+}
+
+.pkts-tab.pkts-branded:active a {
+  color: var(--pkts-color-actions-copy, #1a1a1a);
+  text-decoration: none;
+}
+
+.pkts-tab.pkts-active {
+  background-color: var(--pkts-color-actions-default-active, #f2f2f2);
+  border: var(--pkts-size-border-width-xsmall) solid
+    var(--pkts-color-copy-alt-2, #004573);
+}
+
+.pkts-tab.pkts-branded.pkts-active {
+  background-color: var(--pkts-color-primary, #f2f2f2);
+  border: var(--pkts-size-border-width-xsmall) solid
+    var(--pkts-color-secondary, #004573);
+}
+
+.pkts-tab.pkts-branded.pkts-active a {
+  color: var(--pkts-color-actions-copy, #1a1a1a);
+}
+
+.pkts-tab a {
+  padding: var(--pkts-size-spacing-xsmall, 8px)
+    var(--pkts-size-spacing-medium, 16px);
+
+  color: var(--pkts-color-copy, #1a1a1a);
+  text-decoration: none;
+  white-space: nowrap;
+}

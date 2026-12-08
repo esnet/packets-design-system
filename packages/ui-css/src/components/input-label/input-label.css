@@ -1,0 +1,34 @@
+.pkts-input-label {
+  cursor: auto;
+  box-sizing: border-box;
+  width: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: var(--pkts-size-spacing-xxsmall, 0.25rem);
+  font: var(--pkts-typography-label-1-large-font, 400 16px/120% var(--pkts-font-family-body-sans));
+}
+
+.pkts-input-row .pkts-input-label {
+  display: inline-block;
+  width: fit-content;
+  transition: color var(--pkts-time-duration-quick, 250ms) ease;
+  white-space: nowrap;
+}
+
+.pkts-input-row.pkts-label-right .pkts-input-label {
+  order: 1;
+}
+
+[readonly] > .pkts-input-row .pkts-input-label {
+  color: var(--pkts-color-copy-alt, #6e6e70);
+  font: 600 14px/120% var(--pkts-font-family-body-sans);
+}
+
+.pkts-input-row .pkts-input-tooltip-icon {
+  display: inline-block;
+  margin-left: var(--pkts-size-spacing-xsmall, 0.5rem);
+  margin-top: auto;
+  margin-bottom: auto;
+  width: 12px;
+  height: 12px;
+}

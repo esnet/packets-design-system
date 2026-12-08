@@ -1,0 +1,97 @@
+.pkts-chip {
+  /* Layout */
+  display: inline-flex;
+  height: var(--pkts-size-spacing-large, 32px);
+  box-sizing: border-box;
+  padding: var(--pkts-size-spacing-xxsmall, 4px) 12px;
+  justify-content: center;
+  align-items: center;
+  gap: var(--pkts-size-spacing-xsmall, 8px);
+  flex-shrink: 0;
+  overflow: hidden;
+
+  /* Styling */
+  background-color: var(--pkts-color-actions-grey, #CCC);
+  color: var(--pkts-color-copy, #454547);
+  border-style: solid;
+  border-width: var(--pkts-size-border-width-xsmall, 0.0625rem);
+  border-color: transparent;
+  border-radius: var(--pkts-size-radius-xlarge, 0.375rem);
+
+  /* Typography */
+  font: var(--pkts-typography-label-1-sans-font, 400 12px/120% var(--pkts-font-family-body-sans));
+
+  /* Interaction */
+  cursor: default;
+  outline: none;
+  transition: border-color, background-color var(--pkts-time-duration-quick, 250ms) ease;
+}
+
+/* Interactable modifier — enables pointer cursor and interactive states */
+
+.pkts-chip.pkts-interactable {
+  cursor: pointer;
+}
+
+/* Hover state */
+
+.pkts-chip.pkts-interactable:hover:not(.pkts-disabled) {
+  background-color: var(--pkts-color-actions-default-hover, #C2C2C2);
+}
+
+/* Focus state */
+
+.pkts-chip.pkts-interactable:focus:not(.pkts-disabled) {
+  background-color: var(--pkts-color-actions-default-hover, #B3B3B3);
+}
+
+/* Active/pressed state */
+
+.pkts-chip.pkts-interactable:active:not(.pkts-disabled) {
+  background-color: var(--pkts-color-actions-default-active, #cff1ff);
+}
+
+/* Outlined variant */
+
+.pkts-chip.pkts-outlined {
+  background-color: transparent;
+  border-color: var(--pkts-color-actions-grey, #CCC);
+}
+
+.pkts-chip.pkts-outlined.pkts-interactable:hover:not(.pkts-disabled) {
+  background-color: var(--pkts-color-actions-default-rest, #F2F2F2);
+  border-color: var(--pkts-color-actions-default-hover, #CCC);
+}
+
+.pkts-chip.pkts-outlined.pkts-interactable:focus:not(.pkts-disabled) {
+  background-color: var(--pkts-color-actions-default-rest, #F2F2F2);
+  border-color: var(--pkts-color-actions-default-hover, #CCC);
+}
+
+.pkts-chip.pkts-outlined.pkts-interactable:active:not(.pkts-disabled) {
+  background-color: var(--pkts-color-actions-grey, #ccc);
+  border-color: var(--pkts-color-actions-default-active, #ccc);
+}
+
+/* Rounded variant */
+
+.pkts-chip.pkts-rounded {
+  border-radius: var(--pkts-size-radius-circle, 999px);
+}
+
+/* Prepend/append modifiers for reduced padding */
+
+.pkts-chip.pkts-prepend {
+  padding-left: var(--pkts-size-spacing-xsmall, 4px);
+}
+
+.pkts-chip.pkts-append {
+  padding-right: var(--pkts-size-spacing-xsmall, 4px);
+}
+
+/* Delete icon */
+
+.pkts-chip .delete-icon {
+  width: var(--pkts-size-spacing-medium, 16px);
+  aspect-ratio: 1 / 1;
+}

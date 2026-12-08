@@ -1,5 +1,5 @@
 .packets {
-  color: var(--pkts-color-light-copy, #3d3d3d);
+  color: var(--pkts-color-copy, #3d3d3d);
 
   /* General Typography overrides */
   h1,
@@ -16,7 +16,7 @@
   li {
     width: 100%;
     margin: 0 0 var(--pkts-size-spacing-xsmall, 0.5rem);
-    color: var(--pkts-color-light-copy, #3d3d3d);
+    color: var(--pkts-color-copy, #3d3d3d);
   }
 
   h1 {
@@ -26,22 +26,14 @@
   /* Body text */
   &,
   body {
-    color: var(--pkts-color-light-copy, #3d3d3d);
-    &.dark,
-    & .dark {
-      color: var(--pkts-color-dark-copy, #ffffff);
-    }
-
+    color: var(--pkts-color-copy, #3d3d3d);
     font: var(
       --pkts-typography-copy-1-sans-font,
       400 16px/120% var(--pkts-font-family-body-sans)
     );
 
     .body2 {
-      font: var(
-        --pkts-typography-copy-2-sans-font,
-        400 16px/120% var(--pkts-font-family-body-sans)
-      );
+      font-size: 18px;
     }
 
     b,
@@ -64,23 +56,18 @@
 
     mark,
     .highlight,
-    .highlight-blue {
-      background-color: var(--pkts-color-core-blue-200, #9ce2ff);
-      .dark & {
-        background-color: var(--pkts-color-core-blue-800, #9ce2ff);
-      }
+    .body2.highlight,
+    .highlight-blue,
+    .body2.highlight-blue {
+      background-color: var(--pkts-color-actions-highlight-blue, #9ce2ff);
     }
-    .highlight-yellow {
-      background-color: var(--pkts-color-core-yellow-200, #fffb7d);
-      .dark & {
-        background-color: var(--pkts-color-core-yellow-600, #cc9e16);
-      }
+    .highlight-yellow,
+    .body2.highlight-yellow {
+      background-color: var(--pkts-color-actions-highlight-yellow, #fffb7d);
     }
-    .highlight-pink {
-      background-color: var(--pkts-color-core-berry-200, #ffa5cb);
-      .dark & {
-        background-color: var(--pkts-color-core-berry-800, #990054);
-      }
+    .highlight-pink,
+    .body2.highlight-pink {
+      background-color: var(--pkts-color-actions-highlight-pink, #ffa5cb);
     }
   }
 
@@ -119,66 +106,93 @@
   .display1,
   .display2,
   .display {
-    color: var(--pkts-color-core-black-1000, #000000);
+    color: var(--pkts-color-copy, #000000);
 
     &.branded {
-      color: var(--pkts-color-light-secondary, #004573);
-    }
-
-    .dark & {
-      color: var(--pkts-color-dark-copy, #ffffff);
-
-      &.branded {
-        color: var(--pkts-color-dark-secondary, #00b6f2);
-      }
+      color: var(--pkts-color-secondary, #004573);
     }
   }
 
   /* Link. Might need to consider outline styles */
   a {
+    /* Default (underline) variant */
+    --pkts-link-color: var(--pkts-color-primary, #0088b5);
+    --pkts-link-visited: var(--pkts-color-secondary, #004573);
+    --pkts-link-hover: var(--pkts-color-actions-branded-hover, #00b6f2);
+    --pkts-link-pressed: var(--pkts-color-secondary, #004573);
+    --pkts-link-active: var(--pkts-color-accent, #d96300);
+    --pkts-link-disabled: var(--pkts-color-copy-alt, #a4a4a6);
+    --pkts-link-decoration: underline;
+
     font: inherit;
-    text-decoration: underline;
     cursor: pointer;
+    color: var(--pkts-link-color);
+    text-decoration: var(--pkts-link-decoration);
 
-    color: var(--pkts-color-light-primary, #0088b5);
-    .dark & {
-      color: var(--pkts-color-dark-secondary, #00b6f2);
+    /* Branded: no underline at rest, hovers in the primary color */
+    &.branded {
+      --pkts-link-decoration: none;
+      --pkts-link-hover: var(--pkts-color-primary, #0088b5);
     }
 
-    &:visited {
-      color: var(--pkts-color-light-primary, #0088b5);
-      .dark & {
-        color: var(--pkts-color-dark-secondary, #00b6f2);
-      }
+    /* Components (copy): looks like body text until interacted with */
+    &.copy {
+      --pkts-link-color: var(--pkts-color-copy, #3d3d3d);
+      --pkts-link-hover: var(--pkts-color-copy, #3d3d3d);
+      --pkts-link-active: var(--pkts-color-secondary, #3d3d3d);
+      --pkts-link-decoration: none;
     }
 
-    &:hover {
-      outline: none;
-      color: var(--pkts-color-light-secondary, #004573);
-      .dark & {
-        color: var(--pkts-color-core-blue-600, #0088b5);
-      }
+    /* Order matters: visited, hover, pressed, active, disabled */
+    &:visited,
+    &.visited,
+    &.pkts-visited {
+      color: var(--pkts-link-visited);
+    }
+
+    &:hover,
+    &.pkts-hover {
+      color: var(--pkts-link-hover);
+      font-weight: 600;
+      text-decoration: var(--pkts-link-decoration, underline);
     }
 
     &:active,
+    &.pkts-pressed {
+      color: var(--pkts-link-pressed);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    /* Current page / selected link */
+    &[aria-current="page"],
+    &.pkts-active {
+      color: var(--pkts-link-active);
+      font-weight: inherit;
+      text-decoration: var(--pkts-link-decoration);
+    }
+
     &:focus {
       outline: none;
-      color: var(--pkts-color-light-accent, #d96300);
-      .dark & {
-        color: var(--pkts-color-dark-accent, #ff8000);
-      }
     }
 
-    /* Figma's "inactive" style */
+    &:focus-visible {
+      outline: 2px solid var(--pkts-link-active);
+      outline-offset: 2px;
+    }
+
+    /* Disabled / inactive: last so it overrides every other state */
     &:not([href]),
-    .inactive {
-      color: var(--pkts-color-light-copy-alt, #6e6e70);
-      .dark & {
-        color: var(--pkts-color-dark-copy-alt, #c2c2c2);
-      }
+    &[aria-disabled="true"],
+    &.pkts-disabled,
+    &.inactive {
+      color: var(--pkts-link-disabled);
+      font-weight: inherit;
+      text-decoration: var(--pkts-link-decoration);
+      cursor: not-allowed;
+      pointer-events: none;
     }
   }
-
   /* Heading */
   h1,
   .h1,
@@ -274,24 +288,12 @@
   h6,
   .h6,
   .header6 {
-    &.accent1,
+    &.branded {
+      color: var(--pkts-color-secondary, #004573);
+    }
+
     &.accent {
-      color: var(--pkts-color-light-secondary, #004573);
-    }
-
-    &.accent2 {
-      color: var(--pkts-color-light-primary, #0088b5);
-    }
-
-    .dark & {
-      &.accent1,
-      &.accent {
-        color: var(--pkts-color-dark-secondary, #00b6f2);
-      }
-
-      &.accent2 {
-        color: var(--pkts-color-core-blue-200, #9ce2ff);
-      }
+      color: var(--pkts-color-accent, #0088b5);
     }
 
     a {
@@ -299,10 +301,6 @@
 
       &:hover {
         color: var(--pkts-color-core-blue-500, #00a0d6);
-
-        .dark & {
-          color: var(--color-core-blue-300, #64d2ff);
-        }
       }
     }
   }
@@ -317,11 +315,7 @@
       400 16px/120% var(--pkts-font-family-body-sans)
     );
 
-    color: var(--pkts-color-light-copy-alt, #6e6e70);
-
-    .dark & {
-      color: var(--pkts-color-dark-copy-alt, #c2c2c2);
-    }
+    color: var(--pkts-color-copy-alt, #6e6e70);
   }
 
   /* Caption */
@@ -335,7 +329,7 @@
       400 12px/120% var(--pkts-font-family-body-sans)
     );
     letter-spacing: -0.18px;
-    color: var(--pkts-color-light-copy, #3d3d3d);
+    color: var(--pkts-color-copy, #3d3d3d);
 
     &.mono {
       font: var(
@@ -352,54 +346,171 @@
       --pkts-typography-label-2-sans-font,
       600 12px/120% var(--pkts-font-family-body-sans)
     );
-    color: var(--pkts-color-light-copy, #3d3d3d);
+    color: var(--pkts-color-copy, #3d3d3d);
   }
 
-  /* Code (in-line only) */
-  code,
+  /* Caption */
+  figcaption,
+  caption {
+    display: flex;
+    align-items: baseline;
+    gap: var(--pkts-size-spacing-xxsmall, 4px);
+    margin: 0;
+    margin-top: var(--pkts-size-spacing-xsmall, 8px);
+    color: var(--pkts-color-copy, #3d3d3d);
+    justify-content: center;
+  }
+
+  figcaption.left,
+  caption.left {
+    justify-content: flex-start;
+  }
+
+  figcaption.italic,
+  figcaption.italic .caption-label,
+  figcaption.italic .caption-text,
+  caption.italic,
+  caption.italic .caption-label,
+  caption.italic .caption-text {
+    font-style: italic;
+  }
+  
+  figcaption.caps,
+  caption.caps {
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  figcaption .caption-label,
+  caption .caption-label {
+    font: var(
+      --pkts-typography-label-2-sans-font,
+      600 12px/120% var(--pkts-font-family-body-sans)
+    );
+    color: inherit;
+  }
+
+  figcaption .caption-text,
+  caption .caption-text {
+    font: var(
+      --pkts-typography-label-1-sans-font,
+      400 12px/120% var(--pkts-font-family-body-sans)
+    );
+    letter-spacing: -0.18px;
+    color: inherit;
+  }
+
+  /* Footer */
+  footer {
+    display: block;
+    width: 100%;
+    padding: var(--pkts-size-spacing-large, 24px) var(--pkts-size-spacing-xlarge, 40px);
+    background: none;
+    color: var(--pkts-color-copy-alt, #6e6e70);
+    font: var(
+      --pkts-typography-label-1-sans-font,
+      400 12px/120% var(--pkts-font-family-body-sans)
+    );
+    letter-spacing: -0.18px;
+    text-align: center;
+  }
+
+  /* Quotes */
+  blockquote {
+    margin: 0;
+    color: var(--pkts-color-copy, #3d3d3d);
+  }
+
+  /* Block: left rule, smaller regular text */
+  blockquote.block {
+    max-width: 40ch;
+    padding-left: 1rem;
+    border-left: 2px solid var(--pkts-color-copy-alt, #6e6e70);
+    font-size: 1rem;
+    font-weight: 400;
+  }
+
+  blockquote.block.branded {
+    border-left: 2px solid var(--pkts-color-primary, #6e6e70);
+  }
+
+  /* Pull: centered, bold, ruled above and below */
+  blockquote.pull {
+    padding: 1.5rem 0;
+    border-top: 2px solid var(--pkts-color-copy-alt, #0088b5);
+    border-bottom: 2px solid var(--pkts-color-copy-alt, #0088b5);
+    font-size: 1.25rem;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  /* Branded: icon on the left, bold text, ruled above and below */
+  blockquote.pull.branded {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding: 1.5rem 2rem;
+    border-top: 2px solid var(--pkts-color-primary, #0088b5);
+    border-bottom: 2px solid var(--pkts-color-primary, #0088b5);
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  blockquote.branded p {
+    margin: 0;
+  }
+
+  blockquote.branded pkts-icon {
+    flex: 0 0 auto;
+    width: 2rem;
+    height: 2rem;
+    transform: scaleX(-1); /* mirror left to right */
+  }
+
+  /* Inline code — pill. .code is kept as an alias for existing markup.
+     Block variant and pkts-code web component styles live in
+     components/code/code.css. */
+  code {
+    --pkts-code-color: var(--pkts-color-primary, #0088b5);
+    --pkts-code-comment: var(--pkts-color-success, #0a7d0a);
+    --pkts-code-border: var(--pkts-color-copy-alt-2, #6e6e70);
+    --pkts-code-surface: var(--pkts-color-actions-default-rest, #fff);
+    font-size: 1rem;
+    font-family: "Source Code Pro", ui-monospace, monospace;
+  }
+
+  code:not(pre > code),
   .code {
-    padding: 0 var(--size-border-width-medium, 4px);
-    border-radius: var(--size-radius-large, 6px);
-    border: var(--size-border-width-xsmall, 1px) solid
-      var(--pkts-color-core-white-600, #ccc);
-    background-color: var(--pkts-color-core-white-500, #d9d9d9);
-    color: var(--pkts-color-light-primary, #0088b5);
+    display: inline-flex;
+    width: fit-content;
+    max-width: 100%;
+    padding: 0.125rem 0.75rem;
+    border: 1px solid var(--pkts-code-border);
+    border-radius: 999px;
+    background: var(--pkts-code-surface);
+    color: var(--pkts-code-color);
+    line-height: 1.5;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
-  /* Dark mode styles - when .dark is on .packets element or an ancestor */
-  &.dark,
-  .dark & {
-    color: var(--pkts-color-dark-copy, #e6e6e6);
+  /* Nested code — only the outermost draws the pill. */
+  :is(code, .code) :is(code, .code) {
+    display: inline;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    white-space: inherit;
+  }
 
-    h1,
-    h2,
-    h3,
-    h4,
-    h5,
-    h6,
-    td,
-    p,
-    ol,
-    ul,
-    dl,
-    li {
-      color: var(--pkts-color-dark-copy, #e6e6e6);
-    }
-
-    figcaption,
-    .caption,
-    .label-1,
-    .label-2 {
-      color: var(--pkts-color-dark-copy, #e6e6e6);
-    }
-
-    code,
-    .code {
-      border: var(--size-border-width-xsmall, 1px) solid
-        var(--pkts-color-core-slate-1000, #ccc);
-      background-color: var(--pkts-color-core-black-800, #252526);
-      color: var(--pkts-color-dark-secondary, #00b6f2);
-    }
+  /* Inline comment color (native <code> only; web component handled in code.css) */
+  code.comment,
+  .code.comment {
+    color: var(--pkts-code-comment);
   }
 
   /* Lists */

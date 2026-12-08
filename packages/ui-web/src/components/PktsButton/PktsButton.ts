@@ -9,6 +9,7 @@ export class PktsButton extends SlottedComponent implements PktsButtonProps {
       "label",
       "variant",
       "type",
+      "size",
       "fill",
       "disabled",
       "as",
@@ -31,15 +32,18 @@ export class PktsButton extends SlottedComponent implements PktsButtonProps {
   }
 
   get variant():
-    | "primary"
-    | "secondary"
+    | "default"
     | "branded"
-    | "tertiary"
-    | "destructive" {
+    | "gradient"
+    | "destructive"
+    | "success"
+    | "minimal"
+    | "access"
+    | "borderless" {
     return (this.getAttribute("variant") as any) ?? "secondary";
   }
   set variant(
-    v: "primary" | "secondary" | "branded" | "tertiary" | "destructive",
+    v: "default" | "branded" | "gradient" | "destructive" | "success" | "minimal"| "access"| "borderless",
   ) {
     this.setAttribute("variant", v ?? "secondary");
   }
@@ -51,10 +55,10 @@ export class PktsButton extends SlottedComponent implements PktsButtonProps {
     this.setAttribute("type", v);
   }
 
-  get size(): "medium" | "xxlarge" {
+  get size(): "xsmall" | "small" | "medium" | "xxlarge" {
     return (this.getAttribute("size") as any) ?? "medium";
   }
-  set size(v: "medium" | "xxlarge") {
+  set size(v: "xsmall" | "small" | "medium" | "xxlarge") {
     this.setAttribute("size", v);
   }
 
