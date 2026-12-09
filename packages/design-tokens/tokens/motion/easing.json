@@ -1,0 +1,12 @@
+{
+  "motion": {
+    "ease-in": { "value": "cubic-bezier(0.4, 0, 1, 1)" },
+    "ease-out": { "value": "cubic-bezier(0, 0, 0.2, 1)" },
+    "ease-in-out": { "value": "cubic-bezier(0.4, 0, 0.2, 1)" },
+    "decelerate": { "value": "cubic-bezier(0.05, 0.7, 0.1, 1)" },
+    "accelerate": { "value": "cubic-bezier(0.3, 0, 0.8, 0.15)" },
+    "emphasized": { "value": "cubic-bezier(0.2, 0, 0, 1)" },
+    "linear": { "value": "cubic-bezier(0, 0, 1, 1)" },
+    "spring": { "value": "cubic-bezier(0.5, 1.5, 0.5, 1)" }
+  }
+}
