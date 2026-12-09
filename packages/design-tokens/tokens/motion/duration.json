@@ -1,8 +1,8 @@
 {
   "time": {
     "duration": {
-      "short": { "value": "100", "type": "ms" },
-      "quick": { "value": "250", "type": "ms" },
+      "quick": { "value": "100", "type": "ms" },
+      "short": { "value": "250", "type": "ms" },
       "medium": { "value": "300", "type": "ms" },
       "long": { "value": "600", "type": "ms" }
     }
