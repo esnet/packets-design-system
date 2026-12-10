@@ -44,8 +44,9 @@ export class PktsAccordion extends SlottedComponent {
   private _openBtnEl!: HTMLButtonElement;
   private _iconButtonEl!: HTMLElement;
   private _iconEl!: HTMLElement;
+  private _bodyEl!: HTMLDivElement;
   private _contentEl!: HTMLDivElement;
-  private _footerEl?: HTMLDivElement;
+  private _footerEl?: HTMLElement;
 
   attributeChangedCallback(
     _name: string,
@@ -66,17 +67,21 @@ export class PktsAccordion extends SlottedComponent {
             <pkts-icon name="chevron-right"></pkts-icon>
           </pkts-icon-button>
 
-          <button
-            type="button"
-            class="pkts-accordion-open-btn"
-            aria-expanded="false"
-          >
-            <span class="pkts-accordion-header-label"></span>
-          </button>
+          <h5 class="pkts-accordion-heading">
+            <button
+              type="button"
+              class="pkts-accordion-open-btn"
+              aria-expanded="false"
+            >
+              <span class="pkts-accordion-header-label"></span>
+            </button>
+          </h5>
         </div>
 
-        <div class="pkts-accordion-content">
-          <slot></slot>
+        <div class="pkts-accordion-body">
+          <div class="pkts-accordion-content">
+            <slot></slot>
+          </div>
         </div>
       </div>
     `;
@@ -87,6 +92,7 @@ export class PktsAccordion extends SlottedComponent {
       ".pkts-accordion-chevron-button",
     )!;
     this._iconEl = this._iconButtonEl.querySelector("pkts-icon")!;
+    this._bodyEl = this.querySelector(".pkts-accordion-body")!;
     this._contentEl = this.querySelector(".pkts-accordion-content")!;
 
     const toggle = () => {
@@ -97,6 +103,11 @@ export class PktsAccordion extends SlottedComponent {
     this._iconButtonEl.addEventListener("click", toggle);
 
     this.render();
+
+    // Set initial height before first paint — no transition fires
+    this._bodyEl.style.height = this.open
+      ? `${this._bodyEl.scrollHeight}px`
+      : "0px";
   }
 
   protected render(): void {
@@ -110,6 +121,10 @@ export class PktsAccordion extends SlottedComponent {
       "pkts-inline",
       this.variant === "inline",
     );
+    this._contentEl.classList.toggle(
+      "comfortable",
+      this.variant === "branded",
+    );
 
     const labelEl = this._openBtnEl.querySelector(
       ".pkts-accordion-header-label",
@@ -117,10 +132,7 @@ export class PktsAccordion extends SlottedComponent {
 
     if (labelEl) labelEl.textContent = this.header;
 
-    this._iconEl.setAttribute(
-      "name",
-      this.open ? "chevron-down" : "chevron-right",
-    );
+    this._wrapperEl.classList.toggle("pkts-open", this.open);
 
     this._openBtnEl.setAttribute(
       "aria-expanded",
@@ -132,11 +144,16 @@ export class PktsAccordion extends SlottedComponent {
       `${this.open ? "Collapse" : "Expand"} ${this.header}`,
     );
 
-    this._contentEl.classList.toggle("pkts-hidden", !this.open);
+    // Animate height — only after _renderInitial has set the initial height
+    if (this._bodyEl?.style.height !== "") {
+      this._bodyEl.style.height = this.open
+        ? `${this._bodyEl.scrollHeight}px`
+        : "0px";
+    }
 
     if (this.footer && this.variant !== "inline") {
       if (!this._footerEl) {
-        this._footerEl = document.createElement("div");
+        this._footerEl = document.createElement("footer");
         this._footerEl.className = "pkts-accordion-footer";
         this._footerEl.innerHTML = "<span></span>";
         this._wrapperEl.appendChild(this._footerEl);
