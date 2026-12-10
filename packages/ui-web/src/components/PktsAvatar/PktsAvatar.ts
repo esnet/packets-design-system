@@ -1,6 +1,5 @@
 import { PktsAvatarProps } from "./PktsAvatar.types";
 
-const _DEFAULT_COLOR = "grape";
 
 class PktsAvatarElement extends HTMLElement implements PktsAvatarProps {
   static tagName = "pkts-avatar";
@@ -79,7 +78,7 @@ class PktsAvatarElement extends HTMLElement implements PktsAvatarProps {
 
   protected containerEl!: HTMLDivElement;
   protected imgEl?: HTMLImageElement;
-  protected labelEl?: HTMLSpanElement;
+  protected labelEl?: HTMLHeadingElement;
   private _error: boolean = false;
   constructor() {
     super();
@@ -120,15 +119,18 @@ class PktsAvatarElement extends HTMLElement implements PktsAvatarProps {
     const hasImageSrc = !!this.src || !!this.srcset;
     const size = this.size;
     const hoverable = this.hoverable;
-    const bgColor = this.getAttribute("variant") || _DEFAULT_COLOR;
+    const bgColor = this.getAttribute("variant");
 
     // Update container classes
     this.containerEl.className = [
       "pkts-avatar",
       `pkts-${size}`,
+      size === "small" && "compact",
+      (size === "medium" || !size) && "default",
+      size === "large" && "comfortable",
       this._error && "broken-image",
       hoverable && "hoverable",
-      `pkts-${bgColor}`,
+      bgColor && `pkts-${bgColor}`,
     ]
       .filter(Boolean)
       .join(" ");
@@ -143,8 +145,9 @@ class PktsAvatarElement extends HTMLElement implements PktsAvatarProps {
       this.imgEl = this.containerEl.querySelector("img")!;
       this.imgEl.addEventListener("error", this._onImageError);
     } else {
-      this.containerEl.innerHTML = `<span>${fallbackLabel}</span>`;
-      this.labelEl = this.containerEl.querySelector("span")!;
+      const tag = this.size === "large" ? "h4" : this.size === "small" ? "h6" : "h5";
+      this.containerEl.innerHTML = `<${tag}>${fallbackLabel}</${tag}>`;
+      this.labelEl = this.containerEl.querySelector(tag)!;
     }
   }
 

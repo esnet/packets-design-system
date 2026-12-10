@@ -2,8 +2,6 @@ import * as React from "react";
 import { PktsAvatarProps } from "./PktsAvatar.types";
 import clsx from "clsx";
 
-const _colorOptions = ["grape", "lime", "berry", "orange"];
-
 /**
  * ESAvatar Component
  *
@@ -24,13 +22,6 @@ const PktsAvatar: React.FC<PktsAvatarProps> = ({
   ...props
 }) => {
   const [error, setError] = React.useState(false);
-  const computedBackgroundColor = React.useMemo(() => {
-    if (variant) {
-      return variant;
-    }
-
-    return _colorOptions[Math.floor(_colorOptions?.length * Math.random())];
-  }, [variant]);
 
   const hasImageSrc = !!src || !!srcSet;
 
@@ -53,16 +44,23 @@ const PktsAvatar: React.FC<PktsAvatarProps> = ({
       className={clsx(
         "pkts-avatar",
         `pkts-${size}`,
+        size === "small" && "compact",
+        (size === "medium" || !size) && "default",
+        size === "large" && "comfortable",
         error && "broken-image",
         hoverable && "hoverable",
-        `pkts-${computedBackgroundColor}`,
+        variant && `pkts-${variant}`,
         className,
       )}
     >
       {hasImageSrc && (
         <img alt={alt} src={src} srcSet={srcSet} onError={onError} {...props} />
       )}
-      {(!hasImageSrc || !!error) && <span>{fallbackLabel}</span>}
+      {(!hasImageSrc || !!error) && (
+        size === "large" ? <h4>{fallbackLabel}</h4>
+        : size === "small" ? <h6>{fallbackLabel}</h6>
+        : <h5>{fallbackLabel}</h5>
+      )}
     </div>
   );
 };

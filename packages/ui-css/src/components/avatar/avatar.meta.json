@@ -10,7 +10,7 @@
     "ui-web",
     "ui-react"
   ],
-  "markup": "<div class=\"pkts-avatar\"></div>",
+  "markup": "<div class=\"pkts-avatar pkts-medium default\">\n  <!-- fallback label: h6 for small, h5 for medium, h4 for large -->\n  <h5>JL</h5>\n</div>",
   "demo": {
     "props": {
       "size": "medium",

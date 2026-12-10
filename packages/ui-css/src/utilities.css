@@ -335,37 +335,6 @@ a.pkts-icon-button.pkts-square {
 }
 
 /* ============================================
-   SIZE VARIANTS - Avatar
-   ============================================ */
-
-.pkts-avatar.pkts-small {
-  --size: var(--pkts-size-spacing-large, 32px);
-  --label-font: var(
-    --pkts-typography-label-1-sans-font,
-    400 12px/120% var(--pkts-font-family-body-sans)
-  );
-  --border-radius: 10px;
-}
-
-.pkts-avatar.pkts-medium {
-  --size: var(--pkts-size-spacing-xlarge, 40px);
-  --label-font: var(
-    --pkts-typography-header-5-sans-font,
-    600 20px/140% var(--pkts-font-family-header-sans)
-  );
-  --border-radius: 14px;
-}
-
-.pkts-avatar.pkts-large {
-  --size: var(--pkts-size-spacing-xxlarge, 64px);
-  --label-font: var(
-    --pkts-typography-header-4-sans-font,
-    500 24px/140% var(--pkts-font-family-header-sans)
-  );
-  --border-radius: var(--pkts-size-radius-xxlarge, 18px);
-}
-
-/* ============================================
    STATE VARIANTS - Inputs
    ============================================ */
 
