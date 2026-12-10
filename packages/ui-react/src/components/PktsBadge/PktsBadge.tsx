@@ -19,7 +19,7 @@ const PktsBadge: React.FC<PktsBadgeProps> = ({
         className,
       )}
     >
-      {children}
+      <span className="label label-semibold">{children}</span>
     </span>
   );
 };

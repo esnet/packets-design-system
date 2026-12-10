@@ -45,8 +45,8 @@ export class PktsBadge extends SlottedComponent implements PktsBadgeProps {
   }
 
   protected _renderInitial(): void {
-    this.innerHTML = `<span class="pkts-badge"><slot></slot></span>`;
-    this.containerEl = this.querySelector("span")!;
+    this.innerHTML = `<span class="pkts-badge"><span class="label label-semibold"><slot></slot></span></span>`;
+    this.containerEl = this.querySelector(".pkts-badge")!;
   }
 
   protected render(): void {
