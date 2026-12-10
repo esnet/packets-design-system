@@ -68,7 +68,7 @@ export class PktsAlert extends SlottedComponent implements PktsAlertProps {
     this.innerHTML = `
             <div class="pkts-alert">
                 <aside class="icon">
-                    <${PktsIcon.tagName} name="${iconName}"></${PktsIcon.tagName}>
+                    <${PktsIcon.tagName} name="${iconName}" size="standalone"></${PktsIcon.tagName}>
                 </aside>
                 <div class="content">
                     <h5 class="title">${this.title}</h5>

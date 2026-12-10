@@ -2,9 +2,16 @@ import * as React from "react";
 import { PktsAlertProps } from "./PktsAlert.types";
 
 import { clsx } from "clsx";
-import { getAlertIconByType } from "./PktsAlert.utils";
 import { X } from "lucide-react";
 import PktsIconButton from "../PktsIconButton";
+import { PktsIcon } from "../PktsIcon";
+
+const VARIANT_ICON: Record<string, string> = {
+  info: "info",
+  success: "circle-check",
+  warning: "triangle-alert",
+  error: "circle-x",
+};
 
 /**
  * ESAlert Component
@@ -20,13 +27,11 @@ const PktsAlert: React.FC<PktsAlertProps> = ({
   children,
   onClickClose,
 }) => {
-  const icon = React.useMemo(() => {
-    return getAlertIconByType(variant);
-  }, [variant]);
-
   return (
     <div className={clsx("pkts-alert", `pkts-${variant}`)}>
-      <aside className="icon">{icon}</aside>
+      <aside className="icon">
+        <PktsIcon name={VARIANT_ICON[variant] ?? "info"} size="standalone" />
+      </aside>
       <div className="content">
         <h5 className="title">{title}</h5>
         {children}

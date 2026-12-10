@@ -21,6 +21,7 @@
     },
     "size": {
       "options": {
+        "badge": "badge",
         "inline": "inline",
         "control": "control",
         "standalone": "standalone",

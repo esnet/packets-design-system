@@ -1,4 +1,4 @@
-export type PktsIconSize = "large" | "standalone" | "control" | "inline";
+export type PktsIconSize = "large" | "standalone" | "control" | "inline" | "badge";
 
 export interface PktsIconProps extends Partial<HTMLOrSVGElement> {
   /** @pkts-icon-name */
