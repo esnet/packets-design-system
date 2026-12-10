@@ -15,6 +15,8 @@ export function PktsAccordion({
 }: PktsAccordionProps) {
   const [open, setOpen] = useState(_open ?? true);
   const bodyRef = useRef<HTMLDivElement>(null);
+  const openRef = useRef(open);
+  openRef.current = open;
 
   // Keep internal state in sync if the parent changes the 'open' prop
   useEffect(() => {
@@ -23,19 +25,38 @@ export function PktsAccordion({
     }
   }, [_open]);
 
+  const contentHeight = () => {
+    const content = bodyRef.current?.firstElementChild as HTMLElement | null;
+    return content ? content.offsetHeight : 0;
+  };
+
   // Set initial height before first paint — no transition fires
   useLayoutEffect(() => {
     const body = bodyRef.current;
     if (!body) return;
-    body.style.height = open ? `${body.scrollHeight}px` : "0px";
+    body.style.height = open ? `${contentHeight()}px` : "0px";
   }, []);
 
   // Animate on every open/close toggle
   useEffect(() => {
     const body = bodyRef.current;
     if (!body) return;
-    body.style.height = open ? `${body.scrollHeight}px` : "0px";
+    body.style.height = open ? `${contentHeight()}px` : "0px";
   }, [open]);
+
+  // Auto-adjust height when content resizes while open
+  useEffect(() => {
+    const body = bodyRef.current;
+    const content = body?.firstElementChild as HTMLElement | null;
+    if (!body || !content) return;
+    const observer = new ResizeObserver(() => {
+      if (openRef.current) {
+        body.style.height = `${content.offsetHeight}px`;
+      }
+    });
+    observer.observe(content);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <div

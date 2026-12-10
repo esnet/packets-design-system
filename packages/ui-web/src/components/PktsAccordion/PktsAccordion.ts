@@ -40,6 +40,7 @@ export class PktsAccordion extends SlottedComponent {
     this.toggleAttribute("open", value);
   }
 
+  private _resizeObserver?: ResizeObserver;
   private _wrapperEl!: HTMLDivElement;
   private _openBtnEl!: HTMLButtonElement;
   private _iconButtonEl!: HTMLElement;
@@ -106,8 +107,20 @@ export class PktsAccordion extends SlottedComponent {
 
     // Set initial height before first paint — no transition fires
     this._bodyEl.style.height = this.open
-      ? `${this._bodyEl.scrollHeight}px`
+      ? `${this._contentEl.offsetHeight}px`
       : "0px";
+
+    // Auto-adjust height when content resizes while open
+    this._resizeObserver = new ResizeObserver(() => {
+      if (this.open) {
+        this._bodyEl.style.height = `${this._contentEl.offsetHeight}px`;
+      }
+    });
+    this._resizeObserver.observe(this._contentEl);
+  }
+
+  disconnectedCallback() {
+    this._resizeObserver?.disconnect();
   }
 
   protected render(): void {
@@ -147,7 +160,7 @@ export class PktsAccordion extends SlottedComponent {
     // Animate height — only after _renderInitial has set the initial height
     if (this._bodyEl?.style.height !== "") {
       this._bodyEl.style.height = this.open
-        ? `${this._bodyEl.scrollHeight}px`
+        ? `${this._contentEl.offsetHeight}px`
         : "0px";
     }
 
