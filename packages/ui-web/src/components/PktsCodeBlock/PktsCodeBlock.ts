@@ -1,4 +1,6 @@
 import { PktsCodeBlockProps } from "./PktsCodeBlock.types";
+import { PktsChip } from "../PktsChip/PktsChip";
+import { PktsCopyToClipboard } from "../PktsCopyToClipboard/PktsCopyToClipboard";
 
 function dedent(raw: string): string {
   if (!/^[ \t]*\r?\n/.test(raw)) return raw.trim();
@@ -54,7 +56,7 @@ export class PktsCodeBlock extends HTMLElement implements PktsCodeBlockProps {
 
   private initialized = false;
   private source = "";
-  private copyTimer?: number;
+  private readonly codeId = `pkts-code-${Math.random().toString(36).slice(2, 9)}`;
 
   connectedCallback(): void {
     if (this.initialized) return;
@@ -67,10 +69,6 @@ export class PktsCodeBlock extends HTMLElement implements PktsCodeBlockProps {
     }
 
     this.initialize();
-  }
-
-  disconnectedCallback(): void {
-    window.clearTimeout(this.copyTimer);
   }
 
   attributeChangedCallback(
@@ -110,6 +108,7 @@ export class PktsCodeBlock extends HTMLElement implements PktsCodeBlockProps {
 
     figure.appendChild(this.createHeader());
 
+    code.id = this.codeId;
     code.textContent = this.displayText;
     pre.appendChild(code);
     figure.appendChild(pre);
@@ -121,8 +120,9 @@ export class PktsCodeBlock extends HTMLElement implements PktsCodeBlockProps {
     const header = document.createElement("div");
     header.className = "pkts-code-block-top";
 
-    const badge = document.createElement("span");
-    badge.className = "pkts-code-block-lang-chip";
+    const badge = document.createElement(PktsChip.tagName);
+    badge.classList.add("pkts-code-block-lang-chip");
+    badge.setAttribute("rounded", "");
     badge.textContent = this.language;
     header.appendChild(badge);
 
@@ -131,35 +131,11 @@ export class PktsCodeBlock extends HTMLElement implements PktsCodeBlockProps {
     return header;
   }
 
-  private createCopyButton(): HTMLButtonElement {
-    const button = document.createElement("button");
-    const icon = document.createElement("pkts-icon");
-
-    button.type = "button";
-    button.setAttribute("aria-label", "Copy code");
-
-    icon.setAttribute("name", "copy");
-    icon.setAttribute("aria-hidden", "true");
-    button.appendChild(icon);
-
-    button.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(this.displayText);
-      } catch {
-        return; // clipboard blocked (insecure context or permissions)
-      }
-
-      icon.setAttribute("name", "check");
-      button.setAttribute("aria-label", "Copied");
-
-      window.clearTimeout(this.copyTimer);
-      this.copyTimer = window.setTimeout(() => {
-        icon.setAttribute("name", "copy");
-        button.setAttribute("aria-label", "Copy code");
-      }, 1000);
-    });
-
-    return button;
+  private createCopyButton(): HTMLElement {
+    const copyBtn = document.createElement(PktsCopyToClipboard.tagName);
+    copyBtn.setAttribute("target-id", this.codeId);
+    copyBtn.setAttribute("variant", "simple");
+    return copyBtn;
   }
 }
 

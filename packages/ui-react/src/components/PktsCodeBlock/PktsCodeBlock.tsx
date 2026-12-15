@@ -1,7 +1,8 @@
-import React, { useState } from "react";
+import React, { useId } from "react";
 import clsx from "clsx";
-import { Check, Copy } from "lucide-react";
 import type { PktsCodeBlockProps } from "./PktsCodeBlock.types";
+import { PktsChip } from "../PktsChip/PktsChip";
+import { PktsCopyToClipboard } from "../PktsCopyToClipboard";
 
 /**
  * ESCodeBlock Component
@@ -22,26 +23,21 @@ export function PktsCodeBlock({
   className,
   ...props
 }: PktsCodeBlockProps) {
-  const [copied, setCopied] = useState(false);
-  const _onCopy = onClickCopy
-    ? () => onClickCopy(children)
-    : async () => {
-        await navigator.clipboard.writeText(children);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 1000);
-      };
+  const codeId = useId();
 
   return (
     <pre className={clsx("pkts-code-block", { comment }, className)} {...props}>
       <div className="pkts-code-block-top">
-        <span className="pkts-code-block-lang-chip">{language}</span>
+        <PktsChip className="pkts-code-block-lang-chip" rounded>{language}</PktsChip>
         {copyable && (
-          <button onClick={() => _onCopy()}>
-            {copied ? <Check /> : <Copy />}
-          </button>
+          <PktsCopyToClipboard
+            targetId={codeId}
+            variant="simple"
+            onCopy={onClickCopy ? () => onClickCopy(children) : undefined}
+          />
         )}
       </div>
-      <code>{children}</code>
+      <code id={codeId}>{children}</code>
     </pre>
   );
 }
