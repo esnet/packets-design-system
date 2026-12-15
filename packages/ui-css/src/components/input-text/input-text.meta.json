@@ -10,8 +10,21 @@
     "ui-web",
     "ui-react"
   ],
-  "markup": "<div class=\"pkts-input-text\"><input type=\"text\" placeholder=\"Text\"></div>",
+  "markup": "<div class=\"pkts-input-text\"><input type=\"text\" placeholder=\"{placeholder}\"></div>",
+  "demo": {
+    "props": {
+      "placeholder": "Enter text…"
+    }
+  },
   "props": {
+    "placeholder": {
+      "type": "string",
+      "description": "Hint text shown inside the input when it has no value."
+    },
+    "value": {
+      "type": "string",
+      "description": "Current value of the input."
+    },
     "variant": {
       "options": [
         "default",
