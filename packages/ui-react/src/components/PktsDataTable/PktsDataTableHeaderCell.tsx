@@ -32,10 +32,10 @@ const PktsDataTableHeaderCell: FC<PktsDataTableHeaderCellProps> = ({
 
   return (
     <th className={className || ""} style={style} {...other}>
-      <div onClick={labelClick} className="labelWrapper">
+      <label onClick={labelClick as any} className="label label-large label-semibold">
         {children}
         {sort && <PktsDataTableSortIcon sortDirection={sort} />}
-      </div>
+      </label>
     </th>
   );
 };

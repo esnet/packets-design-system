@@ -1,5 +1,5 @@
 import React from "react";
-import { ArrowDownWideNarrowIcon, ArrowUpNarrowWideIcon, ChevronsUpDownIcon } from "lucide-react";
+import { PktsIcon } from "../PktsIcon/PktsIcon";
 
 /**
  * Get Icon
@@ -12,10 +12,10 @@ import { ArrowDownWideNarrowIcon, ArrowUpNarrowWideIcon, ChevronsUpDownIcon } fr
 export const getSortIcon = (type: string) => {
   switch (type) {
     case "ASC":
-      return <ArrowDownWideNarrowIcon size={16} />;
+      return <PktsIcon name="arrow-down-wide-narrow" size="control" />;
     case "DESC":
-      return <ArrowUpNarrowWideIcon size={16} />;
+      return <PktsIcon name="arrow-up-narrow-wide" size="control" />;
     default:
-      return <ChevronsUpDownIcon size={16} />;
+      return <PktsIcon name="chevrons-up-down" size="control" />;
   }
 };

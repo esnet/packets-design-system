@@ -4,11 +4,12 @@ export class PktsDataTable extends HTMLElement implements PktsDataTableProps {
   static tagName = "pkts-data-table";
 
   static get observedAttributes() {
-    return ["columns", "data", "sortable", "variant"];
+    return ["columns", "data", "footer", "sortable", "variant"];
   }
 
   private _columns?: ColumnDefinition[];
   private _data?: Record<string, unknown>[];
+  private _footer?: Record<string, unknown>[];
   private _variant?: PktsDataTableVariant;
   private sortState: Record<string, SortDirection> = {};
 
@@ -33,6 +34,18 @@ export class PktsDataTable extends HTMLElement implements PktsDataTableProps {
       this.setAttribute("data", JSON.stringify(v));
     } else {
       this.removeAttribute("data");
+    }
+  }
+
+  get footer(): Record<string, unknown>[] | undefined {
+    return this._footer;
+  }
+  set footer(v: Record<string, unknown>[] | undefined) {
+    this._footer = v;
+    if (v) {
+      this.setAttribute("footer", JSON.stringify(v));
+    } else {
+      this.removeAttribute("footer");
     }
   }
 
@@ -85,6 +98,14 @@ export class PktsDataTable extends HTMLElement implements PktsDataTableProps {
         } catch (e) {
           console.error("Failed to parse data JSON:", e);
         }
+      } else if (name === "footer" && newVal) {
+        try {
+          this._footer = JSON.parse(newVal);
+        } catch (e) {
+          console.error("Failed to parse footer JSON:", e);
+        }
+      } else if (name === "footer" && !newVal) {
+        this._footer = undefined;
       } else if (name === "variant") {
         this._variant = (newVal as PktsDataTableVariant) || undefined;
       }
@@ -138,15 +159,12 @@ export class PktsDataTable extends HTMLElement implements PktsDataTableProps {
 
   private _renderSortIcon(direction: SortDirection): string {
     if (direction === "ASC") {
-      // ArrowDownWideNarrowIcon
-      return `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="M11 4h4"/><path d="M11 8h7"/><path d="M11 12h10"/></svg>`;
+      return `<pkts-icon name="arrow-down-wide-narrow" size="control"></pkts-icon>`;
     }
     if (direction === "DESC") {
-      // ArrowUpNarrowWideIcon
-      return `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/><path d="M11 12h4"/><path d="M11 16h7"/><path d="M11 20h10"/></svg>`;
+      return `<pkts-icon name="arrow-up-narrow-wide" size="control"></pkts-icon>`;
     }
-    // NONE — ChevronsUpDown: indicates the column is sortable but unsorted
-    return `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>`;
+    return `<pkts-icon name="chevrons-up-down" size="control"></pkts-icon>`;
   }
 
   private _variantClass(): string {
@@ -172,10 +190,10 @@ export class PktsDataTable extends HTMLElement implements PktsDataTableProps {
 
         return `
           <th ${widthAttr}>
-            <div class="labelWrapper" ${isSortable ? `data-sort-key="${col.key}"` : ""} ${isSortable ? `style="cursor: pointer;"` : ""}>
+            <label class="label label-large label-semibold" ${isSortable ? `data-sort-key="${col.key}"` : ""} ${isSortable ? `style="cursor: pointer;"` : ""}>
               ${col.label}
               ${isSortable ? `<span class="pkts-data-table-sort-icon">${this._renderSortIcon(sortDirection)}</span>` : ""}
-            </div>
+            </label>
           </th>
         `;
       })
@@ -192,6 +210,17 @@ export class PktsDataTable extends HTMLElement implements PktsDataTableProps {
       })
       .join("");
 
+    const footerRows = this._footer
+      ? this._footer
+          .map((row) => {
+            const cells = this._columns!.map((col) => {
+              return `<td data-parent="${col.label}">${row[col.key] ?? ""}</td>`;
+            }).join("");
+            return `<tr>${cells}</tr>`;
+          })
+          .join("")
+      : "";
+
     this.innerHTML = `
       <table class="pkts-data-table${this._variantClass()}">
         <thead>
@@ -200,6 +229,7 @@ export class PktsDataTable extends HTMLElement implements PktsDataTableProps {
         <tbody>
           ${rows}
         </tbody>
+        ${footerRows ? `<tfoot>${footerRows}</tfoot>` : ""}
       </table>
     `;
 

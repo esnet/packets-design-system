@@ -12,6 +12,7 @@ export type SortDirection = "ASC" | "DESC" | "NONE";
 export interface PktsDataTableProps {
   columns?: ColumnDefinition[];
   data?: Record<string, unknown>[];
+  footer?: Record<string, unknown>[];
   sortable?: boolean;
   variant?: PktsDataTableVariant;
 }
