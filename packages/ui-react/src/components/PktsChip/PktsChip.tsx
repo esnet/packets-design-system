@@ -1,13 +1,13 @@
 import * as React from "react";
 import clsx from "clsx";
 import { PktsChipProps } from "./PktsChip.types";
-import { X } from "lucide-react";
+import PktsIconButton from "../PktsIconButton/PktsIconButton";
+import { PktsIcon } from "../PktsIcon/PktsIcon";
 
 /**
- * Chip component, built on top of an HTML button element with hover and focus stylings.
+ * Chip component, built on top of an HTML span element.
  * The chip can have an optional onClick handler, but is not required to be interactive.
- * If an onDelete prop handler is provided, an X icon will be appended to the right of the label text,
- * and onClick will trigger the onDelete callback.
+ * If an onDelete prop handler is provided, an X icon button will be appended to the right of the label text.
  *
  * @param {PktsChipProps} props
  * @returns {React.ReactElement}
@@ -23,8 +23,9 @@ export function PktsChip({
   className,
   ...props
 }: PktsChipProps) {
+  const isInteractive = interactable || !!onDelete;
   return (
-    <button
+    <span
       {...props}
       className={clsx(
         "pkts-chip",
@@ -35,14 +36,19 @@ export function PktsChip({
         (append || onDelete) && "pkts-append",
         className,
       )}
-      type="button"
+      role={isInteractive ? "button" : undefined}
+      tabIndex={isInteractive ? 0 : undefined}
       onClick={onDelete || props.onClick}
     >
       {prepend}
       <span>{children}</span>
       {append}
-      {onDelete && <X className="delete-icon" />}
-    </button>
+      {onDelete && (
+        <PktsIconButton variant="simple" size="small" className="delete-icon">
+          <PktsIcon name="x" />
+        </PktsIconButton>
+      )}
+    </span>
   );
 }
 

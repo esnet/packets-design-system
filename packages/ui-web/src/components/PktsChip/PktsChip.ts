@@ -1,6 +1,6 @@
 import { SlottedComponent } from "../../lib/SlottedComponent";
 import { PktsChipProps } from "./PktsChip.types";
-import { PktsIcon } from "../PktsIcon/PktsIcon";
+import { PktsIconButton } from "../PktsIconButton/PktsIconButton";
 
 export class PktsChip extends SlottedComponent implements PktsChipProps {
   static tagName = "pkts-chip";
@@ -44,7 +44,7 @@ export class PktsChip extends SlottedComponent implements PktsChipProps {
     v ? this.setAttribute("deletable", "") : this.removeAttribute("deletable");
   }
 
-  private buttonEl!: HTMLButtonElement;
+  private chipEl!: HTMLSpanElement;
   private deleteIconEl?: HTMLElement;
   onDelete?: () => void;
 
@@ -58,7 +58,7 @@ export class PktsChip extends SlottedComponent implements PktsChipProps {
   }
 
   disconnectedCallback(): void {
-    this.buttonEl?.removeEventListener("click", this._handleClick);
+    this.chipEl?.removeEventListener("click", this._handleClick);
   }
 
   attributeChangedCallback(
@@ -71,12 +71,12 @@ export class PktsChip extends SlottedComponent implements PktsChipProps {
 
   protected _renderInitial(): void {
     this.innerHTML = `
-      <button type="button" class="pkts-chip">
+      <span class="pkts-chip">
         <slot></slot>
-      </button>
+      </span>
     `;
 
-    this.buttonEl = this.querySelector("button")!;
+    this.chipEl = this.querySelector("span")!;
 
     if (this.deletable || this.onDelete) {
       this._addDeleteIcon();
@@ -87,12 +87,14 @@ export class PktsChip extends SlottedComponent implements PktsChipProps {
 
   private _addDeleteIcon(): void {
     if (!this.deleteIconEl) {
-      this.deleteIconEl = document.createElement(PktsIcon.tagName);
-      if (this.deleteIconEl) {
-        this.deleteIconEl.setAttribute("name", "X");
-        this.deleteIconEl.classList.add("delete-icon");
-        this.buttonEl.appendChild(this.deleteIconEl);
-      }
+      this.deleteIconEl = document.createElement(PktsIconButton.tagName);
+      this.deleteIconEl.setAttribute("variant", "simple");
+      this.deleteIconEl.setAttribute("size", "small");
+      this.deleteIconEl.classList.add("delete-icon");
+      const icon = document.createElement("pkts-icon");
+      icon.setAttribute("name", "x");
+      this.deleteIconEl.appendChild(icon);
+      this.chipEl.appendChild(this.deleteIconEl);
     }
   }
 
@@ -104,8 +106,8 @@ export class PktsChip extends SlottedComponent implements PktsChipProps {
   }
 
   private _attachEventListeners(): void {
-    if (this.buttonEl) {
-      this.buttonEl.addEventListener("click", this._handleClick);
+    if (this.chipEl) {
+      this.chipEl.addEventListener("click", this._handleClick);
     }
   }
 
@@ -115,12 +117,10 @@ export class PktsChip extends SlottedComponent implements PktsChipProps {
       return;
     }
     if (this.deletable || this.onDelete) {
-      // Dispatch custom event for addEventListener pattern
       this.dispatchEvent(
         new CustomEvent("delete", { bubbles: true, cancelable: true }),
       );
 
-      // Call onDelete if set (for direct property assignment pattern)
       if (this.onDelete) {
         this.onDelete();
       } else {
@@ -130,31 +130,32 @@ export class PktsChip extends SlottedComponent implements PktsChipProps {
   };
 
   protected render(): void {
-    if (!this.buttonEl) return;
+    if (!this.chipEl) return;
 
-    // Build class list
     const classes = ["pkts-chip"];
 
-    if (this.variant === "outlined") {
-      classes.push("pkts-outlined");
-    }
+    if (this.variant === "outlined") classes.push("pkts-outlined");
+    if (this.rounded) classes.push("pkts-rounded");
+    if (this.interactable) classes.push("pkts-interactable");
+    if (this.disabled) classes.push("pkts-disabled");
 
-    if (this.rounded) {
-      classes.push("pkts-rounded");
-    }
-
-    if (this.interactable) {
-      classes.push("pkts-interactable");
-    }
+    this.chipEl.className = classes.join(" ");
 
     if (this.disabled) {
-      classes.push("pkts-disabled");
+      this.chipEl.setAttribute("aria-disabled", "true");
+    } else {
+      this.chipEl.removeAttribute("aria-disabled");
     }
 
-    this.buttonEl.className = classes.join(" ");
-    this.buttonEl.disabled = this.disabled;
+    const isInteractive = this.interactable || this.deletable || !!this.onDelete;
+    if (isInteractive) {
+      this.chipEl.setAttribute("role", "button");
+      this.chipEl.setAttribute("tabindex", "0");
+    } else {
+      this.chipEl.removeAttribute("role");
+      this.chipEl.removeAttribute("tabindex");
+    }
 
-    // Handle delete icon
     if (this.deletable || this.onDelete) {
       this._addDeleteIcon();
     } else {
