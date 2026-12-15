@@ -11,10 +11,11 @@
   ],
   "demo": {
     "props": {
-      "variant": "default"
+      "variant": "default",
+      "size": "medium"
     },
     "slots": {
-      "code": {
+      "default": {
         "type": "icon",
         "name": "star"
       }
@@ -35,8 +36,8 @@
     "size": {
       "options": {
         "small": "pkts-small",
-        "medium": "pkts-medium",
-        "xxlarge": "pkts-xxlarge"
+        "medium": null,
+        "large": "pkts-large"
       }
     },
     "disabled": {
