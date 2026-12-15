@@ -1,0 +1,17 @@
+:root .packets {
+  --pkts-shadow-active:
+    0 0 0 1.5px var(--pkts-color-actions-branded-rest),
+    0 0 8px 2px color-mix(in srgb, var(--pkts-color-actions-branded-rest) 25%, transparent);
+
+  --pkts-shadow-error:
+    0 0 0 1.5px var(--pkts-color-error),
+    0 0 8px 2px color-mix(in srgb, var(--pkts-color-error) 25%, transparent);
+
+  --pkts-shadow-warning:
+    0 0 0 1.5px var(--pkts-color-warning),
+    0 0 8px 2px color-mix(in srgb, var(--pkts-color-warning) 25%, transparent);
+
+  --pkts-shadow-success:
+    0 0 0 1.5px var(--pkts-color-success),
+    0 0 8px 2px color-mix(in srgb, var(--pkts-color-success) 25%, transparent);
+}
