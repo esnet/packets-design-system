@@ -21,9 +21,9 @@
     },
     "size": {
       "options": {
+        "control": "control",
         "badge": "badge",
         "inline": "inline",
-        "control": "control",
         "standalone": "standalone",
         "large": "large"
       }
