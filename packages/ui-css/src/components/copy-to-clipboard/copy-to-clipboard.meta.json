@@ -1,0 +1,63 @@
+{
+  "id": "copy-to-clipboard",
+  "category": [
+    "Controls",
+    "Button Control"
+  ],
+  "packages": [
+    "ui-web",
+    "ui-react"
+  ],
+  "demo": {
+    "props": {
+      "targetId": "page-overview",
+      "variant": "borderless",
+      "size": "medium"
+    }
+  },
+  "props": {
+    "targetId": {
+      "type": "string",
+      "required": true
+    },
+    "variant": {
+      "options": {
+        "default": null,
+        "branded": "pkts-branded",
+        "fancy": "pkts-fancy",
+        "destructive": "pkts-destructive",
+        "borderless": "pkts-borderless",
+        "minimal": "pkts-minimal",
+        "simple": "pkts-simple"
+      }
+    },
+    "size": {
+      "options": {
+        "small": "pkts-small",
+        "medium": null,
+        "large": "pkts-large"
+      }
+    },
+    "disabled": {
+      "type": "boolean",
+      "css": {
+        "attribute": "disabled"
+      }
+    }
+  },
+  "overview": "An icon button that reads the text content of a target element by ID and copies it to the clipboard. Built on top of PktsIconButton, it displays a copy icon at rest and briefly switches to a check icon on a successful write. Use this component anywhere clipboard-write functionality is needed without coupling copy logic to the host component.",
+  "bestPractices": {
+    "whenToUse": [
+      "When a reusable copy-to-clipboard action is needed alongside any block of content",
+      "When decoupling clipboard logic from the content block is preferred over embedding a raw button"
+    ],
+    "do": [
+      "Provide a stable, unique targetId that matches the id of the element whose text should be copied",
+      "Use the borderless or minimal variant when placing inside compact layouts such as code blocks or cards"
+    ],
+    "dont": [
+      "Don't use this component in a non-secure context (HTTP) — the Clipboard API requires HTTPS",
+      "Don't set targetId to an element that contains HTML you do not want exposed, as textContent strips tags"
+    ]
+  }
+}
