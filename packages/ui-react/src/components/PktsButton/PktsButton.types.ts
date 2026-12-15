@@ -10,7 +10,7 @@ type PktsButtonVariantType =
   | "accent"
   | "borderless";
 
-type PktsButtonSizeType = "xsmall" | "small" | "medium" | "xxlarge";
+type PktsButtonSizeType = "xsmall" | "small" | "medium" | "large";
 
 type PktsButtonCustomProps = {
   /** Variant that affects color styling. */

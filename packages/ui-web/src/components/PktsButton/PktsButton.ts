@@ -55,10 +55,10 @@ export class PktsButton extends SlottedComponent implements PktsButtonProps {
     this.setAttribute("type", v);
   }
 
-  get size(): "xsmall" | "small" | "medium" | "xxlarge" {
+  get size(): "xsmall" | "small" | "medium" | "large" {
     return (this.getAttribute("size") as any) ?? "medium";
   }
-  set size(v: "xsmall" | "small" | "medium" | "xxlarge") {
+  set size(v: "xsmall" | "small" | "medium" | "large") {
     this.setAttribute("size", v);
   }
 
@@ -176,6 +176,14 @@ export class PktsButton extends SlottedComponent implements PktsButtonProps {
         slot.replaceWith(document.createTextNode(this.label));
       }
     }
+
+    const iconSize =
+      this.size === "large" ? "standalone" :
+      this.size === "small" || this.size === "xsmall" ? "control" :
+      "inline";
+    this.querySelectorAll("pkts-icon").forEach((el) =>
+      el.setAttribute("size", iconSize),
+    );
 
     this.attachAttributes();
     this.attachClickHandler();

@@ -1,6 +1,21 @@
 import * as React from "react";
 import clsx from "clsx";
 import { PktsButtonProps } from "./PktsButton.types";
+import { PktsIcon } from "../PktsIcon";
+import type { PktsIconSize } from "../PktsIcon/PktsIcon.types";
+
+function iconSizeForButton(size: string | undefined): PktsIconSize {
+  if (size === "large") return "standalone";
+  if (size === "small" || size === "xsmall") return "control";
+  return "inline";
+}
+
+function withIconSize(node: React.ReactNode, size: PktsIconSize): React.ReactNode {
+  if (React.isValidElement(node) && node.type === PktsIcon) {
+    return React.cloneElement(node as React.ReactElement<{ size?: PktsIconSize }>, { size });
+  }
+  return node;
+}
 
 /**
  * Button - An extension of a HTML button (or anchor, styled as a button)
@@ -21,15 +36,16 @@ const PktsButton: React.FC<PktsButtonProps> = ({
   ...props
 }) => {
   const Tag = as as React.ElementType;
+  const iconSize = iconSizeForButton(size);
   return (
     <Tag
       className={clsx("pkts-button", `pkts-${variant}`, size && `pkts-${size}`, className)}
       {...(as === "button" && { type: "button" })}
       {...props}
     >
-      {prepend}
+      {withIconSize(prepend, iconSize)}
       {label ?? children}
-      {append}
+      {withIconSize(append, iconSize)}
     </Tag>
   );
 };
