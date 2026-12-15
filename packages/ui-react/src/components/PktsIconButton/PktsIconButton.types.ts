@@ -16,7 +16,7 @@ type PktsIconButtonCustomProps = {
   square?: boolean;
   /** Button content. Should be a single lucide-react icon. */
   children: React.ReactNode;
-  size?: "small" | "medium" | "xxlarge";
+  size?: "small" | "medium" | "large";
 };
 
 type AsButtonProps = {

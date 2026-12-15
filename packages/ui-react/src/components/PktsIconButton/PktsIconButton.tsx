@@ -1,6 +1,21 @@
 import * as React from "react";
 import clsx from "clsx";
 import { PktsIconButtonProps } from "./PktsIconButton.types";
+import { PktsIcon } from "../PktsIcon";
+import type { PktsIconSize } from "../PktsIcon/PktsIcon.types";
+
+function iconSizeForButton(size: string | undefined): PktsIconSize {
+  if (size === "large") return "standalone";
+  if (size === "small") return "control";
+  return "inline";
+}
+
+function withIconSize(node: React.ReactNode, size: PktsIconSize): React.ReactNode {
+  if (React.isValidElement(node) && node.type === PktsIcon) {
+    return React.cloneElement(node as React.ReactElement<{ size?: PktsIconSize }>, { size });
+  }
+  return node;
+}
 
 /**
  * Packets Icon Button
@@ -19,21 +34,25 @@ const PktsIconButton: React.FC<PktsIconButtonProps> = ({
   className,
   children,
   square = false,
+  size,
   ...props
 }) => {
   const Tag = as as React.ElementType;
+  const iconSize = iconSizeForButton(size);
   return (
     <Tag
       className={clsx(
         "pkts-icon-button",
         `pkts-${variant}`,
+        size === "small" && "pkts-small",
+        size === "large" && "pkts-large",
         square && "pkts-square",
         className,
       )}
       type="button"
       {...props}
     >
-      {children}
+      {withIconSize(children, iconSize)}
     </Tag>
   );
 };

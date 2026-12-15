@@ -7,7 +7,7 @@ export class PktsIconButton
 {
   static tagName = "pkts-icon-button";
   static get observedAttributes() {
-    return ["class", "variant", "disabled", "square"];
+    return ["class", "variant", "size", "disabled", "square"];
   }
 
   get variant():
@@ -27,10 +27,10 @@ export class PktsIconButton
     this.setAttribute("variant", v ?? "secondary");
   }
 
-  get size(): "small" | "medium" | "xxlarge" {
+  get size(): "small" | "medium" | "large" {
     return (this.getAttribute("size") as any) ?? "medium";
   }
-  set size(v: "small" | "medium" | "xxlarge") {
+  set size(v: "small" | "medium" | "large") {
     this.setAttribute("size", v);
   }
 
@@ -76,10 +76,15 @@ export class PktsIconButton
   protected render(): void {
     if (!this.buttonEl) return;
 
+    const sizeClass =
+      this.size === "small" ? "pkts-small" :
+      this.size === "large" ? "pkts-large" :
+      "";
+
     this.buttonEl.className = [
       "pkts-icon-button",
       `pkts-${this.variant}`,
-      `pkts-${this.size}`,
+      sizeClass,
       this.square ? "pkts-square" : "",
       this.getAttribute("class") || "",
     ]
@@ -91,6 +96,14 @@ export class PktsIconButton
     } else {
       this.buttonEl.removeAttribute("disabled");
     }
+
+    const iconSize =
+      this.size === "large" ? "standalone" :
+      this.size === "small" ? "control" :
+      "inline";
+    this.querySelectorAll("pkts-icon").forEach((el) =>
+      el.setAttribute("size", iconSize),
+    );
   }
 }
 
