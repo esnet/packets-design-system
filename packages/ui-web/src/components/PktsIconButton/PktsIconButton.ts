@@ -78,9 +78,10 @@ export class PktsIconButton
 
     const sizeClass =
       this.size === "xsmall" ? "pkts-xsmall" :
+      (this.getAttribute("size") === "badge" ? "pkts-badge" :
       this.size === "small" ? "pkts-small" :
       this.size === "large" ? "pkts-large" :
-      "";
+      "");
 
     this.buttonEl.className = [
       "pkts-icon-button",
@@ -101,7 +102,7 @@ export class PktsIconButton
     const iconSize =
       this.size === "large" ? "standalone" :
       this.size === "small" ? "control" :
-      this.size === "xsmall" ? "badge" :
+      (this.size === "xsmall" || this.getAttribute("size") === "badge") ? "badge" :
       "inline";
     this.querySelectorAll("pkts-icon").forEach((el) =>
       el.setAttribute("size", iconSize),
