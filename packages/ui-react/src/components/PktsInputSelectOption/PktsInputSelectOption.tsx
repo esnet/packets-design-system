@@ -1,7 +1,7 @@
 import React from "react";
 import clsx from "clsx";
 import { PktsInputSelectOptionProps } from "./PktsInputSelectOption.types";
-import { Check, Square } from "lucide-react";
+import PktsIcon from "../PktsIcon";
 
 export function PktsInputSelectOption({
   value,
@@ -29,7 +29,7 @@ export function PktsInputSelectOption({
         onClick?.(e as any);
       }}
     >
-      {showIcon && (selected ? <Check /> : <Square />)}
+      {showIcon && <PktsIcon size="badge" name={selected ? "check" : "square"} aria-hidden />}
       <span className="pkts-input-select-option-label">{children}</span>
     </button>
   );

@@ -103,6 +103,7 @@ export class PktsInputSelectOption extends HTMLElement {
       if (!existing) {
         const icon = document.createElement("pkts-icon");
         icon.setAttribute("name", this.selected ? "check" : "square");
+        icon.setAttribute("size", "badge");
         icon.setAttribute("aria-hidden", "true");
         this._btn.insertBefore(icon, this._btn.firstChild);
       } else {
