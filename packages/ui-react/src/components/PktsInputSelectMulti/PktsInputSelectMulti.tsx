@@ -5,9 +5,9 @@ import clsx from "clsx";
 import useControllableState from "../../lib/hooks/useControllableState";
 import usePopupState from "../../lib/hooks/usePopupState";
 import { PktsInputSelectMultiProps } from "./PktsInputSelectMulti.types";
-import { ChevronDown, ChevronUp } from "lucide-react";
 import PktsChip from "../PktsChip";
 import PktsChipGroup from "../PktsChipGroup";
+import PktsIcon from "../PktsIcon";
 import PktsInputSelectOption from "../PktsInputSelectOption";
 
 /**
@@ -269,21 +269,15 @@ export function PktsInputSelectMulti({
           ))}
         </div>
 
-        {dropdownOpen ? (
-          <ChevronUp
-            className={clsx(
-              "pkts-input-select-multi-dropdown-icon",
-              variant && `pkts-${variant}`,
-            )}
-          />
-        ) : (
-          <ChevronDown
-            className={clsx(
-              "pkts-input-select-multi-dropdown-icon",
-              variant && `pkts-${variant}`,
-            )}
-          />
-        )}
+        <PktsIcon
+          size="badge"
+          name={dropdownOpen ? "chevron-up" : "chevron-down"}
+          className={clsx(
+            "pkts-input-select-multi-dropdown-icon",
+            variant && `pkts-${variant}`,
+          )}
+          aria-hidden
+        />
       </div>
 
       {!disabled && dropdownOpen && (

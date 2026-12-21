@@ -256,7 +256,7 @@ export class PktsInputSelectMulti extends HTMLElement {
             class="pkts-input-select-multi-action"
             aria-label="Show options"
           >
-            <pkts-icon name="chevron-down" aria-hidden="true"></pkts-icon>
+            <pkts-icon name="chevron-down" size="badge" aria-hidden="true"></pkts-icon>
           </button>
         </div>
 
@@ -596,30 +596,26 @@ export class PktsInputSelectMulti extends HTMLElement {
     this._filteredOptions.forEach((option, index) => {
       const isSelected = this._selectedValues.includes(option.value);
 
-      const div = document.createElement("div");
-      div.id = `${this._listboxId}-option-${index}`;
-      div.className = isSelected
-        ? "pkts-input-option pkts-selected"
-        : "pkts-input-option";
-      div.setAttribute("role", "option");
-      div.setAttribute("aria-selected", String(isSelected));
-      div.tabIndex = -1;
+      const optEl = document.createElement("pkts-input-select-option");
+      optEl.textContent = option.label;
+      optEl.setAttribute("value", option.value);
+      optEl.setAttribute("show-icon", "");
+      if (isSelected) optEl.setAttribute("selected", "");
 
-      const iconEl = document.createElement("pkts-icon");
-      iconEl.setAttribute("name", isSelected ? "check" : "square");
-      iconEl.setAttribute("aria-hidden", "true");
-
-      const labelEl = document.createElement("span");
-      labelEl.className = "pkts-input-option-label";
-      boldTokenInLabel(labelEl, option.label, this._filterQuery);
-
-      div.append(iconEl, labelEl);
-
-      div.addEventListener("click", () => {
+      optEl.addEventListener("pkts-option-select", () => {
         this._toggleOption(option);
       });
 
-      optionsWrapper.append(div);
+      optionsWrapper.append(optEl);
+
+      // Apply bold search highlight to the inner label span after render
+      if (this._filterQuery) {
+        const labelSpan = optEl.querySelector(".pkts-input-select-option-label");
+        if (labelSpan) boldTokenInLabel(labelSpan as HTMLElement, option.label, this._filterQuery);
+      }
+
+      const btn = optEl.querySelector<HTMLElement>('[role="option"]');
+      if (btn) btn.id = `${this._listboxId}-option-${index}`;
     });
 
     this._dropdownEl.append(optionsWrapper);
