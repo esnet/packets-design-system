@@ -116,7 +116,7 @@ export class PktsTitleSection
 
     if (!this.titleEl) {
       this.titleEl = document.createElement("h1");
-      this.titleEl.className = "title";
+      this.titleEl.className = "title display";
 
       // Text lives in its own span so the icon can sit before or after it
       // and text updates never wipe the icon.
@@ -173,6 +173,7 @@ export class PktsTitleSection
     }
 
     this.iconEl.setAttribute("name", this.icon);
+    this.iconEl.setAttribute("size", this.iconTarget === "title" ? "inline" : "badge");
 
     // prepend/append move an element that is already in the DOM, so this
     // also handles the target or position changing after the first render.
