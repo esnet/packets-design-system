@@ -1,12 +1,14 @@
 import { PktsInputText } from "../PktsInputText/PktsInputText";
 import { PktsIcon } from "../PktsIcon/PktsIcon";
+import { PktsIconButton } from "../PktsIconButton/PktsIconButton";
+import { PktsButtonGroup } from "../PktsButtonGroup/PktsButtonGroup";
 import { PktsInputSearchProps } from "./PktsInputSearch.types";
 
 export class PktsInputSearch extends PktsInputText implements PktsInputSearchProps {
   static tagName = "pkts-input-search";
 
-  private _clearBtn!: HTMLDivElement;
-  private _searchBtn!: HTMLDivElement;
+  private _clearBtn!: HTMLElement;
+  private _searchBtn!: HTMLElement;
   private _onSearchClickHandler?: () => void;
   private _onXClickHandler?: () => void;
 
@@ -60,22 +62,20 @@ export class PktsInputSearch extends PktsInputText implements PktsInputSearchPro
   private _renderActionButton(): void {
     const hasValue = !!this.inputEl?.value?.trim();
 
-    // Remove existing action buttons
-    const existingBtn = this.containerEl?.querySelector(
-      "#searchBtn, #clearBtn",
-    );
-    if (existingBtn) {
-      existingBtn.remove();
+    // Remove existing action-buttons group
+    const existingGroup = this.containerEl?.querySelector(".action-buttons");
+    if (existingGroup) {
+      existingGroup.remove();
     }
 
-    // Create and append new action button
+    // Create and append new action button wrapped in button-group
     if (!hasValue) {
-      const searchBtnHtml = `<div id="searchBtn"><${PktsIcon.tagName} name="search"></${PktsIcon.tagName}></div>`;
+      const searchBtnHtml = `<${PktsButtonGroup.tagName} class="action-buttons"><${PktsIconButton.tagName} id="searchBtn" variant="simple" size="badge" aria-label="Search"><${PktsIcon.tagName} name="search"></${PktsIcon.tagName}></${PktsIconButton.tagName}></${PktsButtonGroup.tagName}>`;
       this.containerEl?.insertAdjacentHTML("beforeend", searchBtnHtml);
       this._searchBtn = this.querySelector("#searchBtn")!;
       this._searchBtn?.addEventListener("click", this._onSearchClick);
     } else {
-      const clearBtnHtml = `<div id="clearBtn"><${PktsIcon.tagName} name="X"></${PktsIcon.tagName}></div>`;
+      const clearBtnHtml = `<${PktsButtonGroup.tagName} class="action-buttons"><${PktsIconButton.tagName} id="clearBtn" variant="simple" size="badge" aria-label="Clear"><${PktsIcon.tagName} name="x"></${PktsIcon.tagName}></${PktsIconButton.tagName}></${PktsButtonGroup.tagName}>`;
       this.containerEl?.insertAdjacentHTML("beforeend", clearBtnHtml);
       this._clearBtn = this.querySelector("#clearBtn")!;
       this._clearBtn?.addEventListener("click", this._onXClick);

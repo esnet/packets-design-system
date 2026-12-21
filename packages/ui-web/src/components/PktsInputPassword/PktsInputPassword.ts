@@ -1,20 +1,22 @@
 import { PktsInputText } from "../PktsInputText/PktsInputText";
 import { PktsIcon } from "../PktsIcon/PktsIcon";
+import { PktsIconButton } from "../PktsIconButton/PktsIconButton";
+import { PktsButtonGroup } from "../PktsButtonGroup/PktsButtonGroup";
 import { PktsInputPasswordProps } from "./PktsInputPassword.types";
 
 export class PktsInputPassword extends PktsInputText implements PktsInputPasswordProps {
   static tagName = "pkts-input-password";
 
   private _hidden = true;
-  private _eyeBtn!: HTMLDivElement;
-  private _clearBtn!: HTMLDivElement;
+  private _eyeBtn!: HTMLElement;
+  private _clearBtn!: HTMLElement;
 
   connectedCallback(): void {
     this._actionButtonsHtml = `
-            <div class="action-buttons">
-                <div id='eyeBtn'><${PktsIcon.tagName} name='eye'></${PktsIcon.tagName}></div>
-                <div id='clearBtn'><${PktsIcon.tagName} name='X'></${PktsIcon.tagName}></div>
-            </div>
+            <${PktsButtonGroup.tagName} class="action-buttons">
+                <${PktsIconButton.tagName} id='eyeBtn' variant='simple' size='badge' aria-label='Show password'><${PktsIcon.tagName} name='eye'></${PktsIcon.tagName}></${PktsIconButton.tagName}>
+                <${PktsIconButton.tagName} id='clearBtn' variant='simple' size='badge' aria-label='Clear'><${PktsIcon.tagName} name='x'></${PktsIcon.tagName}></${PktsIconButton.tagName}>
+            </${PktsButtonGroup.tagName}>
             `;
     super.connectedCallback();
     this._eyeBtn = this.querySelector("#eyeBtn")!;
@@ -43,8 +45,8 @@ export class PktsInputPassword extends PktsInputText implements PktsInputPasswor
   };
 
   private _updateEyeIcon(): void {
-    if (this._eyeBtn)
-      this._eyeBtn.innerHTML = `<${PktsIcon.tagName} name='${this._hidden ? "eye" : "eye-off"}'></${PktsIcon.tagName}>`;
+    this._eyeBtn?.querySelector(PktsIcon.tagName)?.setAttribute("name", this._hidden ? "eye" : "eye-off");
+    this._eyeBtn?.setAttribute("aria-label", this._hidden ? "Show password" : "Hide password");
   }
 
   protected render(): void {

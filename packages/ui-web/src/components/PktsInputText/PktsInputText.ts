@@ -1,4 +1,5 @@
 import { PktsInputTextProps } from "./PktsInputText.types";
+import { PktsButtonGroup } from "../PktsButtonGroup/PktsButtonGroup";
 
 export class PktsInputText extends HTMLElement implements PktsInputTextProps {
   static tagName = "pkts-input-text";
@@ -94,7 +95,7 @@ export class PktsInputText extends HTMLElement implements PktsInputTextProps {
     this.inputEl = this.querySelector("input")!;
 
     if (slottedChildren.length) {
-      const slotContainer = document.createElement("div");
+      const slotContainer = document.createElement(PktsButtonGroup.tagName);
       slotContainer.className = "action-buttons";
       slottedChildren.forEach((el) => slotContainer.appendChild(el));
       this.containerEl.appendChild(slotContainer);

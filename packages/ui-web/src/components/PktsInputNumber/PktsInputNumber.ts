@@ -1,5 +1,7 @@
 import { PktsInputText } from "../PktsInputText/PktsInputText";
 import { PktsIcon } from "../PktsIcon/PktsIcon";
+import { PktsIconButton } from "../PktsIconButton/PktsIconButton";
+import { PktsButtonGroup } from "../PktsButtonGroup/PktsButtonGroup";
 import { PktsInputNumberProps } from "./PktsInputNumber.types";
 
 export class PktsInputNumber extends PktsInputText implements PktsInputNumberProps {
@@ -40,8 +42,8 @@ export class PktsInputNumber extends PktsInputText implements PktsInputNumberPro
     this.setAttribute("step", v ?? "");
   }
 
-  private _addBtn!: HTMLDivElement;
-  private _minusBtn!: HTMLDivElement;
+  private _addBtn!: HTMLElement;
+  private _minusBtn!: HTMLElement;
   private _addClickHandler!: EventListener;
   private _minusClickHandler!: EventListener;
   private _onAddClickHandler?: () => void;
@@ -67,10 +69,10 @@ export class PktsInputNumber extends PktsInputText implements PktsInputNumberPro
 
   connectedCallback(): void {
     this._actionButtonsHtml = `
-            <div class="action-buttons">
-                <div id="addBtn"><${PktsIcon.tagName} name="plus"></${PktsIcon.tagName}></div>
-                <div id="minusBtn"><${PktsIcon.tagName} name="minus"></${PktsIcon.tagName}></div>
-            </div>  `;
+            <${PktsButtonGroup.tagName} class="action-buttons">
+                <${PktsIconButton.tagName} id="addBtn" variant="simple" size="badge" aria-label="Increment"><${PktsIcon.tagName} name="plus"></${PktsIcon.tagName}></${PktsIconButton.tagName}>
+                <${PktsIconButton.tagName} id="minusBtn" variant="simple" size="badge" aria-label="Decrement"><${PktsIcon.tagName} name="minus"></${PktsIcon.tagName}></${PktsIconButton.tagName}>
+            </${PktsButtonGroup.tagName}>  `;
     super.connectedCallback();
     this._addBtn = this.querySelector("#addBtn")!;
     this._minusBtn = this.querySelector("#minusBtn")!;

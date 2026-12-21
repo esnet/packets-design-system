@@ -1,11 +1,13 @@
 import { PktsInputText } from "../PktsInputText/PktsInputText";
 import { PktsIcon } from "../PktsIcon/PktsIcon";
+import { PktsIconButton } from "../PktsIconButton/PktsIconButton";
+import { PktsButtonGroup } from "../PktsButtonGroup/PktsButtonGroup";
 import { PktsInputEmailProps } from "./PktsInputEmail.types";
 
 export class PktsInputEmail extends PktsInputText implements PktsInputEmailProps {
   static tagName = "pkts-input-email";
 
-  private _clearBtn?: HTMLDivElement;
+  private _clearBtn?: HTMLElement;
   private _actionIcon?: HTMLElement;
   private _onXClickHandler?: () => void;
 
@@ -20,14 +22,14 @@ export class PktsInputEmail extends PktsInputText implements PktsInputEmailProps
 
   connectedCallback(): void {
     this._actionButtonsHtml = `
-      <div class="action-buttons" id="clearBtn">
-        <${PktsIcon.tagName} name="mail"></${PktsIcon.tagName}>
-      </div>
+      <${PktsButtonGroup.tagName} class="action-buttons">
+        <${PktsIconButton.tagName} id="clearBtn" variant="simple" size="badge" aria-label="Email"><${PktsIcon.tagName} name="mail"></${PktsIcon.tagName}></${PktsIconButton.tagName}>
+      </${PktsButtonGroup.tagName}>
     `;
 
     super.connectedCallback();
 
-    this._clearBtn = this.querySelector<HTMLDivElement>("#clearBtn")!;
+    this._clearBtn = this.querySelector<HTMLElement>("#clearBtn")!;
     this._actionIcon =
       this._clearBtn.querySelector(PktsIcon.tagName)!;
 
