@@ -35,7 +35,10 @@ export class PktsInputTextAreaJson extends PktsInputTextArea {
     toolbar.appendChild(this._statusEl);
     toolbar.appendChild(this._formatBtnEl);
 
+    const divider = document.createElement('pkts-divider');
+    divider.className = 'compact';
     const container = this.querySelector('.pkts-input-text-area');
+    container?.appendChild(divider);
     container?.appendChild(toolbar);
 
     this._jsonTextareaEl.addEventListener('input', () => this._validateJson());
@@ -62,8 +65,8 @@ export class PktsInputTextAreaJson extends PktsInputTextArea {
 
     if (this._statusEl) {
       this._statusEl.textContent =
-        state === 'valid'   ? '✓ Valid JSON'   :
-        state === 'invalid' ? '✗ Invalid JSON' :
+        state === 'valid'   ? 'Valid JSON'   :
+        state === 'invalid' ? 'Invalid JSON' :
         '';
       this._statusEl.className = [
         'input-message',
