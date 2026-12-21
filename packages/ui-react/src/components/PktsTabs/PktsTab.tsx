@@ -28,7 +28,7 @@ const PktsTab: React.FC<PktsTabProps> = ({
       )}
     >
       {href !== undefined || label !== undefined ? (
-        <a href={href}>{label}</a>
+        <a className="copy" href={href}>{label}</a>
       ) : (
         children
       )}
