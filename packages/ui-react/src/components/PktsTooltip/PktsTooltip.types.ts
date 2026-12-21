@@ -22,8 +22,10 @@ export interface PktsTooltipProps {
   description?: React.ReactNode;
   /** When true, shows a dismiss (×) button. */
   showDismiss?: boolean;
-  /** When true, shows a Learn more button. */
+  /** When true, shows a Learn more link. */
   showLearnMore?: boolean;
+  /** href for the Learn more link. Defaults to "#". */
+  learnMoreHref?: string;
   /** Anchor element that triggers the tooltip. Defaults to an info icon. */
   anchor?: React.ReactNode;
   /** ID for the tooltip popup, used for aria-describedby on the anchor. */

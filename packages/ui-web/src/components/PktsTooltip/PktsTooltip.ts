@@ -17,6 +17,7 @@ export class PktsTooltip extends HTMLElement implements PktsTooltipProps {
       "description",
       "show-dismiss",
       "show-learn-more",
+      "learn-more-href",
       "tooltip-id",
     ];
   }
@@ -66,6 +67,13 @@ export class PktsTooltip extends HTMLElement implements PktsTooltipProps {
     this.toggleAttribute("show-learn-more", v);
   }
 
+  get learnMoreHref(): string {
+    return this.getAttribute("learn-more-href") ?? "#";
+  }
+  set learnMoreHref(v: string) {
+    this.setAttribute("learn-more-href", v);
+  }
+
   get tooltipId(): string {
     return this.getAttribute("tooltip-id") ?? "";
   }
@@ -77,6 +85,7 @@ export class PktsTooltip extends HTMLElement implements PktsTooltipProps {
   private _uid = `tooltip-${Math.random().toString(16).slice(4)}`;
   private _popupEl: HTMLDivElement | null = null;
   private _initialized = false;
+  private _hideTimer: ReturnType<typeof setTimeout> | null = null;
 
   connectedCallback(): void {
     if (!this._initialized) {
@@ -97,11 +106,17 @@ export class PktsTooltip extends HTMLElement implements PktsTooltipProps {
   }
 
   private _show = (): void => {
+    if (this._hideTimer) {
+      clearTimeout(this._hideTimer);
+      this._hideTimer = null;
+    }
     this._popupEl?.classList.remove("pkts-hidden");
   };
 
   private _hide = (): void => {
-    this._popupEl?.classList.add("pkts-hidden");
+    this._hideTimer = setTimeout(() => {
+      this._popupEl?.classList.add("pkts-hidden");
+    }, 150);
   };
 
   private render(): void {
@@ -126,31 +141,29 @@ export class PktsTooltip extends HTMLElement implements PktsTooltipProps {
     popup.setAttribute("role", "tooltip");
     popup.setAttribute("id", id);
 
-    // Top row: title + optional dismiss button
-    const top = document.createElement("div");
-    top.className = "pkts-tooltip-top";
-
     if (this.showTitle && this.tooltipTitle) {
-      const titleEl = document.createElement("span");
+      const titleEl = document.createElement("h6");
       titleEl.className = "pkts-tooltip-title";
       titleEl.textContent = this.tooltipTitle;
-      top.appendChild(titleEl);
+      popup.appendChild(titleEl);
     }
 
     if (this.showDismiss) {
-      const closeBtn = document.createElement("button");
+      const closeBtn = document.createElement("pkts-icon-button");
       closeBtn.className = "pkts-tooltip-close";
+      closeBtn.setAttribute("variant", "simple");
+      closeBtn.setAttribute("size", "xsmall");
       closeBtn.setAttribute("aria-label", "Dismiss tooltip");
-      closeBtn.textContent = "×";
+      const closeIcon = document.createElement("pkts-icon");
+      closeIcon.setAttribute("name", "x");
+      closeBtn.appendChild(closeIcon);
       closeBtn.addEventListener("click", (e) => {
         e.stopPropagation();
         this._hide();
         this.dispatchEvent(new CustomEvent("pkts-close", { bubbles: true }));
       });
-      top.appendChild(closeBtn);
+      popup.appendChild(closeBtn);
     }
-
-    popup.appendChild(top);
 
     // Body text
     const textEl = document.createElement("div");
@@ -160,8 +173,9 @@ export class PktsTooltip extends HTMLElement implements PktsTooltipProps {
 
     // Learn more button
     if (this.showLearnMore) {
-      const learnMore = document.createElement("button");
+      const learnMore = document.createElement("a");
       learnMore.className = "pkts-tooltip-learn-more";
+      learnMore.href = this.learnMoreHref;
       learnMore.textContent = "Learn more";
       learnMore.addEventListener("click", (e) => {
         e.stopPropagation();

@@ -1,6 +1,7 @@
 import React from "react";
 import { PktsTooltipProps, PktsTooltipPosition } from "./PktsTooltip.types";
 import { Info, X } from "lucide-react";
+import PktsIconButton from "../PktsIconButton";
 
 const DEFAULT_ANCHOR = <Info size={16} />;
 const GAP = 6;
@@ -59,6 +60,7 @@ export function PktsTooltip({
   description,
   showDismiss = false,
   showLearnMore = false,
+  learnMoreHref = "#",
   anchor = DEFAULT_ANCHOR,
   id,
   onDismiss,
@@ -70,6 +72,7 @@ export function PktsTooltip({
   const ariaId = id ?? uidRef.current;
   const anchorRef = React.useRef<HTMLSpanElement>(null);
   const wrapperRef = React.useRef<HTMLDivElement>(null);
+  const hideTimerRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
 
   React.useLayoutEffect(() => {
     if (visible && anchorRef.current && wrapperRef.current) {
@@ -83,12 +86,24 @@ export function PktsTooltip({
     }
   }, [visible, position]);
 
+  const handleMouseEnter = () => {
+    if (hideTimerRef.current) {
+      clearTimeout(hideTimerRef.current);
+      hideTimerRef.current = null;
+    }
+    setVisible(true);
+  };
+
+  const handleMouseLeave = () => {
+    hideTimerRef.current = setTimeout(() => setVisible(false), 150);
+  };
+
   return (
     <div
       ref={wrapperRef}
       className={`pkts-tooltip pkts-position-${position}`}
-      onMouseEnter={() => setVisible(true)}
-      onMouseLeave={() => setVisible(false)}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
     >
       <span
         className="pkts-tooltip-anchor"
@@ -103,37 +118,38 @@ export function PktsTooltip({
         id={ariaId}
         style={popupStyle}
       >
-        <div className="pkts-tooltip-top">
-          {showTitle && tooltipTitle && (
-            <span className="pkts-tooltip-title">{tooltipTitle}</span>
-          )}
-          {showDismiss && (
-            <button
-              className="pkts-tooltip-close"
-              aria-label="Dismiss tooltip"
-              onClick={(e) => {
-                e.stopPropagation();
-                setVisible(false);
-                onDismiss?.();
-              }}
-            >
-              <X size={12} />
-            </button>
-          )}
-        </div>
+        {showTitle && tooltipTitle && (
+          <h6 className="pkts-tooltip-title">{tooltipTitle}</h6>
+        )}
+        {showDismiss && (
+          <PktsIconButton
+            className="pkts-tooltip-close"
+            variant="simple"
+            size="xsmall"
+            aria-label="Dismiss tooltip"
+            onClick={(e) => {
+              e.stopPropagation();
+              setVisible(false);
+              onDismiss?.();
+            }}
+          >
+            <X size={12} />
+          </PktsIconButton>
+        )}
         {description && (
           <div className="pkts-tooltip-text">{description}</div>
         )}
         {showLearnMore && (
-          <button
+          <a
             className="pkts-tooltip-learn-more"
+            href={learnMoreHref}
             onClick={(e) => {
               e.stopPropagation();
               onLearnMore?.();
             }}
           >
             Learn more
-          </button>
+          </a>
         )}
       </div>
     </div>
