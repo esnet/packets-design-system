@@ -2,7 +2,8 @@ import React, { useCallback, useState, useMemo } from "react";
 
 import { PktsInputSearchProps } from "./PktsInputSearch.types";
 import PktsInputText from "../PktsInputText";
-import { Search, X } from "lucide-react";
+import { PktsIcon } from "../PktsIcon/PktsIcon";
+import PktsIconButton from "../PktsIconButton";
 import { clsx } from "clsx";
 
 /**
@@ -37,9 +38,13 @@ const PktsInputSearch: React.FC<PktsInputSearchProps> = ({
 
   const actionButton = useMemo(() => {
     return _value ? (
-      <X onClick={_onXClick} />
+      <PktsIconButton variant="simple" size="badge" onClick={_onXClick} aria-label="Clear">
+        <PktsIcon name="x" />
+      </PktsIconButton>
     ) : (
-      <Search onClick={onSearchClick} />
+      <PktsIconButton variant="simple" size="badge" onClick={onSearchClick} aria-label="Search">
+        <PktsIcon name="search" />
+      </PktsIconButton>
     );
   }, [_value, _onXClick, onSearchClick]);
 

@@ -2,7 +2,8 @@ import React, { useState } from "react";
 
 import { PktsInputEmailProps } from "./PktsInputEmail.types";
 import PktsInputText from "../PktsInputText";
-import { X } from "lucide-react";
+import { PktsIcon } from "../PktsIcon/PktsIcon";
+import PktsIconButton from "../PktsIconButton";
 import clsx from "clsx";
 
 /**
@@ -32,7 +33,11 @@ const PktsInputEmail: React.FC<PktsInputEmailProps> = ({
     onXClick?.();
   };
 
-  const actionButton = <X onClick={_onXClick} />;
+  const actionButton = (
+    <PktsIconButton variant="simple" size="badge" onClick={_onXClick} aria-label="Clear">
+      <PktsIcon name="x" />
+    </PktsIconButton>
+  );
 
   const classNames = clsx("pkts-input-email", className);
 

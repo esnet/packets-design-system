@@ -1,6 +1,7 @@
 import React from "react";
 import { PktsInputTextProps } from "./PktsInputText.types";
 import clsx from "clsx";
+import PktsButtonGroup from "../PktsButtonGroup";
 
 /**
  * ESInputText Component
@@ -27,7 +28,7 @@ export function PktsInputText({
       )}
     >
       <input {...props} disabled={disabled} />
-      {actionButtons && <div className="action-buttons">{actionButtons}</div>}
+      {actionButtons && <PktsButtonGroup className="action-buttons">{actionButtons}</PktsButtonGroup>}
     </div>
   );
 }

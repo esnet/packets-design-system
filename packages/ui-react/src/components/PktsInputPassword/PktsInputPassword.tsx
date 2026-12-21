@@ -2,7 +2,8 @@ import React, { useState } from "react";
 
 import { PktsInputPasswordProps } from "./PktsInputPassword.types";
 import PktsInputText from "../PktsInputText";
-import { Eye, EyeOff, X } from "lucide-react";
+import { PktsIcon } from "../PktsIcon/PktsIcon";
+import PktsIconButton from "../PktsIconButton";
 import clsx from "clsx";
 
 /**
@@ -37,12 +38,21 @@ const PktsInputPassword: React.FC<PktsInputPasswordProps> = ({
   };
 
   const hideIcon = hidden ? (
-    <Eye key="eye" onClick={onUnhideClick} />
+    <PktsIconButton key="eye" variant="simple" size="badge" onClick={onUnhideClick} aria-label="Show password">
+      <PktsIcon name="eye" />
+    </PktsIconButton>
   ) : (
-    <EyeOff key="eye-off" onClick={onHideClick} />
+    <PktsIconButton key="eye-off" variant="simple" size="badge" onClick={onHideClick} aria-label="Hide password">
+      <PktsIcon name="eye-off" />
+    </PktsIconButton>
   );
 
-  const actionButtons = [hideIcon, <X key="x" onClick={onXClick} />];
+  const actionButtons = [
+    hideIcon,
+    <PktsIconButton key="x" variant="simple" size="badge" onClick={onXClick} aria-label="Clear">
+      <PktsIcon name="x" />
+    </PktsIconButton>,
+  ];
 
   const classNames = clsx("pkts-input-password", className);
 

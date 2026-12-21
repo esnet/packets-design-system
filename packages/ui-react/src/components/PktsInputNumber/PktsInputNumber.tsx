@@ -2,7 +2,8 @@ import React, { useCallback, useMemo, useState } from "react";
 
 import { PktsInputNumberProps } from "./PktsInputNumber.types";
 import PktsInputText from "../PktsInputText";
-import { Minus, Plus } from "lucide-react";
+import { PktsIcon } from "../PktsIcon/PktsIcon";
+import PktsIconButton from "../PktsIconButton";
 import {
   boundNumber,
   getPrecision,
@@ -88,8 +89,12 @@ const PktsInputNumber: React.FC<PktsInputNumberProps> = ({
 
   const actionButton = useMemo(
     () => [
-      <Plus key="increment" onClick={increment} />,
-      <Minus key="decrement" onClick={decrement} />,
+      <PktsIconButton key="increment" variant="simple" size="badge" onClick={increment} aria-label="Increment">
+        <PktsIcon name="plus" />
+      </PktsIconButton>,
+      <PktsIconButton key="decrement" variant="simple" size="badge" onClick={decrement} aria-label="Decrement">
+        <PktsIcon name="minus" />
+      </PktsIconButton>,
     ],
     [stepValue, addValue],
   );
