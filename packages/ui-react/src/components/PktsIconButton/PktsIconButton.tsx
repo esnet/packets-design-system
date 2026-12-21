@@ -7,7 +7,7 @@ import type { PktsIconSize } from "../PktsIcon/PktsIcon.types";
 function iconSizeForButton(size: string | undefined): PktsIconSize {
   if (size === "large") return "standalone";
   if (size === "small") return "control";
-  if (size === "xsmall") return "badge";
+  if (size === "xsmall" || size === "badge") return "badge";
   return "inline";
 }
 
@@ -46,6 +46,7 @@ const PktsIconButton: React.FC<PktsIconButtonProps> = ({
         "pkts-icon-button",
         `pkts-${variant}`,
         size === "xsmall" && "pkts-xsmall",
+        size === "badge" && "pkts-badge",
         size === "small" && "pkts-small",
         size === "large" && "pkts-large",
         square && "pkts-square",
