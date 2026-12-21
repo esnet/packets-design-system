@@ -4,8 +4,11 @@ class PktsDividerElement extends HTMLElement implements PktsDividerProps {
   static tagName = "pkts-divider";
 
   static get observedAttributes(): string[] {
-    return ["variant"];
+    return ["variant", "class"];
   }
+
+  get class() { return this.getAttribute('class') ?? ''; }
+  set class(v: string) { this.setAttribute('class', v); }
 
   get variant(): "default" | "branded" {
     return (this.getAttribute("variant") as "default" | "branded") ?? "default";
@@ -35,7 +38,7 @@ class PktsDividerElement extends HTMLElement implements PktsDividerProps {
 
   protected render(): void {
     this.className = [
-      "pkts-divider",
+      this.class,
       this.variant === "branded" && "pkts-branded",
     ]
       .filter(Boolean)

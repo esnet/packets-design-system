@@ -16,7 +16,6 @@ const PktsDivider: React.FC<PktsDividerProps> = ({
   return (
     <hr
       className={clsx(
-        "pkts-divider",
         variant === "branded" && "pkts-branded",
         className,
       )}
