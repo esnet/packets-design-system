@@ -3,6 +3,7 @@ import clsx from 'clsx';
 import { Text } from 'lucide-react';
 import { PktsInputTextAreaJsonProps } from './PktsInputTextAreaJson.types';
 import PktsButton from '../PktsButton';
+import PktsDivider from '../PktsDivider';
 
 type JsonStatus = 'valid' | 'invalid' | null;
 
@@ -80,6 +81,7 @@ const PktsInputTextAreaJson = forwardRef<HTMLTextAreaElement, PktsInputTextAreaJ
             onChange={handleChange}
           />
           <Text />
+          <PktsDivider className="compact" />
           <div className="pkts-input-text-area-json__toolbar">
             <span
               className={clsx(
@@ -89,8 +91,8 @@ const PktsInputTextAreaJson = forwardRef<HTMLTextAreaElement, PktsInputTextAreaJ
               )}
               aria-live="polite"
             >
-              {jsonStatus === 'valid' && '✓ Valid JSON'}
-              {jsonStatus === 'invalid' && '✗ Invalid JSON'}
+              {jsonStatus === 'valid' && 'Valid JSON'}
+              {jsonStatus === 'invalid' && 'Invalid JSON'}
             </span>
             <PktsButton
               variant="minimal"
