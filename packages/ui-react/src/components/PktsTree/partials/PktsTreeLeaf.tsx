@@ -1,7 +1,7 @@
 import React, { FC } from "react";
 import clsx from "clsx";
 import { PktsTreeLeafProps } from "../PktsTree.types";
-import { FileIcon, CornerDownRightIcon } from "lucide-react";
+import { PktsIcon } from "../../PktsIcon";
 
 const PktsTreeLeaf: FC<PktsTreeLeafProps> = ({
   children,
@@ -11,8 +11,6 @@ const PktsTreeLeaf: FC<PktsTreeLeafProps> = ({
   icon,
   className = "",
 }) => {
-  const LeafIcon = isSublist ? CornerDownRightIcon : (icon || FileIcon);
-
   return (
     <div
       className={clsx(
@@ -24,9 +22,15 @@ const PktsTreeLeaf: FC<PktsTreeLeafProps> = ({
       )}
     >
       <section className="content-wrapper">
-        <div className={clsx("icon", isSublist ? "sublistIcon" : "leafIcon")}>
-          <LeafIcon />
-        </div>
+        {isSublist ? (
+          <PktsIcon name="corner-down-right" size="control" className="icon sublistIcon" />
+        ) : icon ? (
+          <span className="pkts-icon icon leafIcon" data-size="control">
+            {React.createElement(icon)}
+          </span>
+        ) : (
+          <PktsIcon name="file" size="control" className="icon leafIcon" />
+        )}
         <section className="content">{children}</section>
       </section>
     </div>

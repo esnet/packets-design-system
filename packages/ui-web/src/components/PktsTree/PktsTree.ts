@@ -65,7 +65,7 @@ export class PktsTree extends HTMLElement implements PktsTreeProps {
   private _makeIcon(name: string, extraClass: string): HTMLElement {
     const icon = document.createElement("pkts-icon");
     icon.setAttribute("name", name);
-    icon.setAttribute("size", "inline");
+    icon.setAttribute("size", "control");
     icon.setAttribute("class", `icon ${extraClass}`);
     return icon;
   }

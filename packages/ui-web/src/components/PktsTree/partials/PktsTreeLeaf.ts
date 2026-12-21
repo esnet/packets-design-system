@@ -48,7 +48,7 @@ export class PktsTreeLeaf extends HTMLElement implements PktsTreeLeafProps {
     // wrapper.className = `icon ${extraClass}`;
     const icon = document.createElement("pkts-icon");
     icon.setAttribute("name", name);
-    icon.setAttribute("size", "inline");
+    icon.setAttribute("size", "control");
     icon.setAttribute("class", `icon ${extraClass}`);
     return icon;
   }
