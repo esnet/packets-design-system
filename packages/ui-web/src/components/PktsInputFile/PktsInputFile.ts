@@ -1,4 +1,5 @@
 import { PktsIcon } from "../PktsIcon/PktsIcon";
+import { PktsIconButton } from "../PktsIconButton/PktsIconButton";
 import { PktsButton } from "../PktsButton/PktsButton";
 import { PktsInputFileProps } from "./PktsInputFile.types";
 
@@ -161,11 +162,13 @@ export class PktsInputFile extends HTMLElement implements PktsInputFileProps {
         (f, i) => `
         <div class="pkts-input-file-filename-item">
           <span>${f.name}</span>
-          <${PktsIcon.tagName}
+          <${PktsIconButton.tagName}
             class="pkts-input-file-filename-trash"
-            name="Trash2"
+            variant="simple"
+            size="badge"
+            aria-label="Remove file"
             data-index="${i}"
-          ></${PktsIcon.tagName}>
+          ><${PktsIcon.tagName} name="trash-2"></${PktsIcon.tagName}></${PktsIconButton.tagName}>
         </div>
       `,
       )

@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { Upload, Trash2 } from "lucide-react";
+import { Upload } from "lucide-react";
 import React, {
   forwardRef,
   useImperativeHandle,
@@ -8,6 +8,8 @@ import React, {
   useState,
 } from "react";
 import PktsButton from "../PktsButton";
+import PktsIcon from "../PktsIcon";
+import PktsIconButton from "../PktsIconButton";
 import { type PktsInputFileProps } from "./PktsInputFile.types";
 
 /**
@@ -89,13 +91,14 @@ const PktsInputFile = forwardRef<HTMLInputElement, PktsInputFileProps>(
               className="pkts-input-file-filename-item"
             >
               <span>{name}</span>
-              <Trash2
-                className="pkts-input-file-filename-trash"
-                size="0.9em"
-                onClick={() =>
-                  !disabled && handleRemoveItem(name, lastModified)
-                }
-              />
+              <PktsIconButton
+                size="badge"
+                variant="simple"
+                aria-label="Remove file"
+                onClick={() => !disabled && handleRemoveItem(name, lastModified)}
+              >
+                <PktsIcon name="trash-2" />
+              </PktsIconButton>
             </div>
           ))
         )}
