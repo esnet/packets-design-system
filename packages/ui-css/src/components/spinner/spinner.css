@@ -26,10 +26,6 @@
     color: var(--pkts-color-copy-alt, #a8a8a8);
   }
 
-  /* .dark .pkts-spinner .no-motion-message {
-      color: var(--pkts-color-dark-copy-alt, #a8a8a8);
-    } */
-
   .pkts-spinner .dot {
     position: absolute;
     top: 0;
@@ -39,10 +35,6 @@
     background: var(--pkts-color-copy, #3d3d3d);
     animation-timing-function: cubic-bezier(0, 1, 1, 0);
   }
-
-  /* .dark .pkts-spinner .dot {
-      background: var(--pkts-color-dark-copy, #e6e6e6);
-    } */
 
   .pkts-spinner .dot:nth-child(1) {
       left: var(--pkts-size-spacing-xsmall);

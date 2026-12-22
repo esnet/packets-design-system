@@ -8,9 +8,10 @@
    Usage: <hr class="pkts-divider es-branded">
 */
 hr,
-.pkts-divider {
+.pkts-divider,
+pkts-divider {
   /* Layout */
-  height: var(--pkts-size-border-width-small, 2px);
+  height: var(--pkts-layout-border-default,  0.125rem);
   width: 100%;
 
   /* Styling */

@@ -9,8 +9,9 @@
     "ui-web"
   ],
   "demo": {
-    "props": {
-      "children": "Option Label"
+    "props": {},
+    "slots": {
+      "default": "Option Label"
     }
   },
   "props": {

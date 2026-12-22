@@ -1,13 +1,9 @@
 .pkts-tabs {
-  --tabGaps: var(--pkts-size-spacing-small, 16px);
-
   display: block;
-  padding:
-  var(--pkts-size-spacing-xsmall, 8px)
-  var(--pkts-size-spacing-small, 12px);
+  padding: var(--pkts-layout-control-padding-y, 0.5rem);
   width: fit-content;
 
-  background: var(--pkts-color-light-surface-1, #e3e3e3);
+  background: var(--pkts-color-surface-1, #e3e3e3);
   border-radius: var(--pkts-size-spacing-xsmall, 8px);
 
   list-style: none;
@@ -15,7 +11,7 @@
   display: flex;
   flex-direction: row;
   align-items: flex-start;
-  gap: var(--tabGaps, 4px);
+  gap: var(--pkts-layout-group-gap, 0.5rem);
 }
 
 .pkts-tabs > .tab-list {
@@ -25,12 +21,12 @@
   display: flex;
   flex-direction: row;
   align-items: flex-start;
-  gap: var(--tabGaps, 4px);
+  gap: var(--pkts-layout-group-gap, 0.5rem);
 }
 
 .pkts-tabs.pkts-has-border {
-  border-radius: var(--pkts-size-spacing-xsmall, 8px);
-  border: var(--pkts-size-border-width-small, 2px) solid
+  border-radius: var(--pkts-layout-group-radius, 0.5rem);
+  border: var(--pkts-layout-border-default, 0.125rem) solid
     var(--pkts-color-actions-default-active, #f2f2f2);
 }
 

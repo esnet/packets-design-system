@@ -1,0 +1,15 @@
+{
+  "id": "grid-system",
+  "category": [
+    "Layout",
+    "Layout Foundations"
+  ],
+  "packages": [
+    "ui-css"
+  ],
+  "markup": "<div class=\"packets-grid\" style=\"width:100%\"><div class=\"full\" style=\"background:var(--pkts-color-surface-1);padding:12px;margin-bottom:4px\">Full (12 cols)</div><div class=\"grid-col-6\" style=\"background:var(--pkts-color-surface-1);padding:12px\">Half (6)</div><div class=\"grid-col-6\" style=\"background:var(--pkts-color-surface-1);padding:12px\">Half (6)</div><div class=\"grid-col-4\" style=\"background:var(--pkts-color-surface-1);padding:12px\">Third (4)</div><div class=\"grid-col-4\" style=\"background:var(--pkts-color-surface-1);padding:12px\">Third (4)</div><div class=\"grid-col-4\" style=\"background:var(--pkts-color-surface-1);padding:12px\">Third (4)</div></div>",
+  "overview": "TODO",
+  "todo": [
+    "pending manual review"
+  ]
+}

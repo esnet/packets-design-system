@@ -10,7 +10,7 @@
     "ui-web",
     "ui-react"
   ],
-  "markup": "<section class=\"pkts-title-section\"><h1 class=\"title\">{title}</h1><h4 class=\"subtitle\">{subtitle}</h4></section>",
+  "markup": "<section class=\"pkts-title-section\"><h1 class=\"title display\">{title}</h1><h4 class=\"subtitle\">{subtitle}</h4></section>",
   "demo": {
     "props": {
       "title": "Page Title",

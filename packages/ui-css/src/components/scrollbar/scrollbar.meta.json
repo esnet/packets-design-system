@@ -1,0 +1,6 @@
+{
+  "id": "scrollbar",
+  "category": ["Foundation", "Visual Primitives"],
+  "packages": ["ui-css"],
+  "todo": ["coming soon"]
+}

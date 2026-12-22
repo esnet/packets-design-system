@@ -6,10 +6,6 @@ pkts-input-select {
   min-width: 0;
   box-sizing: border-box;
   vertical-align: top;
-  font: var(
-    --pkts-typography-copy-1-sans-font,
-    400 16px/120% sans-serif
-  );
 }
 
 /* Component */
@@ -24,7 +20,7 @@ pkts-input-select {
   overflow: hidden;
 
 
-  border: var(--pkts-size-border-width-xsmall, 1px) solid
+  border: var(--pkts-layout-border-simple, 0.0625rem) solid
     var(--pkts-color-copy-alt, #6e6e70);
   background-color: var(--pkts-color-actions-default-rest, #fff);
   color: var(--pkts-color-copy, #3d3d3d);
@@ -44,11 +40,11 @@ pkts-input-select {
 .pkts-input-select .pkts-input-select-input-box {
   display: flex;
   align-items: center;
-  gap: var(--pkts-size-spacing-xsmall, 8px);
+  gap: var(--pkts-layout-control-gap, 0.25);
   width: auto;
   padding:
-    var(--pkts-size-spacing-xsmall, 8px)
-    var(--pkts-size-spacing-small, 12px);
+    var(--pkts-layout-control-padding-y, 0.5rem)
+    var(--pkts-layout-control-padding-x, 0.75rem);
 }
 
 .pkts-input-select.pkts-error {
@@ -145,7 +141,7 @@ pkts-input-select {
 .pkts-input-select .pkts-input-select-dropdown.pkts-open {
   max-height: 242px;
   overflow-y: auto;
-  border-top-width: var(--pkts-size-border-width-xsmall, 1px);
+  border-top-width: var(--pkts-layout-border-simple, 0.0625rem);
 
   opacity: 1;
   visibility: visible;
@@ -190,16 +186,6 @@ pkts-input-select {
     #c5c8da
   );
 }
-
-/* .pkts-input-select.pkts-branded
-  .pkts-input-select-dropdown-option:hover,
-.pkts-input-select.pkts-branded
-  .pkts-input-select-dropdown-option.pkts-active {
-  background-color: var(
-    --pkts-color-actions-branded-hover,
-    #00b6f2
-  );
-} */
 
 /* Selected state: keep its fill even on hover */
 

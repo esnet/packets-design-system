@@ -11,26 +11,13 @@
 a.pkts-button {
   --rest-color: var(--pkts-color-actions-default-rest);
   --rest-border: var(--pkts-color-primary);
-  --rest-box-shadow: var(--pkts-box-shadow-core-none);
+  --rest-box-shadow: none;
   --hover-color:  var(--pkts-color-actions-default-rest);
   --hover-border: var(--pkts-color-actions-branded-hover);
-  --hover-box-shadow: var(--pkts-box-shadow-core-none);
+  --hover-box-shadow: none;
   --active-color: var(--pkts-color-actions-default-rest);
   --active-border: var(--pkts-color-actions-branded-active);
-  --active-box-shadow: var(--pkts-box-shadow-core-none);
-
-  --spacing-horizontal-layout-gap: var(--pkts-size-spacing-xxsmall, 4px);
-
-  --spacing-height-small: var(--pkts-size-spacing-large, 2rem);
-  --spacing-height-medium: var(--pkts-size-spacing-xlarge, 2.5rem);
-  --spacing-height-xxlarge: var(--pkts-size-spacing-xxlarge, 64px);
-
-  --spacing-padding-horizontal: var(--pkts-size-spacing-large, 32px);
-  --spacing-padding-vertical: var(--pkts-size-spacing-xxsmall, 4px);
-
-  --spacing-border-radius: var(--pkts-size-radius-xxlarge, 18px);
-  --spacing-border-width: var(--pkts-size-border-width-small, 0.125rem);
-
+  --active-box-shadow: none;
   --typography-font: var(
     --pkts-typography-button-1-sans-font,
     600 16px/120% var(--pkts-font-family-body-sans)
@@ -39,18 +26,18 @@ a.pkts-button {
   /* Layout */
   display: inline-flex;
   width: auto;
-  padding: var(--pkts-size-spacing-xxsmall, 0.25rem)
-    var(--pkts-size-spacing-medium, 16px);
   box-sizing: border-box;
-
   justify-content: center;
   align-items: center;
-  gap: var(--spacing-horizontal-layout-gap);
+
+  padding: var(--pkts-layout-control-padding-y, 0.25rem) var( --pkts-layout-control-padding-x, 1rem);
+  min-height: var(--pkts-layout-control-height);
+  gap: var(--pkts-layout-control-gap);
   min-width: 44px;
 
   /* Styling */
-  border-radius: var(--spacing-border-radius);
-  border: var(--spacing-border-width) solid var(--rest-border, #004573);
+  border-radius: var(--pkts-size-radius-circle);
+  border: var(--pkts-layout-border-default) solid var(--rest-border, #004573);
   background: var(--rest-color);
   box-shadow: var(--rest-box-shadow);
 
@@ -76,7 +63,7 @@ a.pkts-button:hover {
   cursor: pointer;
   border-color: var(--hover-border);
   background: var(--hover-color);
-  box-shadow: 0 0 0 1px var(--hover-border);
+  box-shadow: 0 0 0 var(--pkts-layout-border-simple) var(--hover-border);
 }
 
 .pkts-button:active,
@@ -84,10 +71,17 @@ a.pkts-button:active {
   cursor: pointer;
   border-color: var(--active-border);
   background: var(--active-color);
-  box-shadow: 0 0 0 1px var(--active-border);
+  box-shadow: 0 0 0 var(--pkts-layout-border-simple) var(--active-border);
 }
 
 .pkts-button:disabled,
 a.pkts-button:disabled {
   cursor: not-allowed;
+}
+
+.pkts-button.pkts-xsmall,
+a.pkts-button.pkts-xsmall {
+  min-height: var(--spacing-height-xsmall, 16px);
+  --icon-size: 0.75rem;
+  --typography-font: var(--pkts-typography-label-1-sans-font);
 }

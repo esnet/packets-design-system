@@ -4,7 +4,7 @@
   width: stretch;
   display: flex;
   flex-direction: column;
-  gap: var(--pkts-size-spacing-xxsmall, 0.25rem);
+  gap: var(--pkts-layout-control-gap, 0.25rem);
   font: var(--pkts-typography-label-1-large-font, 400 16px/120% var(--pkts-font-family-body-sans));
 }
 

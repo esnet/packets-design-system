@@ -4,17 +4,15 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 12px;
-  height: 20px;
+  min-width: 0.5rem;
+  height: 1.25rem; 
+  /* this should be responsive to size? */
   padding: 2px 6px;
   border-radius: var(--pkts-size-radius-circle, 100px);
-  border: 1.5px solid var(--badge-fill);
-  font: var(
-    --pkts-typography-label-2-sans-font,
-    700 12px/120% var(--pkts-font-family-body-sans)
-  );
+  border: var(--pkts-layout-border-default) solid var(--badge-fill);
+
   background-color: var(--badge-fill);
-  color: var(--pkts-color-core-white-100, #ffffff);
+  color: var(--pkts-color-actions-white, #ffffff);
 
   --pkts-badge-offset-shadow: 0 0 0 0 transparent;
   --pkts-badge-outline-shadow: 0 0 0 0 transparent;
@@ -25,7 +23,7 @@
 }
 
 .pkts-badge.pkts-offset {
-  --pkts-badge-offset-shadow: var(--pkts-box-shadow-core-medium);
+  --pkts-badge-offset-shadow: var(--pkts-box-shadow-drop-shadow-default);
 }
 
 .pkts-badge.pkts-outline {

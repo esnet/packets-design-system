@@ -1,33 +1,45 @@
-pkts-icon {
+pkts-icon,
+.pkts-icon {
     display: inline-flex;
     vertical-align: middle;
     justify-content: center;
     align-items: center;
-    color: var(--pkts-color-copy, currentColor);
+    color: currentColor;
 }
 
-pkts-icon svg {
+pkts-icon svg,
+.pkts-icon svg {
     display: block;
-    width: 24px;
-    height: 24px;
+    width: var(--pkts-layout-icon-inline, 1.5rem);
+    height: var(--pkts-layout-icon-inline, 1.5rem);
 }
 
-pkts-icon[size="inline"] svg {
-    width: 16px;
-    height: 16px;
+pkts-icon[size="control"] svg,
+.pkts-icon[data-size="control"] svg {
+    width: var(--pkts-layout-icon-control, 1rem);
+    height: var(--pkts-layout-icon-control, 1rem);
 }
 
-pkts-icon[size="control"] svg {
-    width: 20px;
-    height: 20px;
+pkts-icon[size="badge"] svg,
+.pkts-icon[data-size="badge"] svg {
+    width: var(--pkts-layout-icon-badge, 1.25rem);
+    height: var(--pkts-layout-icon-badge, 1.25rem);
 }
 
-pkts-icon[size="standalone"] svg {
-    width: 24px;
-    height: 24px;
+pkts-icon[size="inline"] svg,
+.pkts-icon[data-size="inline"] svg {
+    width: var(--pkts-layout-icon-inline, 1.5rem);
+    height: var(--pkts-layout-icon-inline, 1.5rem);
 }
 
-pkts-icon[size="large"] svg {
-    width: 32px;
-    height: 32px;
+pkts-icon[size="standalone"] svg,
+.pkts-icon[data-size="standalone"] svg {
+    width: var(--pkts-layout-icon-standalone, 2rem);
+    height: var(--pkts-layout-icon-standalone, 2rem);
+}
+
+pkts-icon[size="large"] svg,
+.pkts-icon[data-size="large"] svg {
+    width: var(--pkts-layout-icon-large, 3rem);
+    height: var(--pkts-layout-icon-large, 3rem);
 }

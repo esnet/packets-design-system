@@ -1,5 +1,7 @@
 .pkts-chip-group {
+  --pkts-layout-control-gap: var(--pkts-size-spacing-xsmall, 0.5rem);
+
   display: inline-flex;
   flex-wrap: wrap;
-  gap: var(--pkts-size-spacing-xsmall, 8px);
+  gap: var(--pkts-layout-control-gap, 0.5rem);
 }

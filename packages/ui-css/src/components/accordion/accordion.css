@@ -1,39 +1,32 @@
 pkts-accordion {
-  display: block;
-  box-sizing: border-box;
-  width: 30rem;
-  max-width: 100%;
+  width: 100%;
 }
 
+/* pkts-default */
 .pkts-accordion {
-  /* Layout */
-  width: 100%;
   height: fit-content;
   min-height: fit-content;
-  overflow: hidden;
   display: flex;
   flex-direction: column;
-  
+
   border-radius: 0;
-  border-bottom: var(--pkts-size-border-width-xsmall, 0.0625rem) solid var(--pkts-color-copy-alt, #6e6e70);
+  border-bottom: var(--pkts-layout-border-simple, 0.0625rem) solid var(--pkts-color-copy-alt, #6e6e70);
   box-shadow: none;
 }
 
 .pkts-accordion.pkts-branded {
-  border-radius: var(--pkts-size-radius-xxlarge);
-  box-shadow: var(--pkts-box-shadow-core-medium);
   border-bottom: none;
+  box-shadow: var(--pkts-box-shadow-drop-shadow-default);
+  border-radius: var(--pkts-layout-card-radius, 1.125rem);
 }
 
 /* Header */
 .pkts-accordion .pkts-accordion-header {
-  height: var(--pkts-size-spacing-xlarge, 40px);
   display: flex;
   justify-content: space-between;
-  gap: var(--pkts-size-spacing-small, 12px);
-  padding: 0 var(--pkts-size-spacing-xsmall, 8px);
-  font: var(--pkts-typography-header-5-sans-font);
-  color: var(--pkts-color-copy);
+  height: var(--pkts-layout-control-height, 40px);
+  gap: var(--pkts-layout-control-gap, 16px);
+  /* padding: 0 var(--pkts-layout-control-padding-x, 16px); */
   align-items: center;
 
   transition:
@@ -42,10 +35,31 @@ pkts-accordion {
     box-shadow ease-in-out var(--pkts-time-duration-quick, 250ms);
 }
 
+
+/* pkts-branded */
 .pkts-accordion.pkts-branded .pkts-accordion-header {
   background-color: var(--pkts-color-actions-branded-rest);
   color: var(--pkts-color-actions-copy);
-  padding: 0 var(--pkts-size-spacing-small, 12px);
+  border-radius: var(--pkts-layout-card-radius, 1.125rem);
+  /* Delay re-rounding until after the close animation completes */
+  transition:
+    background ease-in-out var(--pkts-time-duration-quick, 100ms),
+    border-color ease-in-out var(--pkts-time-duration-quick, 100ms),
+    box-shadow ease-in-out var(--pkts-time-duration-quick, 100ms),
+    border-radius 0ms linear var(--pkts-time-duration-short, 250ms);
+}
+
+.pkts-accordion.pkts-branded.pkts-open .pkts-accordion-header,
+.pkts-accordion.pkts-branded.pkts-has-footer .pkts-accordion-header,
+pkts-accordion[open] .pkts-branded .pkts-accordion-header,
+pkts-accordion[footer] .pkts-branded .pkts-accordion-header {
+  border-radius: var(--pkts-layout-card-radius, 1.125rem) var(--pkts-layout-card-radius, 1.125rem) 0 0;
+  /* Square corners immediately when opening — no delay */
+  transition:
+    background ease-in-out var(--pkts-time-duration-quick, 100ms),
+    border-color ease-in-out var(--pkts-time-duration-quick, 100ms),
+    box-shadow ease-in-out var(--pkts-time-duration-quick, 100ms),
+    border-radius 0ms linear 0ms;
 }
 
 .pkts-accordion.pkts-branded .pkts-accordion-header:hover,
@@ -69,76 +83,103 @@ pkts-accordion {
   color: var(--pkts-color-actions-copy);
 }
 
-/* Open button */
+/* Heading wrapper — semantics only, no visual impact */
+.pkts-accordion .pkts-accordion-heading {
+  display: contents;
+}
 
+/* Open button */
 .pkts-accordion .pkts-accordion-open-btn {
   flex: 1;
   outline: none;
   background: transparent;
   border: none;
-  padding: 0;
+  /* padding: 0; */
   display: flex;
   align-items: center;
-  gap: var(--pkts-size-spacing-xsmall);
+  gap: var(--pkts-layout-control-gap);
   color: inherit;
   font: inherit;
   overflow: hidden;
   cursor: pointer;
 }
 
-.pkts-accordion .pkts-accordion-chevron-button {
-  color: inherit;
-  padding: 0;
+.pkts-accordion.pkts-branded .pkts-accordion-chevron-button pkts-icon { 
+  color: var(--pkts-color-actions-copy);
 }
-
 
 .pkts-accordion .pkts-accordion-open-btn svg {
   flex-shrink: 0;
+  transition: transform var(--pkts-time-duration-quick, 100ms) var(--pkts-motion-emphasized, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.pkts-accordion-open-btn[aria-expanded="true"] svg {
+  transform: rotate(90deg);
+}
+
+.pkts-accordion .pkts-accordion-chevron-button pkts-icon {
+  display: block;
+  transition: transform var(--pkts-time-duration-quick, 100ms) var(--pkts-motion-emphasized, cubic-bezier(0.2, 0, 0, 1));
+}
+
+.pkts-accordion.pkts-open .pkts-accordion-chevron-button pkts-icon {
+  transform: rotate(90deg);
 }
 
 /* Action icon buttons */
-
 .pkts-accordion .pkts-accordion-action-btns {
   display: flex;
   align-items: center;
   flex-shrink: 0;
-  gap: var(--pkts-size-spacing-xsmall);
+  gap: var(--pkts-layout-control-gap);
 }
 
-/* Content */
+/* Content — animated height on the body wrapper */
+.pkts-accordion .pkts-accordion-body {
+  overflow: hidden;
+  height: 0;
+  transition:
+    height var(--pkts-time-duration-short, 250ms) var(--pkts-motion-accelerate, cubic-bezier(0.3, 0, 0.8, 0.15));
+}
+
+.pkts-accordion.pkts-open .pkts-accordion-body {
+  transition-timing-function: var(--pkts-motion-decelerate, cubic-bezier(0.05, 0.7, 0.1, 1));
+}
 
 .pkts-accordion .pkts-accordion-content {
   width: 100%;
-  overflow: hidden;
   box-sizing: border-box;
-  padding: var(--pkts-size-spacing-xsmall, 8px);
-  font: var(--pkts-typography-copy-1-sans-font);
+  padding: var(--pkts-layout-card-padding-y) var(--pkts-layout-card-padding-x);
   background-color: transparent;
+}
+
+.pkts-accordion.pkts-branded .pkts-accordion-content {
+  border-radius: 0 0 var(--pkts-layout-card-radius, 1.125rem) var(--pkts-layout-card-radius, 1.125rem);
+}
+
+pkts-accordion[footer] .pkts-branded .pkts-accordion-content {
+  border-radius: 0;
 }
 
 .pkts-accordion.pkts-branded .pkts-accordion-content {
   background-color: var(--pkts-color-background);
 }
 
-.pkts-accordion .pkts-accordion-content.pkts-hidden {
-  display: none;
-}
-
 /* Footer */
-
 .pkts-accordion .pkts-accordion-footer {
-  height: var(--pkts-size-spacing-xlarge, 40px);
-  padding: 0 var(--pkts-size-spacing-xsmall, 8px);
+  height: var(--pkts-layout-control-height, 40px);
+  padding: 0 var(--pkts-layout-control-padding-x);
   display: flex;
   align-items: center;
-  font: var(--pkts-typography-copy-1-sans-font);
-  background-color: var(--pkts-color-actions-default-active);
-  color: var(--pkts-color-copy-alt);
+  border-radius: 0;
+  width: auto;
 }
 
 .pkts-accordion.pkts-branded .pkts-accordion-footer {
-  padding: 0 var(--pkts-size-spacing-small, 12px);
+  background-color: var(--pkts-color-actions-default-active);
+  border-radius: 0 0 var(--pkts-layout-card-radius, 1.125rem) var(--pkts-layout-card-radius, 1.125rem);
 }
+
 
 .pkts-accordion .pkts-accordion-footer span {
   overflow: hidden;

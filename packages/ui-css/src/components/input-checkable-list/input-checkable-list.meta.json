@@ -1,0 +1,34 @@
+{
+  "id": "input-checkable-list",
+  "category": [
+    "Controls",
+    "Select Control"
+  ],
+  "figmaNodeId": "9372:59027",
+  "packages": [
+    "ui-css"
+  ],
+  "markup": "<input type=\"checkbox\">",
+  "demo": {
+    "props": {
+      "variant": "default",
+      "checked": true
+    }
+  },
+  "props": {
+    "variant": {
+      "options": {
+        "default": null,
+        "branded": "pkts-input-checkbox pkts-branded"
+      }
+    },
+    "checked": {
+      "type": "boolean",
+      "css": {
+        "attribute": "checked"
+      }
+    }
+  },
+  "overview": "A form component that presents a set of selectable options as either checkboxes or radio buttons. Use checkboxes for multi-select choices and radio buttons for mutually exclusive, single-select choices",
+  "todo": "add this comp"
+}

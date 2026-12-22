@@ -12,47 +12,32 @@
 .pkts-icon-button {
   --rest-color: var(--pkts-color-actions-default-rest);
   --rest-border: var(--pkts-color-primary);
-  --rest-box-shadow: var(--pkts-box-shadow-core-none);
+  --rest-box-shadow: none;
   --hover-color:  var(--pkts-color-actions-default-rest);
   --hover-border: var(--pkts-color-actions-branded-hover);
-  --hover-box-shadow: var(--pkts-box-shadow-core-none);
+  --hover-box-shadow: none;
   --active-color: var(--pkts-color-actions-default-rest);
   --active-border: var(--pkts-color-actions-branded-active);
-  --active-box-shadow: var(--pkts-box-shadow-core-none);
-
-  --spacing-horizontal-layout-gap: var(--pkts-size-spacing-xxsmall, 4px);
-
-  --spacing-height-xsmall: var(--pkts-size-spacing-medium, 1rem);
-  --spacing-height-small: var(--pkts-size-spacing-large, 2rem);
-  --spacing-height-medium: var(--pkts-size-spacing-xlarge, 2.5rem);
-  --spacing-height-xxlarge: var(--pkts-size-spacing-xxlarge, 64px);
-
-  --spacing-padding-horizontal: var(--pkts-size-spacing-large, 32px);
-  --spacing-padding-vertical: var(--pkts-size-spacing-xxsmall, 4px);
-
-  --spacing-border-radius: var(--pkts-size-radius-xxlarge, 18px);
-  --spacing-border-width: var(--pkts-size-border-width-small, 0.125rem);
-
-  --icon-size: 1.25rem;
+  --active-box-shadow: none;
 
   /* Layout */
   display: inline-flex;
   width: auto;
-  min-height: var(--spacing-height-medium);
+  min-height: var(--pkts-layout-control-height);
   box-sizing: border-box;
 
   justify-content: center;
   align-items: center;
-  gap: var(--spacing-horizontal-layout-gap);
+  gap: var(--pkts-layout-control-gap);
+  padding: var(--pkts-layout-control-padding-y, 0.25rem) var( --pkts-layout-control-padding-x, 1rem);
 
-  padding: var(--pkts-size-spacing-xxsmall, 0.25rem)
-    var(--pkts-size-spacing-medium, 16px);
 
   /* Styling */
-  border-radius: var(--spacing-border-radius);
-  border: var(--spacing-border-width) solid
-    var(--rest-border, #004573);
+  border-radius: var(--pkts-layout-control-radius);
+  border: var(--pkts-layout-border-default) solid var(--rest-border, #004573);
   background: var(--rest-color);
+  box-shadow: var(--rest-box-shadow);
+
   color: var(--pkts-color-copy, #3f424d);
 
   transition:
@@ -77,18 +62,29 @@
   box-shadow: 0 0 0 1px var(--active-border);
 }
 
-/* Icon sizing — inherits --icon-size from parent */
-.pkts-icon-button svg,
-.pkts-icon-button i {
-  width: var(--icon-size);
-  height: var(--icon-size);
-  font-size: var(--icon-size);
-  flex-shrink: 0;
-}
-
 /* Square variant — equal width and height, no horizontal padding, circular border-radius */
 .pkts-icon-button.pkts-square {
   border-radius: var(--pkts-size-radius-circle, 999px);
   width: var(--spacing-height-medium);
+  padding: 0;
+}
+
+/* Simple variant — no border, no background; icon-only appearance */
+.pkts-icon-button.pkts-simple {
+  --rest-border: transparent;
+  --hover-border: transparent;
+  --active-border: transparent;
+  background: transparent;
+}
+
+.pkts-icon-button.pkts-simple:hover,
+.pkts-icon-button.pkts-simple:active {
+  box-shadow: none;
+  background: transparent;
+}
+
+/* Badge size — strips height and padding so the button wraps tightly around the icon */
+.pkts-icon-button.pkts-badge {
+  min-height: unset;
   padding: 0;
 }

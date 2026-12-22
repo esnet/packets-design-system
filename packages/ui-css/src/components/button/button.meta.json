@@ -17,6 +17,7 @@
       "size": "medium"
     },
     "slots": {
+      "default": { "type": "icon", "name": "MousePointerClick" },
       "code": "Button"
     }
   },
@@ -49,7 +50,7 @@
         "xsmall": "pkts-xsmall",
         "small": "pkts-small",
         "medium": "pkts-medium",
-        "xxlarge": "pkts-xxlarge"
+        "large": "pkts-large"
       }
     },
     "fill": {

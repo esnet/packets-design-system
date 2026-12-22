@@ -1,16 +1,14 @@
 .pkts-form-section {
-  --section-gap: var(--pkts-size-spacing-xxsmall, 4px);
-
-  padding: var(--pkts-size-spacing-large, 32px);
+  padding: var(--pkts-layout-card-padding-y, 1rem) var(--pkts-layout-card-padding-x, 1.5rem);
   border-radius: var(--pkts-size-spacing-xsmall);
 
-  gap: var(--pkts-size-spacing-medium);
-  margin-bottom: var(--pkts-size-spacing-medium);
+  gap: var(--pkts-layout-card-gap, 1.5rem);
+  margin-bottom: var(--pkts-layout-card-padding-y, 1rem);
 }
   /* Left column - class-based or semantic */
   .pkts-form-section .left-col,
   .pkts-form-section > div:first-child {
-    margin-bottom: var(--pkts-size-spacing-medium);
+    margin-bottom: var(--pkts-layout-card-padding-y, 1rem);
   }
 
   .pkts-form-section .left-col > p,
@@ -21,7 +19,7 @@
   /* Right column - class-based or semantic */
   .pkts-form-section .right-col,
   .pkts-form-section > div:last-child {
-    margin-bottom: var(--pkts-size-spacing-medium);
+    margin-bottom: var(--pkts-layout-card-padding-y, 1rem);
   }
 
 .sheet & .pkts-form-section {
@@ -52,7 +50,7 @@
 
 /* Border variant */
 .pkts-form-section--border {
-  border: 1px solid var(--pkts-color-border, rgba(0, 0, 0, 0.15));
+  border: var(--pkts-layout-border-simple, 0.0625rem) solid var(--pkts-color-border, rgba(0, 0, 0, 0.15));
 }
 
 /* Background variants — usable on the web component or as ui-css modifier classes */

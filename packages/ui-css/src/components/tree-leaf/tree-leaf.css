@@ -1,10 +1,8 @@
 .pkts-tree-leaf {
-  --icon-size: var(--pkts-size-spacing-medium, 1rem);
-  --row-gap-size: var(--pkts-size-spacing-xxsmall, 4px);
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 4px;
+  gap: var(--pkts-layout-control-gap, 0.25rem);
   width: 100%;
 }
 
@@ -12,8 +10,8 @@
     display: flex;
     align-items: center;
     padding: 4px 8px;
-    gap: var(--row-gap-size);
-    border-radius: var(--pkts-size-radius-xxlarge, 6px);
+    gap: var(--pkts-layout-control-gap, 0.25rem);
+    border-radius: var(--pkts-layout-control-radius, 0.75rem);
     transition: background var(--pkts-time-duration-short, 100ms) ease-in-out;
     cursor: pointer;
   }
@@ -25,8 +23,6 @@
 
   .pkts-tree-leaf .icon {
     display: flex;
-    width: var(--icon-size);
-    height: var(--icon-size);
     aspect-ratio: 1/1;
     align-items: center;
     justify-content: center;
@@ -48,4 +44,5 @@
   .pkts-tree-leaf.active > .content-wrapper {
     background-color: var(--pkts-color-actions-default-active);
     border: 1px solid var(--pkts-color-copy-alt);
+    padding: var(--pkts-layout-control-padding-y, 0.5rem) var(--pkts-layout-control-padding-x, 1rem);
   }

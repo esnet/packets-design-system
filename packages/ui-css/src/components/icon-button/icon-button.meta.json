@@ -35,6 +35,7 @@
     },
     "size": {
       "options": {
+        "badge": "pkts-badge",
         "small": "pkts-small",
         "medium": null,
         "large": "pkts-large"

@@ -52,6 +52,10 @@
       "type": "boolean",
       "description": "When true, shows a Learn more button that fires a pkts-learn-more event."
     },
+    "learnMoreHref": {
+      "type": "string",
+      "description": "href for the Learn more link. Defaults to \"#\""
+    },
     "tooltipId": {
       "type": "string",
       "description": "Custom ID for the tooltip popup, used for aria-describedby on the anchor."
