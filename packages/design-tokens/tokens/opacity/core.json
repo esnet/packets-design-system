@@ -1,6 +1,7 @@
 {
   "opacity": {
     "quarter": { "type": "number", "value": 0.25 },
+    "half": {"type": "number", "value": 0.5},
     "disabled": { "type": "number", "value": 0.7 },
     "three-quarter": { "type": "number", "value": 0.75 }
   }
