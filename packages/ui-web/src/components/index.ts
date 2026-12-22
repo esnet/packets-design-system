@@ -32,6 +32,8 @@ export { PktsAlert } from "./PktsAlert";
 export { PktsBreadcrumbs } from "./PktsBreadcrumbs";
 export { PktsCaption } from "./PktsCaption";
 export { PktsCodeBlock } from "./PktsCodeBlock";
+export { PktsCopyToClipboard } from "./PktsCopyToClipboard";
+export type { PktsCopyToClipboardProps } from "./PktsCopyToClipboard";
 export { PktsInputRow } from "./PktsInputRow";
 export { PktsTree, PktsTreeLeaf } from "./PktsTree";
 export { PktsTab, PktsTabs } from "./PktsTabs";
