@@ -20,7 +20,6 @@
 /* Block-level components */
 pkts-alert,
 pkts-breadcrumbs,
-pkts-button-group,
 pkts-card,
 pkts-datum,
 pkts-divider,
@@ -160,8 +159,8 @@ a.pkts-icon-button.pkts-borderless {
   --rest-border: var(--pkts-color-surface-2);
   --hover-border: var(--pkts-color-surface-2);
   --active-border: var(--pkts-color-surface-2);
-  --hover-box-shadow: var(--pkts-box-shadow-core-medium);
-  --active-box-shadow: var(--pkts-box-shadow-core-medium-inset);
+  --hover-box-shadow: var(--pkts-box-shadow-drop-shadow-default);
+  --active-box-shadow: var(--pkts-box-shadow-inner-shadow-default);
   color: var(--pkts-color-copy, #c3c7d9);
 }
 
@@ -174,9 +173,29 @@ a.pkts-button.pkts-accent {
   --rest-border: var(--pkts-color-accent);
   --hover-border: var(--pkts-color-accent);
   --active-border: var(--pkts-color-accent);
-  --hover-box-shadow: var(--pkts-box-shadow-core-medium);
-  --active-box-shadow: var(--pkts-box-shadow-core-medium-inset);
+  --hover-box-shadow: var(--pkts-box-shadow-drop-shadow-default);
+  --active-box-shadow: var(--pkts-box-shadow-inner-shadow-default);
   color: var(--pkts-color-actions-copy, #c3c7d9);
+}
+
+
+/* ACCENT & BORDERLESS PSEUDO EVENTS */
+.pkts-button.pkts-accent:hover,
+a.pkts-button.pkts-accent:hover,
+.pkts-button.pkts-borderless:hover,
+a.pkts-button.pkts-borderless:hover,
+.pkts-icon-button.pkts-borderless:hover,
+a.pkts-icon-button.pkts-borderless:hover {
+  box-shadow: var(--hover-box-shadow);
+}
+
+.pkts-button.pkts-accent:active,
+a.pkts-button.pkts-accent:active,
+.pkts-button.pkts-borderless:active,
+a.pkts-button.pkts-borderless:active,
+.pkts-icon-button.pkts-borderless:active,
+a.pkts-icon-button.pkts-borderless:active  {
+  box-shadow: var(--active-box-shadow);
 }
 
 /* FANCY */
@@ -233,45 +252,6 @@ a.pkts-icon-button.pkts-simple:active pkts-icon {
 .pkts-icon-button pkts-icon,
 .pkts-button pkts-icon {
   color: currentColor;
-}
-
-/* ============================================
-   SIZE VARIANTS - Buttons & Icon Buttons
-   ============================================ */
-
-.pkts-button.pkts-xsmall,
-a.pkts-button.pkts-xsmall,
-.pkts-icon-button.pkts-xsmall,
-a.pkts-icon-button.pkts-xsmall {
-  min-height: var(--spacing-height-xsmall, 16px);
-  --icon-size: 0.75rem;
-  --typography-font: var(--pkts-typography-label-1-sans-font);
-}
-
-.pkts-button.pkts-small,
-a.pkts-button.pkts-small,
-.pkts-icon-button.pkts-small,
-a.pkts-icon-button.pkts-small {
-  min-height: var(--spacing-height-small, 32px);
-  --icon-size: 1rem;
-}
-
-.pkts-button.pkts-medium,
-a.pkts-button.pkts-medium,
-.pkts-icon-button.pkts-medium,
-a.pkts-icon-button.pkts-medium {
-  min-height: var(--spacing-height-medium, 40px);
-  --icon-size: 1.25rem;
-}
-
-.pkts-button.pkts-xxlarge,
-a.pkts-button.pkts-xxlarge,
-.pkts-icon-button.pkts-xxlarge,
-a.pkts-icon-button.pkts-xxlarge {
-  min-height: var(--spacing-height-xxlarge, 64px);
-  --icon-size: 2rem;
-  --typography-font: var( --pkts-typography-button-2-sans-font);
-
 }
 
 /* ============================================
@@ -338,6 +318,54 @@ a.pkts-icon-button.pkts-square {
    STATE VARIANTS - Inputs
    ============================================ */
 
+.pkts-input-text:hover:not(.pkts-disabled),
+.pkts-input-text:focus-within:not(.pkts-disabled),
+.pkts-input-text:has(*:active):not(.pkts-disabled),
+.pkts-input-text-area:hover:not(.pkts-disabled),
+.pkts-input-text-area:focus-within:not(.pkts-disabled),
+.pkts-input-text-area:has(*:active):not(.pkts-disabled),
+.pkts-input-select:hover:not(.pkts-disabled):not(.pkts-readonly),
+.pkts-input-select:focus-within:not(.pkts-disabled):not(.pkts-readonly),
+.pkts-input-select:has(*:active):not(.pkts-disabled):not(.pkts-readonly),
+.pkts-input-select-multi:hover:not(.pkts-disabled):not(.pkts-readonly),
+.pkts-input-select-multi:focus-within:not(.pkts-disabled):not(.pkts-readonly),
+.pkts-input-select-multi:has(*:active):not(.pkts-disabled):not(.pkts-readonly) {
+  box-shadow: var(--pkts-shadow-active);
+}
+
+.pkts-input-text.pkts-error,
+.pkts-input-email.pkts-error,
+.pkts-input-password.pkts-error,
+.pkts-input-number.pkts-error,
+.pkts-input-search.pkts-error,
+.pkts-input-text-area.pkts-error,
+.pkts-input-select.pkts-error,
+.pkts-input-select-multi.pkts-error {
+  box-shadow: var(--pkts-shadow-error);
+}
+
+.pkts-input-text.pkts-warning,
+.pkts-input-email.pkts-warning,
+.pkts-input-password.pkts-warning,
+.pkts-input-number.pkts-warning,
+.pkts-input-search.pkts-warning,
+.pkts-input-text-area.pkts-warning,
+.pkts-input-select.pkts-warning,
+.pkts-input-select-multi.pkts-warning {
+  box-shadow: var(--pkts-shadow-warning);
+}
+
+.pkts-input-text.pkts-success,
+.pkts-input-email.pkts-success,
+.pkts-input-password.pkts-success,
+.pkts-input-number.pkts-success,
+.pkts-input-search.pkts-success,
+.pkts-input-text-area.pkts-success,
+.pkts-input-select.pkts-success,
+.pkts-input-select-multi.pkts-success {
+  box-shadow: var(--pkts-shadow-success);
+}
+
 .pkts-input-text.pkts-readonly 
 .pkts-input-email.pkts-readonly,
 .pkts-input-password.pkts-readonly,
@@ -362,31 +390,6 @@ a.pkts-icon-button.pkts-square {
   );
 }
 
-.pkts-input-text.pkts-error,
-.pkts-input-email.pkts-error,
-.pkts-input-password.pkts-error,
-.pkts-input-number.pkts-error,
-.pkts-input-search.pkts-error,
-.pkts-input-text-area.pkts-error,
-.pkts-input-select.pkts-error,
-.pkts-input-select-multi.pkts-error {
-  box-shadow: 0 0 0 var(--pkts-size-border-width-xsmall) var(--pkts-color-error, #A6111B), 0 0 3px var(--pkts-size-border-width-xsmall) var(--pkts-color-error, #A6111B);
-}
-
-.pkts-input-text:hover:not(.pkts-disabled),
-.pkts-input-text:focus-within:not(.pkts-disabled),
-.pkts-input-text:has(*:active):not(.pkts-disabled),
-.pkts-input-text-area:hover:not(.pkts-disabled),
-.pkts-input-text-area:focus-within:not(.pkts-disabled),
-.pkts-input-text-area:has(*:active):not(.pkts-disabled),
-.pkts-input-select:hover:not(.pkts-disabled):not(.pkts-readonly),
-.pkts-input-select:focus-within:not(.pkts-disabled):not(.pkts-readonly),
-.pkts-input-select:has(*:active):not(.pkts-disabled):not(.pkts-readonly),
-.pkts-input-select-multi:hover:not(.pkts-disabled):not(.pkts-readonly),
-.pkts-input-select-multi:focus-within:not(.pkts-disabled):not(.pkts-readonly),
-.pkts-input-select-multi:has(*:active):not(.pkts-disabled):not(.pkts-readonly) {
-  box-shadow: 0 0 3px var(--pkts-size-border-width-xsmall) var(--pkts-color-primary, #0088B5), 0 0 0 var(--pkts-size-border-width-xsmall) var(--pkts-color-primary, #0088B5);
-}
 
 .pkts-input-text.pkts-branded,
 .pkts-input-email.pkts-branded,
