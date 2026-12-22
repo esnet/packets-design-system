@@ -1,0 +1,111 @@
+/* Responsive layout tokens — desktop-first
+ *
+ * Token value sources: Figma "Responsive Dimensions" collection (ESNet Core library).
+ * Breakpoint mapping:
+ *   Desktop (default) ≥ 1024px  (--pkts-size-breakpoints-width-medium)
+ *   Wide              ≥ 1280px  min-width: 80rem
+ *   Tablet            <  1024px  max-width: 63.9375rem
+ *   Mobile            <   768px  max-width: 47.9375rem
+ *
+ * Density classes (.default, .compact, .comfortable) control card and control sizing.
+ * Apply one to a wrapper element (e.g. <body class="default">). Each breakpoint
+ * provides matching overrides so density and viewport compose correctly.
+ *
+ * Raw rem values are used where no named pkts token exists at that step:
+ *   20px → 1.25rem   24px → 1.5rem   48px → 3rem
+ */
+
+/* ─── Desktop — shared tokens (no density) ───────────────────────────────────── */
+:root {
+  /* Container */
+  --pkts-layout-container-max-width:  var(--pkts-size-breakpoints-width-medium, 64rem);
+  --pkts-layout-container-margin-x:   var(--pkts-size-spacing-large, 2rem);
+  --pkts-layout-container-margin-y:   3rem;
+  --pkts-layout-container-padding-x:  var(--pkts-size-spacing-large, 2rem);
+  --pkts-layout-container-padding-y:  var(--pkts-size-spacing-large, 2rem);
+
+  /* Section */
+  --pkts-layout-section-gap:          3rem;
+  --pkts-layout-section-padding-x:    var(--pkts-size-spacing-large, 2rem);
+  --pkts-layout-section-padding-y:    3rem;
+  --pkts-layout-section-radius:       var(--pkts-size-radius-small, 0.125rem);
+
+  /* Block */
+  --pkts-layout-block-gap:            1.5rem;
+  --pkts-layout-block-padding:        1.5rem;
+
+  /* Border widths */
+  --pkts-layout-border-simple:        var(--pkts-size-border-width-xsmall, 0.0625rem);
+  --pkts-layout-border-default:       var(--pkts-size-border-width-small, 0.125rem);
+  --pkts-layout-border-emphasis:      var(--pkts-size-border-width-medium, 0.1875rem);
+
+  /* Icon sizes */
+  --pkts-layout-icon-control:         var(--pkts-size-spacing-medium, 1rem);
+  --pkts-layout-icon-badge:           1.25rem;
+  --pkts-layout-icon-inline:          1.5rem;
+  --pkts-layout-icon-standalone:      var(--pkts-size-spacing-large, 2rem);
+  --pkts-layout-icon-large:           3rem;
+
+  /* Card */
+  --pkts-layout-card-gap:       1.5rem;
+  --pkts-layout-card-radius:    var(--pkts-size-radius-xxxlarge, 1.125rem);
+  --pkts-layout-card-padding-x: 1.5rem;
+  --pkts-layout-card-padding-y: var(--pkts-size-spacing-medium, 1rem);
+
+  /* Group */
+  --pkts-layout-group-gap: var(--pkts-size-spacing-xsmall, 0.5rem);
+  --pkts-layout-group-radius: var(--pkts-size-radius-xlarge, 0.5rem);
+
+  /* Control */
+  --pkts-layout-control-height:    var(--pkts-size-spacing-xlarge, 2.5rem);
+  /* --pkts-layout-control-padding-x: var(--pkts-size-spacing-medium, 1rem); */
+  --pkts-layout-control-padding-x: 0.75rem;
+  --pkts-layout-control-padding-y: var(--pkts-size-spacing-xsmall, 0.5rem);
+  --pkts-layout-control-gap:       var(--pkts-size-spacing-xxsmall, 0.25rems);
+  --pkts-layout-control-radius:    var(--pkts-size-radius-xxxlarge, 0.75rem);
+}
+
+/* ─── Desktop / compact density ──────────────────────────────────────────────── */
+:root .compact,
+:root .pkts-small,
+:root .pkts-xsmall {
+  --typography-font: var(
+    --pkts-typography-button-1-sans-font,
+    600 16px/120% var(--pkts-font-family-body-sans)
+  );
+
+  /* Border */
+  /* --pkts-layout-border-simple:        var(--pkts-size-border-width-xsmall, 0.0625rem); */
+  --pkts-layout-border-default:        var(--pkts-size-border-width-xsmall, 0.0625rem);
+  --pkts-layout-border-emphasis:      var(--pkts-size-border-width-small, 0.125rem);
+
+  /* Card */
+  --pkts-layout-card-gap:       var(--pkts-size-spacing-medium, 1rem);
+  --pkts-layout-card-radius:    var(--pkts-size-radius-xlarge, 0.5rem);
+  --pkts-layout-card-padding-x: var(--pkts-size-spacing-medium, 1rem);
+  --pkts-layout-card-padding-y: var(--pkts-size-spacing-medium, 1rem);
+
+  /* Control */
+  --pkts-layout-control-height:    var(--pkts-size-spacing-large, 2rem);
+  --pkts-layout-control-padding-x: var(--pkts-size-spacing-xsmall, 0.5rem);
+  --pkts-layout-control-padding-y: var(--pkts-size-spacing-xxsmall, 0.25rem);
+  --pkts-layout-control-gap:       var(--pkts-size-spacing-xsmall, 0.5rem);
+  --pkts-layout-control-radius:    var(--pkts-size-radius-xlarge, 0.5rem);
+}
+
+/* ─── Desktop / comfortable density ─────────────────────────────────────────── */
+:root .comfortable,
+:root .pkts-large {
+  /* Card */
+  --pkts-layout-card-gap:       1.5rem;
+  --pkts-layout-card-radius:    var(--pkts-size-radius-xxxlarge, 1.125rem);
+  --pkts-layout-card-padding-x: var(--pkts-size-spacing-large, 2rem);
+  --pkts-layout-card-padding-y: 1.5rem;
+
+  /* Control */
+  --pkts-layout-control-height:    var(--pkts-size-spacing-xxlarge,4rem);
+  --pkts-layout-control-padding-x: 1.5rem;
+  --pkts-layout-control-padding-y: var(--pkts-size-spacing-xsmall, 0.5rem);
+  --pkts-layout-control-gap:       var(--pkts-size-spacing-medium, 1rem);
+  --pkts-layout-control-radius:    var(--pkts-size-radius-xxxlarge, 1.125rem);
+}
